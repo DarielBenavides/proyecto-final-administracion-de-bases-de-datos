@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Tipos de Correo Electrónico</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<h1>Gestión de Tipos de Correo Electrónico</h1>
+
+<div class="container">
+    <form id="tipoCorreoForm">
+        <label for="id_tipo">ID Tipo:</label>
+        <input type="number" id="id_tipo" name="id_tipo" required><br><br>
+        
+        <label for="tipo">Tipo:</label>
+        <input type="text" id="tipo" name="tipo" required><br><br>
+        
+        <label for="descripcion">Descripción:</label>
+        <input type="text" id="descripcion" name="descripcion"><br><br>
+        
+        <button type="button" onclick="guardarTipoCorreo()">Guardar Tipo de Correo</button>
+    </form>
+</div>
+
+<div class="container">
+    <h2>Tipos de Correo Electrónico Registrados</h2>
+    <table id="tipoCorreoTable">
+        <thead>
+            <tr>
+                <th>ID Tipo</th>
+                <th>Tipo</th>
+                <th>Descripción</th>
+            </tr>
+        </thead>
+        <tbody id="tipoCorreoTableBody">
+            <!-- Los tipos de correo electrónico se llenarán dinámicamente aquí -->
+        </tbody>
+    </table>
+</div>
+
+<script src="function.js"></script>
+
+</body>
+</html>

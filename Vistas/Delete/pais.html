@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eliminar País</title>
+    <link rel="stylesheet" href="Bootstrap/css/bootstrap.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-8 offset-md-2 mt-5">
+            <h1 class="text-center">Eliminar País</h1>
+            <div id="paisDetails">
+                <h3>Detalles del País</h3>
+                <table class="table">
+                    <tbody>
+                        <tr>
+                            <th>ID País:</th>
+                            <td id="paisId">Valor del ID</td>
+                        </tr>
+                        <tr>
+                            <th>País:</th>
+                            <td id="paisNombre">Nombre del país</td>
+                        </tr>
+                        <tr>
+                            <th>Descripción:</th>
+                            <td id="paisDescripcion">Descripción del país</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <button type="button" id="eliminarPais" class="btn btn-danger">Eliminar País</button>
+                <button type="button" id="cancelar" class="btn btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Aquí puedes cargar los detalles del país desde el servidor
+    // Simulación de datos
+    var pais = {
+        id: 1,
+        nombre: "Nombre del país",
+        descripcion: "Descripción del país"
+    };
+
+    // Mostrar los detalles del país
+    document.getElementById("paisId").innerText = pais.id;
+    document.getElementById("paisNombre").innerText = pais.nombre;
+    document.getElementById("paisDescripcion").innerText = pais.descripcion;
+    document.getElementById("paisDetails").style.display = "block";
+
+    document.getElementById("eliminarPais").addEventListener("click", function() {
+        if (confirm("¿Estás seguro/a de eliminar este país?")) {
+            // Aquí debes realizar la lógica para eliminar el país.
+            alert("País eliminado exitosamente");
+            // Aquí puedes redirigir al usuario a otra página o hacer cualquier otra acción necesaria.
+        }
+    });
+
+    document.getElementById("cancelar").addEventListener("click", function() {
+        // Puedes implementar aquí alguna acción al cancelar
+        // En este ejemplo, simplemente ocultamos los detalles del país
+        document.getElementById("paisDetails").style.display = "none";
+    });
+</script>
+</body>
+</html>

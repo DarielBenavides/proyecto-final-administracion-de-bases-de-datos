@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barrios</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Crear Barrio</h2>
+    <form id="barrioForm">
+        <label for="id_barrio">ID Barrio:</label>
+        <input type="number" id="id_barrio" name="id_barrio" required><br><br>
+        
+        <label for="nombre_barrio">Nombre del Barrio:</label>
+        <input type="text" id="nombre_barrio" name="nombre_barrio" required><br><br>
+        
+        <label for="id_distrito">ID Distrito:</label>
+        <input type="number" id="id_distrito" name="id_distrito" required><br><br>
+        
+        <label for="id_provincia">ID Provincia:</label>
+        <input type="number" id="id_provincia" name="id_provincia"><br><br>
+        
+        <label for="id_canton">ID Cantón:</label>
+        <input type="number" id="id_canton" name="id_canton"><br><br>
+        
+        <label for="id_pais">ID País:</label>
+        <input type="number" id="id_pais" name="id_pais"><br><br>
+        
+        <label for="descripcion">Descripción:</label>
+        <input type="text" id="descripcion" name="descripcion"><br><br>
+        
+        <button type="button" onclick="guardarBarrio()">Crear Barrio</button>
+    </form>
+</div>
+
+<div class="container">
+    <h2>Barrios Creados</h2>
+    <table id="barriosTable">
+        <thead>
+            <tr>
+                <th>ID Barrio</th>
+                <th>Nombre del Barrio</th>
+                <th>ID Distrito</th>
+                <th>ID Provincia</th>
+                <th>ID Cantón</th>
+                <th>ID País</th>
+                <th>Descripción</th>
+            </tr>
+        </thead>
+        <tbody id="barriosTableBody">
+            <!-- Los barrios se llenarán dinámicamente aquí -->
+        </tbody>
+    </table>
+</div>
+
+<script src="function.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eliminar Correo Electrónico</title>
+    <link rel="stylesheet" href="Bootstrap/css/bootstrap.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-8 offset-md-2 mt-5">
+            <h1 class="text-center">Eliminar Correo Electrónico</h1>
+            <div id="correoDetails">
+                <h3>Detalles del Correo Electrónico</h3>
+                <table class="table">
+                    <tbody>
+                        <tr>
+                            <th>ID Correo Electrónico:</th>
+                            <td id="correoId">Valor del ID</td>
+                        </tr>
+                        <tr>
+                            <th>Cédula:</th>
+                            <td id="correoCedula">Cédula del usuario</td>
+                        </tr>
+                        <tr>
+                            <th>Correo Electrónico:</th>
+                            <td id="correoCorreo">Correo electrónico</td>
+                        </tr>
+                        <tr>
+                            <th>ID Tipo de Correo:</th>
+                            <td id="correoTipo">ID del tipo de correo</td>
+                        </tr>
+                        <tr>
+                            <th>Descripción:</th>
+                            <td id="correoDescripcion">Descripción del correo electrónico</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <button type="button" id="eliminarCorreo" class="btn btn-danger">Eliminar Correo Electrónico</button>
+                <button type="button" id="cancelar" class="btn btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Aquí puedes cargar los detalles del correo electrónico desde el servidor
+    // Simulación de datos
+    var correo = {
+        id: 1,
+        cedula: "Cédula del Usuario",
+        email: "correo@example.com",
+        tipo: "ID del Tipo de Correo",
+        descripcion: "Descripción del Correo Electrónico"
+    };
+
+    // Mostrar los detalles del correo electrónico
+    document.getElementById("correoId").innerText = correo.id;
+    document.getElementById("correoCedula").innerText = correo.cedula;
+    document.getElementById("correoCorreo").innerText = correo.email;
+    document.getElementById("correoTipo").innerText = correo.tipo;
+    document.getElementById("correoDescripcion").innerText = correo.descripcion;
+    document.getElementById("correoDetails").style.display = "block";
+
+    document.getElementById("eliminarCorreo").addEventListener("click", function() {
+        if (confirm("¿Estás seguro/a de eliminar este correo electrónico?")) {
+            // Aquí debes realizar la lógica para eliminar el correo electrónico.
+            alert("Correo electrónico eliminado exitosamente");
+            // Aquí puedes redirigir al usuario a otra página o hacer cualquier otra acción necesaria.
+        }
+    });
+
+    document.getElementById("cancelar").addEventListener("click", function() {
+        // Puedes implementar aquí alguna acción al cancelar
+        // En este ejemplo, simplemente ocultamos los detalles del correo electrónico
+        document.getElementById("correoDetails").style.display = "none";
+    });
+</script>
+</body>
+</html>

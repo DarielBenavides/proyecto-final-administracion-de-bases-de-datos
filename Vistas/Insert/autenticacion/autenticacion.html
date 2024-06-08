@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Áreas de Cobertura de Restaurantes</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Crear Usuario</h2>
+    <form id="usuarioForm">
+        <label for="usuario">Usuario:</label>
+        <input type="text" id="usuario" name="usuario" required><br><br>
+        
+        <label for="contrasena">Contraseña:</label>
+        <input type="password" id="contrasena" name="contrasena" required><br><br>
+        
+        <label for="cedula">Cédula:</label>
+        <input type="text" id="cedula" name="cedula" required><br><br>
+        
+        <label for="descripcion">Descripción:</label>
+        <input type="text" id="descripcion" name="descripcion" required><br><br>
+        
+        <button type="button" onclick="guardarUsuario()">Crear Usuario</button>
+    </form>
+</div>
+
+<div class="container">
+    <h2>Usuarios Guardados</h2>
+    <table id="usuariosTable">
+        <thead>
+            <tr>
+                <th>Usuario</th>
+                <th>Contraseña</th>
+                <th>Cédula</th>
+                <th>Descripción</th>
+            </tr>
+        </thead>
+        <tbody id="usuariosTableBody">
+            <!-- Los usuarios se llenarán dinámicamente aquí -->
+        </tbody>
+    </table>
+</div>
+
+<script src="function.js"></script>
+
+</body>
+</html>

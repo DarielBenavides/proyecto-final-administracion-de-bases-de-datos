@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eliminar Usuario</title>
+    <link rel="stylesheet" href="Bootstrap/css/bootstrap.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-8 offset-md-2 mt-5">
+            <h1 class="text-center">Eliminar Usuario</h1>
+            <div id="usuarioDetails">
+                <h3>Detalles del Usuario</h3>
+                <table class="table">
+                    <tbody>
+                        <tr>
+                            <th>Cédula:</th>
+                            <td id="usuarioCedula">Valor de la cédula</td>
+                        </tr>
+                        <tr>
+                            <th>Rol:</th>
+                            <td id="usuarioRol">Rol del usuario</td>
+                        </tr>
+                        <tr>
+                            <th>Nombre 1:</th>
+                            <td id="usuarioNombre1">Primer nombre del usuario</td>
+                        </tr>
+                        <tr>
+                            <th>Nombre 2:</th>
+                            <td id="usuarioNombre2">Segundo nombre del usuario</td>
+                        </tr>
+                        <tr>
+                            <th>Apellido 1:</th>
+                            <td id="usuarioApellido1">Primer apellido del usuario</td>
+                        </tr>
+                        <tr>
+                            <th>Apellido 2:</th>
+                            <td id="usuarioApellido2">Segundo apellido del usuario</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <button type="button" id="eliminarUsuario" class="btn btn-danger">Eliminar Usuario</button>
+                <button type="button" id="cancelar" class="btn btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Aquí puedes cargar los detalles del usuario desde el servidor
+    // Simulación de datos
+    var usuario = {
+        cedula: "123456789",
+        idRol: 1,
+        nombre1: "Nombre1",
+        nombre2: "Nombre2",
+        apellido1: "Apellido1",
+        apellido2: "Apellido2"
+    };
+
+    // Mostrar los detalles del usuario
+    document.getElementById("usuarioCedula").innerText = usuario.cedula;
+    // Puedes obtener el nombre del rol del usuario desde el servidor, por ejemplo, haciendo una petición AJAX
+    document.getElementById("usuarioRol").innerText = "Nombre del rol";
+    document.getElementById("usuarioNombre1").innerText = usuario.nombre1;
+    document.getElementById("usuarioNombre2").innerText = usuario.nombre2;
+    document.getElementById("usuarioApellido1").innerText = usuario.apellido1;
+    document.getElementById("usuarioApellido2").innerText = usuario.apellido2;
+    document.getElementById("usuarioDetails").style.display = "block";
+
+    document.getElementById("eliminarUsuario").addEventListener("click", function() {
+        if (confirm("¿Estás seguro/a de eliminar este usuario?")) {
+            // Aquí debes realizar la lógica para eliminar el usuario.
+            alert("Usuario eliminado exitosamente");
+            // Aquí puedes redirigir al usuario a otra página o hacer cualquier otra acción necesaria.
+        }
+    });
+
+    document.getElementById("cancelar").addEventListener("click", function() {
+        // Puedes implementar aquí alguna acción al cancelar
+        // En este ejemplo, simplemente ocultamos los detalles del usuario
+        document.getElementById("usuarioDetails").style.display = "none";
+    });
+</script>
+</body>
+</html>

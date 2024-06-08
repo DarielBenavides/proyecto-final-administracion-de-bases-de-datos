@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eliminar Tipo de Correo Electrónico</title>
+    <link rel="stylesheet" href="Bootstrap/css/bootstrap.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-8 offset-md-2 mt-5">
+            <h1 class="text-center">Eliminar Tipo de Correo Electrónico</h1>
+            <div id="tipoCorreoDetails">
+                <h3>Detalles del Tipo de Correo Electrónico</h3>
+                <table class="table">
+                    <tbody>
+                        <tr>
+                            <th>ID Tipo de Correo:</th>
+                            <td id="tipoCorreoId">Valor del ID</td>
+                        </tr>
+                        <tr>
+                            <th>Tipo:</th>
+                            <td id="tipoCorreoTipo">Tipo de correo electrónico</td>
+                        </tr>
+                        <tr>
+                            <th>Descripción:</th>
+                            <td id="tipoCorreoDescripcion">Descripción del tipo de correo electrónico</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <button type="button" id="eliminarTipoCorreo" class="btn btn-danger">Eliminar Tipo de Correo Electrónico</button>
+                <button type="button" id="cancelar" class="btn btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Aquí puedes cargar los detalles del tipo de correo electrónico desde el servidor
+    // Simulación de datos
+    var tipoCorreo = {
+        id: 1,
+        tipo: "Personal",
+        descripcion: "Correo electrónico de uso personal"
+    };
+
+    // Mostrar los detalles del tipo de correo electrónico
+    document.getElementById("tipoCorreoId").innerText = tipoCorreo.id;
+    document.getElementById("tipoCorreoTipo").innerText = tipoCorreo.tipo;
+    document.getElementById("tipoCorreoDescripcion").innerText = tipoCorreo.descripcion;
+    document.getElementById("tipoCorreoDetails").style.display = "block";
+
+    document.getElementById("eliminarTipoCorreo").addEventListener("click", function() {
+        if (confirm("¿Estás seguro/a de eliminar este tipo de correo electrónico?")) {
+            // Aquí debes realizar la lógica para eliminar el tipo de correo electrónico.
+            alert("Tipo de correo electrónico eliminado exitosamente");
+            // Aquí puedes redirigir al usuario a otra página o hacer cualquier otra acción necesaria.
+        }
+    });
+
+    document.getElementById("cancelar").addEventListener("click", function() {
+        // Puedes implementar aquí alguna acción al cancelar
+        // En este ejemplo, simplemente ocultamos los detalles del tipo de correo electrónico
+        document.getElementById("tipoCorreoDetails").style.display = "none";
+    });
+</script>
+</body>
+</html>

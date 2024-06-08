@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Platos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<h1>Gestión de Platos</h1>
+
+<div class="container">
+    <form id="platoForm">
+        <label for="id_plato">ID Plato:</label>
+        <input type="number" id="id_plato" name="id_plato" required><br><br>
+        
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" name="nombre" required><br><br>
+        
+        <label for="descripcion">Descripción:</label>
+        <input type="text" id="descripcion" name="descripcion"><br><br>
+        
+        <label for="precio">Precio:</label>
+        <input type="number" id="precio" name="precio" step="0.01" required><br><br>
+        
+        <label for="comision">Comisión:</label>
+        <input type="number" id="comision" name="comision" step="0.01"><br><br>
+        
+        <label for="id_categoria">ID Categoría:</label>
+        <input type="number" id="id_categoria" name="id_categoria" required><br><br>
+        
+        <label for="id_restaurante">ID Restaurante:</label>
+        <input type="number" id="id_restaurante" name="id_restaurante" required><br><br>
+        
+        <button type="button" onclick="guardarPlato()">Guardar Plato</button>
+    </form>
+</div>
+
+<div class="container">
+    <h2>Platos Registrados</h2>
+    <table id="platoTable">
+        <thead>
+            <tr>
+                <th>ID Plato</th>
+                <th>Nombre</th>
+                <th>Descripción</th>
+                <th>Precio</th>
+                <th>Comisión</th>
+                <th>ID Categoría</th>
+                <th>ID Restaurante</th>
+            </tr>
+        </thead>
+        <tbody id="platoTableBody">
+            <!-- Los platos se llenarán dinámicamente aquí -->
+        </tbody>
+    </table>
+</div>
+
+<script src="function.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eliminar Restaurante</title>
+    <link rel="stylesheet" href="Bootstrap/css/bootstrap.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-8 offset-md-2 mt-5">
+            <h1 class="text-center">Eliminar Restaurante</h1>
+            <div id="restauranteDetails">
+                <h3>Detalles del Restaurante</h3>
+                <table class="table">
+                    <tbody>
+                        <tr>
+                            <th>ID:</th>
+                            <td id="restauranteId">Valor del ID</td>
+                        </tr>
+                        <tr>
+                            <th>Nombre:</th>
+                            <td id="restauranteNombre">Nombre del restaurante</td>
+                        </tr>
+                        <tr>
+                            <th>Descripción:</th>
+                            <td id="restauranteDescripcion">Descripción del restaurante</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <button type="button" id="eliminarRestaurante" class="btn btn-danger">Eliminar Restaurante</button>
+                <button type="button" id="cancelar" class="btn btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Aquí puedes cargar los detalles del restaurante desde el servidor
+    // Simulación de datos
+    var restaurante = {
+        id: 1,
+        nombre: "Nombre del restaurante",
+        descripcion: "Descripción del restaurante"
+    };
+
+    // Mostrar los detalles del restaurante
+    document.getElementById("restauranteId").innerText = restaurante.id;
+    document.getElementById("restauranteNombre").innerText = restaurante.nombre;
+    document.getElementById("restauranteDescripcion").innerText = restaurante.descripcion;
+    document.getElementById("restauranteDetails").style.display = "block";
+
+    document.getElementById("eliminarRestaurante").addEventListener("click", function() {
+        if (confirm("¿Estás seguro/a de eliminar este restaurante?")) {
+            // Aquí debes realizar la lógica para eliminar el restaurante.
+            alert("Restaurante eliminado exitosamente");
+            // Aquí puedes redirigir al usuario a otra página o hacer cualquier otra acción necesaria.
+        }
+    });
+
+    document.getElementById("cancelar").addEventListener("click", function() {
+        // Puedes implementar aquí alguna acción al cancelar
+        // En este ejemplo, simplemente ocultamos los detalles del restaurante
+        document.getElementById("restauranteDetails").style.display = "none";
+    });
+</script>
+</body>
+</html>
