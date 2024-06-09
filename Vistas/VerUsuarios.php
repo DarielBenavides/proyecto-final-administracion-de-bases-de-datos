@@ -1,5 +1,5 @@
 <?php
-include_once("../Controlador/ConexionBD.php");
+include_once ("../Controlador/ConexionBD.php");
 $miConexion = new ConexionBD();
 try {
     $conexion = $miConexion->ObtenerConexion();
@@ -31,26 +31,32 @@ try {
                 <th>Segundo Apellido</th>
                 <th>Acciones</th>
             </tr>
-            <?php if (isset($clientes) && is_array($clientes)) : ?>
-                <?php foreach ($clientes as $cliente) : ?>
+            <?php if (isset($clientes) && is_array($clientes)): ?>
+                <?php foreach ($clientes as $cliente): ?>
                     <tr>
                         <td><?php echo htmlspecialchars($cliente['p_cedula']); ?></td>
-                        <td><?php if (htmlspecialchars($cliente['p_id_rol']) == 1) : ?>
+                        <td><?php if (htmlspecialchars($cliente['p_id_rol']) == 1): ?>
                                 Cliente
-                            <?php endif; ?></td>
+                            <?php endif; ?>
+                        </td>
                         <td><?php echo htmlspecialchars($cliente['p_nombre_1']); ?></td>
                         <td><?php echo htmlspecialchars($cliente['p_nombre_2']); ?></td>
                         <td><?php echo htmlspecialchars($cliente['p_apellido_1']); ?></td>
                         <td><?php echo htmlspecialchars($cliente['p_apellido_2']); ?></td>
                         <td>
-                            <a href="../Vistas/Update/update_cliente.php?cedula=<?php echo urlencode($cliente['p_cedula']); ?>" class="btn btn-primary">Editar</a>
-                            <a href="../Vistas/VerDireccionesDeClientes.php?cedula=<?php echo urlencode($cliente['p_cedula']); ?>" class="btn btn-primary">Ver direcciones de cliente</a>
-                            <a href="../Vistas/VerCorreosDeCliente.php?cedula=<?php echo urlencode($cliente['p_cedula']); ?>" class="btn btn-primary">Ver correos de cliente</a>
-                            <a href="../Vistas/Delete/eliminar_cliente.php?cedula=<?php echo urlencode($cliente['p_cedula']); ?>" class="btn btn-danger" onclick="return confirm('¿Está seguro de que desea eliminar este cliente?');">Eliminar</a>
+                            <a href="../Vistas/Update/update_cliente.php?cedula=<?php echo urlencode($cliente['p_cedula']); ?>"
+                                class="btn btn-primary">Editar</a>
+                            <a href="../Vistas/VerDireccionesDeClientes.php?cedula=<?php echo urlencode($cliente['p_cedula']); ?>"
+                                class="btn btn-primary">Ver direcciones de cliente</a>
+                            <a href="../Vistas/VerCorreosDeCliente.php?cedula=<?php echo urlencode($cliente['p_cedula']); ?>"
+                                class="btn btn-primary">Ver correos de cliente</a>
+                            <a href="../Controlador/Delete/eliminar_usuario.php?cedula=<?php echo urlencode($cliente['p_cedula']); ?>"
+                                class="btn btn-danger"
+                                onclick="return confirm('¿Está seguro de que desea eliminar el usuario con los siguientes detalles?\n\nCédula: <?php echo htmlspecialchars($cliente['p_cedula']); ?>\nNombre: <?php echo htmlspecialchars(addslashes($cliente['p_nombre_1'] . ' ' . $cliente['p_nombre_2'])); ?>\nApellido: <?php echo htmlspecialchars(addslashes($cliente['p_apellido_1'] . ' ' . $cliente['p_apellido_2'])); ?>');">Eliminar</a>
                         </td>
                     </tr>
                 <?php endforeach; ?>
-            <?php else : ?>
+            <?php else: ?>
                 <tr>
                     <td colspan="5">No se encontraron clientes.</td>
                 </tr>

@@ -2,15 +2,15 @@
 class ConexionBD
 {
 
-    private  $DireccionIP = "";
+    private $DireccionIP = "";
     private $BaseDeDatos = "";
     private $Usuario = "";
     private $Contrasenya = "";
 
     public function __construct()
     {
-        $this->DireccionIP = "192.168.56.112";
-        $this->BaseDeDatos =  "TaCoMoLoCo";
+        $this->DireccionIP = "192.168.56.127";
+        $this->BaseDeDatos = "TaCoMoLoCo";
         $this->Usuario = "postgres";
         $this->Contrasenya = "linux";
     }
@@ -19,7 +19,7 @@ class ConexionBD
     {
         try {
             $conexion = new PDO("pgsql:host=$this->DireccionIP; dbname=$this->BaseDeDatos", $this->Usuario, $this->Contrasenya);
-        } catch (PDOException  $e) {
+        } catch (PDOException $e) {
             echo ("no nice  $e");
         }
         return $conexion;

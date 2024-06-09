@@ -1,5 +1,5 @@
 <?php
-include_once("../Controlador/ConexionBD.php");
+include_once ("../Controlador/ConexionBD.php");
 $miConexion = new ConexionBD();
 try {
     $conexion = $miConexion->ObtenerConexion();
@@ -28,20 +28,23 @@ try {
                 <th>ID País</th>
                 <th>Descripción</th>
             </tr>
-            <?php if (isset($provincias) && is_array($provincias)) : ?>
-                <?php foreach ($provincias as $provincia) : ?>
+            <?php if (isset($provincias) && is_array($provincias)): ?>
+                <?php foreach ($provincias as $provincia): ?>
                     <tr>
                         <td><?php echo htmlspecialchars($provincia['p_id_provincia']); ?></td>
                         <td><?php echo htmlspecialchars($provincia['p_nombre_provincia']); ?></td>
                         <td><?php echo htmlspecialchars($provincia['p_id_pais']); ?></td>
                         <td><?php echo htmlspecialchars($provincia['p_descripcion']); ?></td>
                         <td>
-                            <a href="../Vistas/Update/update_provincia.php?id_provincia=<?php echo urlencode($provincia['p_id_provincia']); ?>" class="btn btn-primary">Editar</a>
-                            <a href="../Vistas/Delete/eliminar_provincia.php?id_provincia=<?php echo urlencode($provincia['p_id_provincia']); ?>" class="btn btn-danger" onclick="return confirm('¿Está seguro de que desea eliminar esta provincia?');">Eliminar</a>
+                            <a href="../Vistas/Update/update_provincia.php?id_provincia=<?php echo urlencode($provincia['p_id_provincia']); ?>"
+                                class="btn btn-primary">Editar</a>
+                            <a href="../Controlador/Delete/eliminar_provincia.php?id_provincia=<?php echo urlencode($provincia['p_id_provincia']); ?>"
+                                class="btn btn-danger"
+                                onclick="return confirm('¿Está seguro de que desea eliminar esta provincia?\n\nID Provincia: <?php echo htmlspecialchars($provincia['p_id_provincia']); ?>\nNombre: <?php echo htmlspecialchars($provincia['p_nombre_provincia']); ?>\nID País: <?php echo htmlspecialchars($provincia['p_id_pais']); ?>\nDescripción: <?php echo htmlspecialchars($provincia['p_descripcion']); ?>');">Eliminar</a>
                         </td>
                     </tr>
                 <?php endforeach; ?>
-            <?php else : ?>
+            <?php else: ?>
                 <tr>
                     <td colspan="4">No se encontraron provincias.</td>
                 </tr>

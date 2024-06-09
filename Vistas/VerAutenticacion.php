@@ -1,5 +1,5 @@
 <?php
-include_once("../Controlador/ConexionBD.php");
+include_once ("../Controlador/ConexionBD.php");
 $miConexion = new ConexionBD();
 try {
     $conexion = $miConexion->ObtenerConexion();
@@ -28,20 +28,23 @@ try {
                 <th>Cedula</th>
                 <th>Descripción</th>
             </tr>
-            <?php if (isset($autenticaciones) && is_array($autenticaciones)) : ?>
-                <?php foreach ($autenticaciones as $autenticacion) : ?>
+            <?php if (isset($autenticaciones) && is_array($autenticaciones)): ?>
+                <?php foreach ($autenticaciones as $autenticacion): ?>
                     <tr>
                         <td><?php echo htmlspecialchars($autenticacion['p_usuario']); ?></td>
                         <td><?php echo htmlspecialchars($autenticacion['p_contrasena']); ?></td>
                         <td><?php echo htmlspecialchars($autenticacion['p_cedula']); ?></td>
                         <td><?php echo htmlspecialchars($autenticacion['p_descripcion']); ?></td>
                         <td>
-                            <a href="../Vistas/Update/update_autenticacion.php?usuario=<?php echo urlencode($autenticacion['p_usuario']); ?>" class="btn btn-primary">Editar</a>
-                            <a href="../Vistas/Delete/eliminar_autenticacion.php?usuario=<?php echo urlencode($autenticacion['p_usuario']); ?>" class="btn btn-danger" onclick="return confirm('¿Está seguro de que desea eliminar este cliente?');">Eliminar</a>
+                            <a href="../Vistas/Update/update_autenticacion.php?usuario=<?php echo urlencode($autenticacion['p_usuario']); ?>"
+                                class="btn btn-primary">Editar</a>
+                            <a href="../Controlador/Delete/eliminar_autenticacion.php?usuario=<?php echo urlencode($autenticacion['p_usuario']); ?>"
+                                class="btn btn-danger"
+                                onclick="return confirm('¿Está seguro de que desea eliminar esta autenticación?');">Eliminar</a>
                         </td>
                     </tr>
                 <?php endforeach; ?>
-            <?php else : ?>
+            <?php else: ?>
                 <tr>
                     <td colspan="5">No se encontraron clientes.</td>
                 </tr>

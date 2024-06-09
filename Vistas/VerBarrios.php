@@ -1,5 +1,5 @@
 <?php
-include_once("../Controlador/ConexionBD.php");
+include_once ("../Controlador/ConexionBD.php");
 $miConexion = new ConexionBD();
 
 try {
@@ -16,7 +16,7 @@ try {
     $totalPaginas = ceil($totalRegistros / $registrosPorPagina);
 
 
-    $paginaActual = isset($_GET['pagina']) ? (int)$_GET['pagina'] : 1;
+    $paginaActual = isset($_GET['pagina']) ? (int) $_GET['pagina'] : 1;
 
 
     $offset = ($paginaActual - 1) * $registrosPorPagina;
@@ -54,8 +54,8 @@ try {
                 <th>Descripción</th>
                 <th>Acciones</th>
             </tr>
-            <?php if (isset($barrios) && is_array($barrios)) : ?>
-                <?php foreach ($barrios as $barrio) : ?>
+            <?php if (isset($barrios) && is_array($barrios)): ?>
+                <?php foreach ($barrios as $barrio): ?>
                     <tr>
                         <td><?php echo htmlspecialchars($barrio['p_id_barrio']); ?></td>
                         <td><?php echo htmlspecialchars($barrio['p_nombre_barrio']); ?></td>
@@ -65,12 +65,15 @@ try {
                         <td><?php echo htmlspecialchars($barrio['p_id_pais']); ?></td>
                         <td><?php echo htmlspecialchars($barrio['p_descripcion']); ?></td>
                         <td>
-                            <a href="../Vistas/Update/update_barrios.php?id_barrio=<?php echo urlencode($barrio['p_id_barrio']); ?>" class="btn btn-primary">Editar</a>
-                            <a href="../Vistas/Delete/eliminar_barrios.php?id_barrio=<?php echo urlencode($barrio['p_id_barrio']); ?>" class="btn btn-danger" onclick="return confirm('¿Está seguro de que desea eliminar este cliente?');">Eliminar</a>
+                            <a href="../Vistas/Update/update_barrios.php?id_barrio=<?php echo urlencode($barrio['p_id_barrio']); ?>"
+                                class="btn btn-primary">Editar</a>
+                            <a href="../Controlador/Delete/eliminar_barrio.php?id_barrio=<?php echo urlencode($barrio['p_id_barrio']); ?>"
+                                class="btn btn-danger"
+                                onclick="return confirm('¿Estás seguro de que deseas eliminar este barrio?\n\nID Barrio: <?php echo htmlspecialchars($barrio['p_id_barrio']); ?>\nNombre Barrio: <?php echo htmlspecialchars($barrio['p_nombre_barrio']); ?>\nID Distrito: <?php echo htmlspecialchars($barrio['p_id_distrito']); ?>\nID Provincia: <?php echo htmlspecialchars($barrio['p_id_provincia']); ?>\nID Cantón: <?php echo htmlspecialchars($barrio['p_id_canton']); ?>\nID País: <?php echo htmlspecialchars($barrio['p_id_pais']); ?>\nDescripción: <?php echo htmlspecialchars($barrio['p_descripcion']); ?>');">Eliminar</a>
                         </td>
                     </tr>
                 <?php endforeach; ?>
-            <?php else : ?>
+            <?php else: ?>
                 <tr>
                     <td colspan="8">No se encontraron barrios.</td>
                 </tr>
@@ -78,9 +81,10 @@ try {
         </table>
         <nav aria-label="Page navigation">
             <ul class="pagination">
-                <?php if ($totalPaginas > 1) : ?>
-                    <?php for ($i = 1; $i <= $totalPaginas; $i++) : ?>
-                        <li class="page-item <?php if ($i == $paginaActual) echo 'active'; ?>">
+                <?php if ($totalPaginas > 1): ?>
+                    <?php for ($i = 1; $i <= $totalPaginas; $i++): ?>
+                        <li class="page-item <?php if ($i == $paginaActual)
+                            echo 'active'; ?>">
                             <a class="page-link" href="?pagina=<?php echo $i; ?>"><?php echo $i; ?></a>
                         </li>
                     <?php endfor; ?>

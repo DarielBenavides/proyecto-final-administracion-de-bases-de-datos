@@ -1,5 +1,5 @@
 <?php
-include_once("../Controlador/ConexionBD.php");
+include_once ("../Controlador/ConexionBD.php");
 $miConexion = new ConexionBD();
 try {
     $conexion = $miConexion->ObtenerConexion();
@@ -27,20 +27,24 @@ try {
                 <th>Nombre</th>
                 <th>Descripción</th>
             </tr>
-            <?php if (isset($restaurantes) && is_array($restaurantes)) : ?>
-                <?php foreach ($restaurantes as $restaurante) : ?>
+            <?php if (isset($restaurantes) && is_array($restaurantes)): ?>
+                <?php foreach ($restaurantes as $restaurante): ?>
                     <tr>
                         <td><?php echo htmlspecialchars($restaurante['p_id_restaurante']); ?></td>
                         <td><?php echo htmlspecialchars($restaurante['p_nombre']); ?></td>
                         <td><?php echo htmlspecialchars($restaurante['p_descripcion']); ?></td>
                         <td>
-                            <a href="../Vistas/Update/update_restaurante.php?id_restaurante=<?php echo urlencode($restaurante['p_id_restaurante']); ?>" class="btn btn-primary">Editar</a>
-                            <a href="../Vistas/VerDireccionDeRestaurante.php?id_restaurante=<?php echo urlencode($restaurante['p_id_restaurante']); ?>" class="btn btn-primary">Ver dirección de restaurante</a>
-                            <a href="../Vistas/Delete/eliminar_restaurante.php?id_restaurante=<?php echo urlencode($restaurante['p_id_restaurante']); ?>" class="btn btn-danger" onclick="return confirm('¿Está seguro de que desea eliminar este cliente?');">Eliminar</a>
+                            <a href="../Vistas/Update/update_restaurante.php?id_restaurante=<?php echo urlencode($restaurante['p_id_restaurante']); ?>"
+                                class="btn btn-primary">Editar</a>
+                            <a href="../Vistas/VerDireccionDeRestaurante.php?id_restaurante=<?php echo urlencode($restaurante['p_id_restaurante']); ?>"
+                                class="btn btn-primary">Ver dirección de restaurante</a>
+                            <a href="../Controlador/Delete/eliminar_restaurante.php?id_restaurante=<?php echo urlencode($restaurante['p_id_restaurante']); ?>"
+                                class="btn btn-danger"
+                                onclick="return confirm('¿Está seguro de que desea eliminar el restaurante con los siguientes detalles?\n\nID: <?php echo htmlspecialchars($restaurante['p_id_restaurante']); ?>\nNombre: <?php echo htmlspecialchars(addslashes($restaurante['p_nombre'])); ?>\nDescripción: <?php echo htmlspecialchars(addslashes($restaurante['p_descripcion'])); ?>');">Eliminar</a>
                         </td>
                     </tr>
                 <?php endforeach; ?>
-            <?php else : ?>
+            <?php else: ?>
                 <tr>
                     <td colspan="3">No se encontraron restaurantes.</td>
                 </tr>

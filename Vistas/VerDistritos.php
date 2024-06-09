@@ -1,5 +1,5 @@
 <?php
-include_once("../Controlador/ConexionBD.php");
+include_once ("../Controlador/ConexionBD.php");
 $miConexion = new ConexionBD();
 try {
     $conexion = $miConexion->ObtenerConexion();
@@ -7,7 +7,7 @@ try {
 
     $registrosPorPagina = 15;
     $totalPaginas = ceil($totalRegistros / $registrosPorPagina);
-    $paginaActual = isset($_GET['pagina']) ? (int)$_GET['pagina'] : 1;
+    $paginaActual = isset($_GET['pagina']) ? (int) $_GET['pagina'] : 1;
     if ($paginaActual < 1) {
         $paginaActual = 1;
     } elseif ($paginaActual > $totalPaginas) {
@@ -46,8 +46,8 @@ try {
                 <th>Descripción</th>
                 <th>Acciones</th>
             </tr>
-            <?php if (isset($distritos) && is_array($distritos)) : ?>
-                <?php foreach ($distritos as $distrito) : ?>
+            <?php if (isset($distritos) && is_array($distritos)): ?>
+                <?php foreach ($distritos as $distrito): ?>
                     <tr>
                         <td><?php echo htmlspecialchars($distrito['p_id_distrito']); ?></td>
                         <td><?php echo htmlspecialchars($distrito['p_nombre_distrito']); ?></td>
@@ -56,12 +56,15 @@ try {
                         <td><?php echo htmlspecialchars($distrito['p_id_pais']); ?></td>
                         <td><?php echo htmlspecialchars($distrito['p_descripcion']); ?></td>
                         <td>
-                            <a href="../Vistas/Update/update_distritos.php?id_distrito=<?php echo urlencode($distrito['p_id_distrito']); ?>" class="btn btn-primary">Editar</a>
-                            <a href="../Vistas/Delete/eliminar_distritos.php?id_distrito=<?php echo urlencode($distrito['p_id_distrito']); ?>" class="btn btn-danger" onclick="return confirm('¿Está seguro de que desea eliminar este distrito?');">Eliminar</a>
+                            <a href="../Vistas/Update/update_distritos.php?id_distrito=<?php echo urlencode($distrito['p_id_distrito']); ?>"
+                                class="btn btn-primary">Editar</a>
+                            <a href="../Controlador/Delete/eliminar_distritos.php?id_distrito=<?php echo urlencode($distrito['p_id_distrito']); ?>"
+                                class="btn btn-danger"
+                                onclick="return confirm('¿Está seguro de que desea eliminar este distrito?\n\nID Distrito: <?php echo htmlspecialchars($distrito['p_id_distrito']); ?>\nNombre Distrito: <?php echo htmlspecialchars($distrito['p_nombre_distrito']); ?>\nID Cantón: <?php echo htmlspecialchars($distrito['p_id_canton']); ?>\nID Provincia: <?php echo htmlspecialchars($distrito['p_id_provincia']); ?>\nID País: <?php echo htmlspecialchars($distrito['p_id_pais']); ?>\nDescripción: <?php echo htmlspecialchars($distrito['p_descripcion']); ?>');">Eliminar</a>
                         </td>
                     </tr>
                 <?php endforeach; ?>
-            <?php else : ?>
+            <?php else: ?>
                 <tr>
                     <td colspan="7">No se encontraron distritos.</td>
                 </tr>

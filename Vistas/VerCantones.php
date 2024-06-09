@@ -1,5 +1,5 @@
 <?php
-include_once("../Controlador/ConexionBD.php");
+include_once ("../Controlador/ConexionBD.php");
 $miConexion = new ConexionBD();
 try {
     $conexion = $miConexion->ObtenerConexion();
@@ -9,7 +9,7 @@ try {
 
     $registrosPorPagina = 15;
     $totalPaginas = ceil($totalRegistros / $registrosPorPagina);
-    $paginaActual = isset($_GET['pagina']) ? (int)$_GET['pagina'] : 1;
+    $paginaActual = isset($_GET['pagina']) ? (int) $_GET['pagina'] : 1;
     $offset = ($paginaActual - 1) * $registrosPorPagina;
     $stmt = $conexion->prepare("SELECT * FROM obtener_cantones() LIMIT :limit OFFSET :offset");
     $stmt->bindParam(':limit', $registrosPorPagina, PDO::PARAM_INT);
@@ -41,8 +41,8 @@ try {
                 <th>Descripción</th>
                 <th>Acciones</th>
             </tr>
-            <?php if (isset($cantones) && is_array($cantones)) : ?>
-                <?php foreach ($cantones as $canton) : ?>
+            <?php if (isset($cantones) && is_array($cantones)): ?>
+                <?php foreach ($cantones as $canton): ?>
                     <tr>
                         <td><?php echo htmlspecialchars($canton['p_id_canton']); ?></td>
                         <td><?php echo htmlspecialchars($canton['p_nombre_canton']); ?></td>
@@ -50,12 +50,15 @@ try {
                         <td><?php echo htmlspecialchars($canton['p_id_pais']); ?></td>
                         <td><?php echo htmlspecialchars($canton['p_descripcion']); ?></td>
                         <td>
-                            <a href="../Vistas/Update/update_cantones.php?id_canton=<?php echo urlencode($canton['p_id_canton']); ?>" class="btn btn-primary">Editar</a>
-                            <a href="../Vistas/Delete/eliminar_cantones.php?id_canton=<?php echo urlencode($canton['p_id_canton']); ?>" class="btn btn-danger" onclick="return confirm('¿Está seguro de que desea eliminar este cliente?');">Eliminar</a>
+                            <a href="../Vistas/Update/update_cantones.php?id_canton=<?php echo urlencode($canton['p_id_canton']); ?>"
+                                class="btn btn-primary">Editar</a>
+                            <a href="../Controlador/Delete/eliminar_cantones.php?id_canton=<?php echo urlencode($canton['p_id_canton']); ?>"
+                                class="btn btn-danger"
+                                onclick="return confirm('¿Estás seguro de que deseas eliminar este cantón?\n\nID Cantón: <?php echo htmlspecialchars($canton['p_id_canton']); ?>\nNombre Cantón: <?php echo htmlspecialchars($canton['p_nombre_canton']); ?>\nID Provincia: <?php echo htmlspecialchars($canton['p_id_provincia']); ?>\nID País: <?php echo htmlspecialchars($canton['p_id_pais']); ?>\nDescripción: <?php echo htmlspecialchars($canton['p_descripcion']); ?>');">Eliminar</a>
                         </td>
                     </tr>
                 <?php endforeach; ?>
-            <?php else : ?>
+            <?php else: ?>
                 <tr>
                     <td colspan="6">No se encontraron cantones.</td>
                 </tr>
@@ -63,8 +66,9 @@ try {
         </table>
         <nav aria-label="Page navigation">
             <ul class="pagination">
-                <?php for ($i = 1; $i <= $totalPaginas; $i++) : ?>
-                    <li class="page-item <?php if ($i == $paginaActual) echo 'active'; ?>">
+                <?php for ($i = 1; $i <= $totalPaginas; $i++): ?>
+                    <li class="page-item <?php if ($i == $paginaActual)
+                        echo 'active'; ?>">
                         <a class="page-link" href="?pagina=<?php echo $i; ?>"><?php echo $i; ?></a>
                     </li>
                 <?php endfor; ?>
