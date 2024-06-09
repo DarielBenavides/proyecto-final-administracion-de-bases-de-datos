@@ -3,6 +3,7 @@ require '../../Controlador/ConexionBD.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
+
     $id_tipo_telefono = $_POST['id_tipo_telefono'];
     $tipo = $_POST['tipo'];
     $descripcion = $_POST['descripcion'];
