@@ -4,59 +4,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Áreas de Cobertura de Restaurantes</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="../../Bootstrap/css/bootstrap.min.css">
+    <title>Actualizar Área de Cobertura</title>
 </head>
 
 <body>
-
-    <h1>Áreas de Cobertura de Restaurantes</h1>
-
     <div class="container">
-        <form id="coberturaForm">
-            <label for="id_area_cobertura">ID Área de Cobertura:</label>
-            <input type="number" id="id_area_cobertura" name="id_area_cobertura" required><br><br>
-
-            <label for="id_restaurante">ID Restaurante:</label>
-            <input type="number" id="id_restaurante" name="id_restaurante" required><br><br>
-
-            <label for="id_provincia">ID Provincia:</label>
-            <input type="number" id="id_provincia" name="id_provincia" required><br><br>
-
-            <label for="id_canton">ID Cantón:</label>
-            <input type="number" id="id_canton" name="id_canton" required><br><br>
-
-            <label for="id_distrito">ID Distrito:</label>
-            <input type="number" id="id_distrito" name="id_distrito" required><br><br>
-
-            <label for="id_pais">ID País:</label>
-            <input type="number" id="id_pais" name="id_pais"><br><br>
-
-            <button type="button" onclick="guardar()">Guardar Área de Cobertura</button>
-        </form>
+        <div class="row">
+            <div class="col-md-6 offset-md-3 mt-5">
+                <h1 class="text-center mb-4">Insertar Área de Cobertura</h1>
+                <form method="post" action="../../Controlador/Create/crear_area_cobertura.php">
+                    <div class="mb-3">
+                        <label for="id_area" class="form-label">ID Área de Cobertura:</label>
+                        <input type="text" name="id_area" id="id_area" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="id_restaurante" class="form-label">ID Restaurante:</label>
+                        <input type="number" name="id_restaurante" id="id_restaurante" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="id_provincia" class="form-label">ID Provincia:</label>
+                        <input type="number" name="id_provincia" id="id_provincia" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="id_canton" class="form-label">ID Cantón:</label>
+                        <input type="number" name="id_canton" id="id_canton" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="id_distrito" class="form-label">ID Distrito:</label>
+                        <input type="number" name="id_distrito" id="id_distrito" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="id_pais" class="form-label">ID País:</label>
+                        <input type="number" name="id_pais" id="id_pais" class="form-control" required>
+                    </div>
+                    <div class="container">
+                        <input type="submit" value="Agregar" class="btn btn-primary">
+                        <a href="../VerAreaCobertura.php" class="btn btn-primary">Regresar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
     </div>
-
-    <div class="container">
-        <h2>Áreas de Cobertura Guardadas</h2>
-        <table id="coberturaTable">
-            <thead>
-                <tr>
-                    <th>ID Área de Cobertura</th>
-                    <th>ID Restaurante</th>
-                    <th>ID Provincia</th>
-                    <th>ID Cantón</th>
-                    <th>ID Distrito</th>
-                    <th>ID País</th>
-                </tr>
-            </thead>
-            <tbody id="coberturaTableBody">
-                <!-- Las áreas de cobertura se llenarán dinámicamente aquí -->
-            </tbody>
-        </table>
-    </div>
-
-    <script src="function.js"></script>
-
 </body>
 
 </html>

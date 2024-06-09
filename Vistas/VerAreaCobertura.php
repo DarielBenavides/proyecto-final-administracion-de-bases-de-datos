@@ -4,26 +4,7 @@ $miConexion = new ConexionBD();
 
 try {
     $conexion = $miConexion->ObtenerConexion();
-
-
-    $totalRegistrosStmt = $conexion->query("SELECT COUNT(*) FROM areas_cobertura_restaurante");
-    $totalRegistros = $totalRegistrosStmt->fetchColumn();
-
-
-    $registrosPorPagina = 15;
-
-    $totalPaginas = ceil($totalRegistros / $registrosPorPagina);
-
-
-    $paginaActual = isset($_GET['pagina']) ? (int)$_GET['pagina'] : 1;
-
-    $offset = ($paginaActual - 1) * $registrosPorPagina;
-
-
-    $stmt = $conexion->prepare("SELECT * FROM areas_cobertura_restaurante LIMIT :limit OFFSET :offset");
-    $stmt->bindParam(':limit', $registrosPorPagina, PDO::PARAM_INT);
-    $stmt->bindParam(':offset', $offset, PDO::PARAM_INT);
-    $stmt->execute();
+    $stmt = $conexion->query("SELECT * FROM area_cobertura_restaurante");
     $areas = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
     echo "Error al ejecutar: " . $e->getMessage();
@@ -51,7 +32,7 @@ try {
                 <th>ID País</th>
                 <th>Acciones</th>
             </tr>
-            <?php if (isset($areas) && is_array($areas)) : ?>
+            <?php if (!empty($areas)) : ?>
                 <?php foreach ($areas as $area) : ?>
                     <tr>
                         <td><?php echo htmlspecialchars($area['id_area_cobertura']); ?></td>
@@ -61,30 +42,21 @@ try {
                         <td><?php echo htmlspecialchars($area['id_distrito']); ?></td>
                         <td><?php echo htmlspecialchars($area['id_pais']); ?></td>
                         <td>
-                            <a href="../Vistas/Insert/Insert_Area_Cobertura.php?id_area_cobertura=<?php echo urlencode($area['id_area_cobertura']); ?>" class="btn btn-primary">Insertar</a>
                         </td>
                     </tr>
-                    <tr>
-
-                    </tr>
                 <?php endforeach; ?>
+                <tr>
+                    <td colspan="7"><a href="../Vistas/Insert/Insert_Area_Cobertura.php" class="btn btn-primary">Ingresar nuevo</a></td>
+                </tr>
             <?php else : ?>
                 <tr>
                     <td colspan="7">No se encontraron áreas de cobertura.</td>
                 </tr>
+                <tr>
+                    <td colspan="7"><a href="../Vistas/Insert/Insert_Area_Cobertura.php" class="btn btn-primary">Ingresar nuevo</a></td>
+                </tr>
             <?php endif; ?>
         </table>
-        <nav aria-label="Page navigation">
-            <ul class="pagination">
-                <?php if ($totalPaginas > 1) : ?>
-                    <?php for ($i = 1; $i <= $totalPaginas; $i++) : ?>
-                        <li class="page-item <?php if ($i == $paginaActual) echo 'active'; ?>">
-                            <a class="page-link" href="?pagina=<?php echo $i; ?>"><?php echo $i; ?></a>
-                        </li>
-                    <?php endfor; ?>
-                <?php endif; ?>
-            </ul>
-        </nav>
     </div>
 </body>
 

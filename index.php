@@ -43,6 +43,9 @@
                     <li class="nav-item">
                         <a href="Vistas/VerEstadoPedidoCliente.php" class="nav-link text-dark">Ver Distritos</a>
                     </li>
+                    <li class="nav-item">
+                        <a href="Vistas/VerAreaCobertura.php" class="nav-link text-dark">Ver Area Cobertura</a>
+                    </li>
                 </ul>
             </div>
         </div>
