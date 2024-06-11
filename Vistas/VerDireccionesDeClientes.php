@@ -1,5 +1,5 @@
 <?php
-include_once ("../Controlador/ConexionBD.php");
+include_once("../Controlador/ConexionBD.php");
 
 $cedula = isset($_GET['cedula']) ? $_GET['cedula'] : '';
 
@@ -26,7 +26,7 @@ try {
 <body>
     <h2 class="display-4">Lista de direcciones de clientes</h2>
     <div class="container">
-        <table class="table">
+        <table class="table table-sm">
             <tr>
                 <th>Id direccion</th>
                 <th>Id provincia</th>
@@ -36,8 +36,8 @@ try {
                 <th>Id pais</th>
                 <th>Cedula</th>
             </tr>
-            <?php if (!empty($direccionClientes)): ?>
-                <?php foreach ($direccionClientes as $direccion): ?>
+            <?php if (!empty($direccionClientes)) : ?>
+                <?php foreach ($direccionClientes as $direccion) : ?>
                     <tr>
                         <td><?php echo htmlspecialchars($direccion['p_id_direccion']); ?></td>
                         <td><?php echo htmlspecialchars($direccion['p_id_provincia']); ?></td>
@@ -49,14 +49,12 @@ try {
                         <td>
                             <a href="../Vistas/VerUsuarios.php" class="btn btn-primary">Regresar</a>
                             <a href="agregarlaruta.a" class="btn btn-primary">Agregar nueva direccion</a>
-                            <a href="../Controlador/Delete/eliminar_direccion_cliente.php?id=<?php echo urlencode($direccion['p_id_direccion']); ?>&cedula=<?php echo urlencode($direccion['p_cedula']); ?>"
-                                class="btn btn-danger"
-                                onclick="return confirm('¿Está seguro de que desea eliminar esta dirección?\n\nID Dirección: <?php echo htmlspecialchars($direccion['p_id_direccion']); ?>\nID Provincia: <?php echo htmlspecialchars($direccion['p_id_provincia']); ?>\nID Cantón: <?php echo htmlspecialchars($direccion['p_id_canton']); ?>\nID Distrito: <?php echo htmlspecialchars($direccion['p_id_distrito']); ?>\nID Barrio: <?php echo htmlspecialchars($direccion['p_id_barrio']); ?>\nID País: <?php echo htmlspecialchars($direccion['p_id_pais']); ?>\nCédula: <?php echo htmlspecialchars($direccion['p_cedula']); ?>');">Eliminar</a>
+                            <a href="../Controlador/Delete/eliminar_direccion_cliente.php?id=<?php echo urlencode($direccion['p_id_direccion']); ?>&cedula=<?php echo urlencode($direccion['p_cedula']); ?>" class="btn btn-danger" onclick="return confirm('¿Está seguro de que desea eliminar esta dirección?\n\nID Dirección: <?php echo htmlspecialchars($direccion['p_id_direccion']); ?>\nID Provincia: <?php echo htmlspecialchars($direccion['p_id_provincia']); ?>\nID Cantón: <?php echo htmlspecialchars($direccion['p_id_canton']); ?>\nID Distrito: <?php echo htmlspecialchars($direccion['p_id_distrito']); ?>\nID Barrio: <?php echo htmlspecialchars($direccion['p_id_barrio']); ?>\nID País: <?php echo htmlspecialchars($direccion['p_id_pais']); ?>\nCédula: <?php echo htmlspecialchars($direccion['p_cedula']); ?>');">Eliminar</a>
 
                         </td>
                     </tr>
                 <?php endforeach; ?>
-            <?php else: ?>
+            <?php else : ?>
                 <tr>
                     <td colspan="8">No se encontraron direcciones del cliente.
                         <a href="../Vistas/VerUsuarios.php" class="link"> Regresar</a>

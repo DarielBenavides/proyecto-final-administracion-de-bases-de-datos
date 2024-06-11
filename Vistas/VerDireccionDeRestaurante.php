@@ -1,5 +1,5 @@
 <?php
-include_once ("../Controlador/ConexionBD.php");
+include_once("../Controlador/ConexionBD.php");
 
 $id_restaurante = isset($_GET['id_restaurante']) ? $_GET['id_restaurante'] : '';
 $direccionRestaurante = [];
@@ -24,7 +24,7 @@ try {
 <body>
     <h2 class="display-4">Lista de direccion del restaurante</h2>
     <div class="container">
-        <table class="table">
+        <table class="table table-sm">
             <tr>
                 <th>Id direccion</th>
                 <th>Id provincia</th>
@@ -34,8 +34,8 @@ try {
                 <th>Id pais</th>
                 <th>Id restaurante</th>
             </tr>
-            <?php if (!empty($direccionRestaurante)): ?>
-                <?php foreach ($direccionRestaurante as $direccion): ?>
+            <?php if (!empty($direccionRestaurante)) : ?>
+                <?php foreach ($direccionRestaurante as $direccion) : ?>
                     <tr>
                         <td><?php echo htmlspecialchars($direccion['p_id_direccion_restaurante']); ?></td>
                         <td><?php echo htmlspecialchars($direccion['p_id_provincia']); ?></td>
@@ -50,14 +50,11 @@ try {
                         </td>
                     </tr>
                 <?php endforeach; ?>
-            <?php else: ?>
+            <?php else : ?>
                 <tr>
                     <td colspan="8">No se encontraron direcciones del restaurante.
                         <a href="../Vistas/VerUsuarios.php" class="link"> Regresar</a>
                         <a href="agregarlaruta.a" class="link">Agregar dirección</a>
-                        <a href="../Controlador/Delete/eliminar_direccion_cliente.php?id_direccion=<?php echo urlencode($direccion['p_id_direccion_restaurante']); ?>"
-                            class="btn btn-danger"
-                            onclick="return confirm('¿Está seguro de que desea eliminar esta dirección de cliente con los siguientes detalles?\n\nID Dirección: <?php echo htmlspecialchars($direccion['p_id_direccion_restaurante']); ?>\nProvincia: <?php echo htmlspecialchars($direccion['p_id_provincia']); ?>\nCantón: <?php echo htmlspecialchars($direccion['p_id_canton']); ?>\nDistrito: <?php echo htmlspecialchars($direccion['p_id_distrito']); ?>\nBarrio: <?php echo htmlspecialchars($direccion['p_id_barrio']); ?>\nPaís: <?php echo htmlspecialchars($direccion['p_id_pais']); ?>');">Eliminar</a>
                     </td>
                     <td> </td>
                 </tr>

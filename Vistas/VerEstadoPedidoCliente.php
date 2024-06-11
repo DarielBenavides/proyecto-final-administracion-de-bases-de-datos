@@ -20,9 +20,8 @@ try {
 
 <body>
     <h2 class="display-4">Lista de estados de los pedidos</h2>
-    <div class="container
-">
-        <table class="table">
+    <div class="container">
+        <table class="table table-sm">
             <tr>
                 <th>ID Pedido Cliente</th>
                 <th>Cédula</th>

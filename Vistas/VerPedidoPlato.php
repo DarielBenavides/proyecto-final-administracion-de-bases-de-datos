@@ -21,7 +21,7 @@ try {
 <body>
     <h2 class="display-4">Lista de Pedido Platos</h2>
     <div class="container">
-        <table class="table">
+        <table class="table table-sm">
             <tr>
                 <th>ID Pedido Plato</th>
                 <th>ID Pedido</th>

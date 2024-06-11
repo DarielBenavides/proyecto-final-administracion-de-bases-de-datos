@@ -22,7 +22,7 @@ try {
 <body>
     <h2 class="display-4">Lista de Áreas de Cobertura</h2>
     <div class="container">
-        <table class="table">
+        <table class="table table-sm">
             <tr>
                 <th>ID Área</th>
                 <th>ID Restaurante</th>

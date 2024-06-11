@@ -1,15 +1,19 @@
 <?php
-include_once ("../Controlador/ConexionBD.php");
+include_once("../Controlador/ConexionBD.php");
 $miConexion = new ConexionBD();
 try {
     $conexion = $miConexion->ObtenerConexion();
-
-
     $totalRegistros = $conexion->query("SELECT COUNT(*) FROM obtener_cantones()")->fetchColumn();
 
     $registrosPorPagina = 15;
     $totalPaginas = ceil($totalRegistros / $registrosPorPagina);
     $paginaActual = isset($_GET['pagina']) ? (int) $_GET['pagina'] : 1;
+    if ($paginaActual < 1) {
+        $paginaActual = 1;
+    } elseif ($paginaActual > $totalPaginas) {
+        $paginaActual = $totalPaginas;
+    }
+
     $offset = ($paginaActual - 1) * $registrosPorPagina;
     $stmt = $conexion->prepare("SELECT * FROM obtener_cantones() LIMIT :limit OFFSET :offset");
     $stmt->bindParam(':limit', $registrosPorPagina, PDO::PARAM_INT);
@@ -32,7 +36,7 @@ try {
 <body>
     <h2 class="display-4">Lista de Cantones</h2>
     <div class="container">
-        <table class="table">
+        <table class="table table-sm">
             <tr>
                 <th>Id cantón</th>
                 <th>Cantón</th>
@@ -41,8 +45,8 @@ try {
                 <th>Descripción</th>
                 <th>Acciones</th>
             </tr>
-            <?php if (isset($cantones) && is_array($cantones)): ?>
-                <?php foreach ($cantones as $canton): ?>
+            <?php if (isset($cantones) && is_array($cantones)) : ?>
+                <?php foreach ($cantones as $canton) : ?>
                     <tr>
                         <td><?php echo htmlspecialchars($canton['p_id_canton']); ?></td>
                         <td><?php echo htmlspecialchars($canton['p_nombre_canton']); ?></td>
@@ -50,15 +54,12 @@ try {
                         <td><?php echo htmlspecialchars($canton['p_id_pais']); ?></td>
                         <td><?php echo htmlspecialchars($canton['p_descripcion']); ?></td>
                         <td>
-                            <a href="../Vistas/Update/update_cantones.php?id_canton=<?php echo urlencode($canton['p_id_canton']); ?>"
-                                class="btn btn-primary">Editar</a>
-                            <a href="../Controlador/Delete/eliminar_cantones.php?id_canton=<?php echo urlencode($canton['p_id_canton']); ?>"
-                                class="btn btn-danger"
-                                onclick="return confirm('¿Estás seguro de que deseas eliminar este cantón?\n\nID Cantón: <?php echo htmlspecialchars($canton['p_id_canton']); ?>\nNombre Cantón: <?php echo htmlspecialchars($canton['p_nombre_canton']); ?>\nID Provincia: <?php echo htmlspecialchars($canton['p_id_provincia']); ?>\nID País: <?php echo htmlspecialchars($canton['p_id_pais']); ?>\nDescripción: <?php echo htmlspecialchars($canton['p_descripcion']); ?>');">Eliminar</a>
+                            <a href="../Vistas/Update/update_cantones.php?id_canton=<?php echo urlencode($canton['p_id_canton']); ?>" class="btn btn-primary">Editar</a>
+                            <a href="../Controlador/Delete/eliminar_cantones.php?id_canton=<?php echo urlencode($canton['p_id_canton']); ?>" class="btn btn-danger" onclick="return confirm('¿Estás seguro de que deseas eliminar este cantón?\n\nID Cantón: <?php echo htmlspecialchars($canton['p_id_canton']); ?>\nNombre Cantón: <?php echo htmlspecialchars($canton['p_nombre_canton']); ?>\nID Provincia: <?php echo htmlspecialchars($canton['p_id_provincia']); ?>\nID País: <?php echo htmlspecialchars($canton['p_id_pais']); ?>\nDescripción: <?php echo htmlspecialchars($canton['p_descripcion']); ?>');">Eliminar</a>
                         </td>
                     </tr>
                 <?php endforeach; ?>
-            <?php else: ?>
+            <?php else : ?>
                 <tr>
                     <td colspan="6">No se encontraron cantones.</td>
                 </tr>
@@ -66,12 +67,19 @@ try {
         </table>
         <nav aria-label="Page navigation">
             <ul class="pagination">
-                <?php for ($i = 1; $i <= $totalPaginas; $i++): ?>
-                    <li class="page-item <?php if ($i == $paginaActual)
-                        echo 'active'; ?>">
-                        <a class="page-link" href="?pagina=<?php echo $i; ?>"><?php echo $i; ?></a>
-                    </li>
-                <?php endfor; ?>
+                <?php
+                $paginaInicio = max(1, $paginaActual - 1);
+                $paginaFin = min($totalPaginas, $paginaActual + 1);
+                if ($paginaActual > 1) {
+                    echo '<li class="page-item"><a class="page-link" href="?pagina=' . ($paginaActual - 1) . '">Anterior</a></li>';
+                }
+                for ($i = $paginaInicio; $i <= $paginaFin; $i++) {
+                    echo '<li class="page-item ' . ($i == $paginaActual ? 'active' : '') . '"><a class="page-link" href="?pagina=' . $i . '">' . $i . '</a></li>';
+                }
+                if ($paginaActual < $totalPaginas) {
+                    echo '<li class="page-item"><a class="page-link" href="?pagina=' . ($paginaActual + 1) . '">Siguiente</a></li>';
+                }
+                ?>
             </ul>
         </nav>
     </div>
