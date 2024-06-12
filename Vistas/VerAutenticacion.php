@@ -40,7 +40,11 @@ try {
                             <a href="../Controlador/Delete/eliminar_autenticacion.php?usuario=<?php echo urlencode($autenticacion['p_usuario']); ?>" class="btn btn-danger" onclick="return confirm('¿Está seguro de que desea eliminar esta autenticación?');">Eliminar</a>
                         </td>
                     </tr>
-                <?php endforeach; ?>
+                    <?php endforeach; ?>
+                <td colspan="7">
+                            <a href="../Vistas/Insert/autenticacion.php" class="btn btn-primary">Ingresar nuevo</a>
+                        </td>
+                    </tr>
             <?php else : ?>
                 <tr>
                     <td colspan="5">No se encontraron clientes.</td>

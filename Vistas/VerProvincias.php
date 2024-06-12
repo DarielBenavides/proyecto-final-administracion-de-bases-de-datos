@@ -40,7 +40,11 @@ try {
                             <a href="../Controlador/Delete/eliminar_provincia.php?id_provincia=<?php echo urlencode($provincia['p_id_provincia']); ?>" class="btn btn-danger" onclick="return confirm('¿Está seguro de que desea eliminar esta provincia?\n\nID Provincia: <?php echo htmlspecialchars($provincia['p_id_provincia']); ?>\nNombre: <?php echo htmlspecialchars($provincia['p_nombre_provincia']); ?>\nID País: <?php echo htmlspecialchars($provincia['p_id_pais']); ?>\nDescripción: <?php echo htmlspecialchars($provincia['p_descripcion']); ?>');">Eliminar</a>
                         </td>
                     </tr>
-                <?php endforeach; ?>
+                    <?php endforeach; ?>
+                <td colspan="7">
+                            <a href="../Vistas/Insert/provincias.php" class="btn btn-primary">Ingresar nuevo</a>
+                        </td>
+                    </tr>
             <?php else : ?>
                 <tr>
                     <td colspan="4">No se encontraron provincias.</td>

@@ -42,7 +42,11 @@ try {
                             <a href="../Vistas/Delete/eliminar_telefono.php?id_telefono=<?php echo urlencode($telefono['p_id_telefono']); ?>" class="btn btn-danger" onclick="return confirm('¿Está seguro de que desea eliminar este teléfono?');">Eliminar</a>
                         </td>
                     </tr>
-                <?php endforeach; ?>
+                    <?php endforeach; ?>
+                <td colspan="7">
+                            <a href="../Vistas/Insert/telefonos.php" class="btn btn-primary">Ingresar nuevo</a>
+                        </td>
+                    </tr>
             <?php else : ?>
                 <tr>
                     <td colspan="5">No se encontraron teléfonos.</td>

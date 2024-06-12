@@ -69,12 +69,18 @@ try {
                             <a href="../Controlador/Delete/eliminar_barrio.php?id_barrio=<?php echo urlencode($barrio['p_id_barrio']); ?>" class="btn btn-danger" onclick="return confirm('¿Estás seguro de que deseas eliminar este barrio?\n\nID Barrio: <?php echo htmlspecialchars($barrio['p_id_barrio']); ?>\nNombre Barrio: <?php echo htmlspecialchars($barrio['p_nombre_barrio']); ?>\nID Distrito: <?php echo htmlspecialchars($barrio['p_id_distrito']); ?>\nID Provincia: <?php echo htmlspecialchars($barrio['p_id_provincia']); ?>\nID Cantón: <?php echo htmlspecialchars($barrio['p_id_canton']); ?>\nID País: <?php echo htmlspecialchars($barrio['p_id_pais']); ?>\nDescripción: <?php echo htmlspecialchars($barrio['p_descripcion']); ?>');">Eliminar</a>
                         </td>
                     </tr>
-                <?php endforeach; ?>
-            <?php else : ?>
-                <tr>
-                    <td colspan="8">No se encontraron barrios.</td>
-                </tr>
-            <?php endif; ?>
+                    <?php endforeach; ?>
+                    <td colspan="7">
+                            <a href="../Vistas/Insert/barrios.php" class="btn btn-primary">Ingresar nuevo</a>
+                        </td>
+                    </tr>
+                <?php else : ?>
+                    <tr>
+                        <td colspan="7">No se encontraron áreas de cobertura.</td>
+                    </tr>
+                    <tr>
+                   
+                <?php endif; ?>
         </table>
         <nav aria-label="Page navigation">
             <ul class="pagination">

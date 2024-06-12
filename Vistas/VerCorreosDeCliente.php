@@ -48,15 +48,19 @@ try {
                             <a href="agregarlaruta.a" class="btn btn-primary">Agregar nuevo correo</a>
                         </td>
                     </tr>
-                <?php endforeach; ?>
+                    <?php endforeach; ?>
+                
             <?php else : ?>
                 <tr>
-                    <td colspan="5">No se encontraron direcciones del cliente.
-                        <a href="../Vistas/VerUsuarios.php" class="link"> Regresar</a>
-                        <a href="agregarlaruta.a" class="link">Agregar correo</a>
-                    </td>
-                    <td> </td>
+                <td colspan="5">No se encontraron direcciones del cliente.
+                    
                 </tr>
+            </td>
+                    <td colspan="5">
+                    <a href="../Vistas/VerUsuarios.php" class="btn btn-primary"> Regresar</a>
+                    <a href="../Vistas/Insert/correo_electronico.php" class="btn btn-primary">Agregar correo</a>
+                    </td>
+                    
             <?php endif; ?>
         </table>
     </div>

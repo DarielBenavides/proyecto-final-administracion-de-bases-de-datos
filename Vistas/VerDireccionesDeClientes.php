@@ -9,7 +9,6 @@ try {
     $conexion = $miConexion->ObtenerConexion();
     $stmt = $conexion->query("SELECT * FROM obtener_direcciones_de_clientes('$cedula')");
     $direccionClientes = $stmt->fetchAll(PDO::FETCH_ASSOC);
-    echo "el id es: $cedula";
 } catch (PDOException $e) {
     echo "Error al ejecutar: " . $e->getMessage();
 }
@@ -53,17 +52,15 @@ try {
 
                         </td>
                     </tr>
-                <?php endforeach; ?>
+                    <?php endforeach; ?>
             <?php else : ?>
                 <tr>
-                    <td colspan="8">No se encontraron direcciones del cliente.
-                        <a href="../Vistas/VerUsuarios.php" class="link"> Regresar</a>
-                        <a href="agregarlaruta.a" class="link">Agregar dirección</a>
-                    </td>
-                    <td> </td>
+                    <td colspan="8">No se encontraron direcciones del Cliente.</td>
                 </tr>
             <?php endif; ?>
         </table>
+        <a href="../Vistas/Insert/direccion_cliente.php" class="btn btn-primary">Agregar dirección</a>
+        <a href="../Vistas/VerUsuarios.php" class="btn btn-secondary">Regresar</a>
     </div>
 </body>
 

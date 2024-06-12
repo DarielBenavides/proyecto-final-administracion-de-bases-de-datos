@@ -58,12 +58,18 @@ try {
                             <a href="../Controlador/Delete/eliminar_cantones.php?id_canton=<?php echo urlencode($canton['p_id_canton']); ?>" class="btn btn-danger" onclick="return confirm('¿Estás seguro de que deseas eliminar este cantón?\n\nID Cantón: <?php echo htmlspecialchars($canton['p_id_canton']); ?>\nNombre Cantón: <?php echo htmlspecialchars($canton['p_nombre_canton']); ?>\nID Provincia: <?php echo htmlspecialchars($canton['p_id_provincia']); ?>\nID País: <?php echo htmlspecialchars($canton['p_id_pais']); ?>\nDescripción: <?php echo htmlspecialchars($canton['p_descripcion']); ?>');">Eliminar</a>
                         </td>
                     </tr>
-                <?php endforeach; ?>
-            <?php else : ?>
-                <tr>
-                    <td colspan="6">No se encontraron cantones.</td>
-                </tr>
-            <?php endif; ?>
+                    <?php endforeach; ?>
+                    <td colspan="7">
+                            <a href="../Vistas/Insert/cantones.php" class="btn btn-primary">Ingresar nuevo</a>
+                        </td>
+                    </tr>
+                <?php else : ?>
+                    <tr>
+                        <td colspan="7">No se encontraron áreas de cobertura.</td>
+                    </tr>
+                    <tr>
+                   
+                <?php endif; ?>
         </table>
         <nav aria-label="Page navigation">
             <ul class="pagination">

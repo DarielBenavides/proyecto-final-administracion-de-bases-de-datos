@@ -46,18 +46,20 @@ try {
                         <td><?php echo htmlspecialchars($direccion['p_id_restaurante']); ?></td>
                         <td>
                             <a href="../Vistas/VerRestaurantes.php" class="btn btn-primary">Regresar</a>
-                            <a href="agregarlaruta.a" class="btn btn-primary">Agregar nueva direccion</a>
                         </td>
                     </tr>
-                <?php endforeach; ?>
-            <?php else : ?>
-                <tr>
-                    <td colspan="8">No se encontraron direcciones del restaurante.
-                        <a href="../Vistas/VerUsuarios.php" class="link"> Regresar</a>
-                        <a href="agregarlaruta.a" class="link">Agregar dirección</a>
-                    </td>
-                    <td> </td>
-                </tr>
-            <?php endif; ?>
+                    <?php endforeach; ?>
+                
+                <?php else : ?>
+                    <tr>
+                        <td colspan="8">No se encontraron direcciones del restaurante.</td>
+                    </tr>
+                    <tr>
+                        <td colspan="8">
+                        <a href="../Vistas/VerUsuarios.php" class="btn btn-primary">Regresar</a>
+                            <a href="../Vistas/Insert/direccion_restaurante.php" class="btn btn-primary">Agregar dirección</a>
+                        </td>
+        
+                <?php endif; ?>
         </table>
     </div>

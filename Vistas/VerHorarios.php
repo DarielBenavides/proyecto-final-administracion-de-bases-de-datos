@@ -41,7 +41,11 @@ try {
                             <a href="../Vistas/Delete/eliminar_horarios.php?id_horario=<?php echo urlencode($horario['p_id_horario']); ?>" class="btn btn-danger" onclick="return confirm('¿Está seguro de que desea eliminar este horario?');">Eliminar</a>
                         </td>
                     </tr>
-                <?php endforeach; ?>
+                    <?php endforeach; ?>
+                <td colspan="7">
+                            <a href="../Vistas/Insert/horarios.php" class="btn btn-primary">Ingresar nuevo</a>
+                        </td>
+                    </tr>
             <?php else : ?>
                 <tr>
                     <td colspan="5">No se encontraron horarios.</td>

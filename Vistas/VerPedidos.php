@@ -41,7 +41,11 @@ try {
                             <a href="../Vistas/Delete/eliminar_pedido.php?id_pedido=<?php echo urlencode($pedido['p_id_pedido']); ?>" class="btn btn-danger" onclick="return confirm('¿Está seguro de que desea eliminar este registro?');">Eliminar</a>
                         </td>
                     </tr>
-                <?php endforeach; ?>
+                    <?php endforeach; ?>
+                <td colspan="7">
+                            <a href="../Vistas/Insert/pedido.php" class="btn btn-primary">Ingresar nuevo</a>
+                        </td>
+                    </tr>
             <?php else : ?>
                 <tr>
                     <td colspan="5">No se encontraron pedidos.</td>

@@ -60,7 +60,11 @@ try {
                             <a href="../Controlador/Delete/eliminar_distritos.php?id_distrito=<?php echo urlencode($distrito['p_id_distrito']); ?>" class="btn btn-danger" onclick="return confirm('¿Está seguro de que desea eliminar este distrito?\n\nID Distrito: <?php echo htmlspecialchars($distrito['p_id_distrito']); ?>\nNombre Distrito: <?php echo htmlspecialchars($distrito['p_nombre_distrito']); ?>\nID Cantón: <?php echo htmlspecialchars($distrito['p_id_canton']); ?>\nID Provincia: <?php echo htmlspecialchars($distrito['p_id_provincia']); ?>\nID País: <?php echo htmlspecialchars($distrito['p_id_pais']); ?>\nDescripción: <?php echo htmlspecialchars($distrito['p_descripcion']); ?>');">Eliminar</a>
                         </td>
                     </tr>
-                <?php endforeach; ?>
+                    <?php endforeach; ?>
+                    <td colspan="7">
+                            <a href="../Vistas/Insert/distritos.php" class="btn btn-primary">Ingresar nuevo</a>
+                        </td>
+                    </tr>
             <?php else : ?>
                 <tr>
                     <td colspan="7">No se encontraron distritos.</td>

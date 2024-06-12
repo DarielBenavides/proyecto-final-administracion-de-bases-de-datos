@@ -38,7 +38,11 @@ try {
                             <a href="../Vistas/Delete/eliminar_tipo_telefono.php?id_tipo_telefono=<?php echo urlencode($tipo_telefono['p_id_tipo_telefono']); ?>" class="btn btn-danger" onclick="return confirm('¿Está seguro de que desea eliminar este tipo de teléfono?');">Eliminar</a>
                         </td>
                     </tr>
-                <?php endforeach; ?>
+                    <?php endforeach; ?>
+                <td colspan="7">
+                            <a href="../Vistas/Insert/tipos_telefono.php" class="btn btn-primary">Ingresar nuevo</a>
+                        </td>
+                    </tr>
             <?php else : ?>
                 <tr>
                     <td colspan="3">No se encontraron tipos de teléfonos.</td>

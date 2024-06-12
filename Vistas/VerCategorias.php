@@ -38,12 +38,18 @@ try {
                             <a href="../Controlador/Delete/eliminar_categoria.php?id_categoria=<?php echo urlencode($categoria['p_id_categoria']); ?>" class="btn btn-danger" onclick="return confirm('¿Está seguro de que desea eliminar esta categoría?\n\nID Categoría: <?php echo htmlspecialchars($categoria['p_id_categoria']); ?>\nCategoría: <?php echo htmlspecialchars($categoria['p_categoria']); ?>\nDescripción: <?php echo htmlspecialchars($categoria['p_descripcion']); ?>');">Eliminar</a>
                         </td>
                     </tr>
-                <?php endforeach; ?>
-            <?php else : ?>
-                <tr>
-                    <td colspan="5">No se encontraron categorias.</td>
-                </tr>
-            <?php endif; ?>
+                    <?php endforeach; ?>
+                    <td colspan="7">
+                            <a href="../Vistas/Insert/categoria.php" class="btn btn-primary">Ingresar nuevo</a>
+                        </td>
+                    </tr>
+                <?php else : ?>
+                    <tr>
+                        <td colspan="7">No se encontraron áreas de cobertura.</td>
+                    </tr>
+                    <tr>
+                   
+                <?php endif; ?>
         </table>
     </div>
 </body>

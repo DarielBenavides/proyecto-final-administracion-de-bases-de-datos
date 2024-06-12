@@ -43,7 +43,11 @@ try {
                             <a href="../Vistas/Delete/eliminar_estado_pedido.php?id_pedido_cliente=<?php echo urlencode($estado['p_id_pedido_cliente']); ?>" class="btn btn-danger" onclick="return confirm('¿Está seguro de que desea eliminar este estado?');">Eliminar</a>
                         </td>
                     </tr>
-                <?php endforeach; ?>
+                    <?php endforeach; ?>
+                <td colspan="7">
+                            <a href="../Vistas/Insert/estado_pedido_cliente.php" class="btn btn-primary">Ingresar nuevo</a>
+                        </td>
+                    </tr>
             <?php else : ?>
                 <tr>
                     <td colspan="6">No se encontraron estados de pedidos.</td>

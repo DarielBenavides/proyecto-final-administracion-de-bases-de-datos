@@ -39,8 +39,12 @@ try {
                             <a href="../Controlador/Delete/eliminar_restaurante.php?id_restaurante=<?php echo urlencode($restaurante['p_id_restaurante']); ?>" class="btn btn-danger" onclick="return confirm('¿Está seguro de que desea eliminar el restaurante con los siguientes detalles?\n\nID: <?php echo htmlspecialchars($restaurante['p_id_restaurante']); ?>\nNombre: <?php echo htmlspecialchars(addslashes($restaurante['p_nombre'])); ?>\nDescripción: <?php echo htmlspecialchars(addslashes($restaurante['p_descripcion'])); ?>');">Eliminar</a>
                         </td>
                     </tr>
-                <?php endforeach; ?>
-            <?php else : ?>
+                    <?php endforeach; ?>
+                <td colspan="7">
+                            <a href="../Vistas/Insert/restaurante.php" class="btn btn-primary">Ingresar nuevo</a>
+                        </td>
+                    </tr>
+                <?php else : ?>
                 <tr>
                     <td colspan="3">No se encontraron restaurantes.</td>
                 </tr>
