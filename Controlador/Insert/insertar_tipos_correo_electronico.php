@@ -2,9 +2,9 @@
 require '../../Controlador/ConexionBD.php';
 
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['email_type_form'])) {
+if ($_SERVER['REQUEST_METHOD'] === 'POST') { #&& isset($_POST['email_type_form'])) {
 
-    $id_tipos = $_POST['id_tipos'];
+    $id_tipos = $_POST['id_tipo'];
     $tipo = $_POST['tipo'];
     $descripcion = $_POST['descripcion'];
 
@@ -20,10 +20,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['email_type_form'])) {
         $stmt->execute();
 
         header('Location: ../../Vistas/VerTiposCorreoElectronico.php');
-        
+
         exit;
     } catch (PDOException $e) {
         echo "Error: " . $e->getMessage();
     }
 }
-?>

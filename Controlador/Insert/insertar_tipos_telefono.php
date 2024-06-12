@@ -1,7 +1,7 @@
 <?php
 require '../../Controlador/ConexionBD.php';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['phone_type_form'])) {
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $id_tipo_telefono = $_POST['id_tipo_telefono'];
     $tipo = $_POST['tipo'];
@@ -19,10 +19,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['phone_type_form'])) {
         $stmt->execute();
 
         header('Location: ../../Vistas/VerTiposTelefono.php');
-        
+
         exit;
     } catch (PDOException $e) {
         echo "Error: " . $e->getMessage();
     }
 }
-?>

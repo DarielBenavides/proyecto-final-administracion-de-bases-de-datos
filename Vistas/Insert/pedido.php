@@ -1,21 +1,20 @@
-
-
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestión de Pedidos</title>
-    <link rel="stylesheet" href="Bootstrap/css/bootstrap.css">
+    <link rel="stylesheet" href="../../Bootstrap/css/bootstrap.min.css>
 </head>
 <body>
 
-<div class="container">
+<div class=" container">
     <div class="row">
         <div class="col-md-6 offset-md-3 mt-5">
             <h1 class="text-center mb-4">Gestión de Pedidos</h1>
             <form method="post" action="../../Controlador/Insert/insertar_pedido.php">
-          
+
                 <div class="mb-3">
                     <label for="id_pedido" class="form-label">ID Pedido:</label>
                     <input type="number" class="form-control" id="id_pedido" name="id_pedido" required>
@@ -36,7 +35,8 @@
             </form>
         </div>
     </div>
-</div>
+    </div>
 
-</body>
+    </body>
+
 </html>

@@ -1,15 +1,17 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <title>Agregar Dirección del Restaurante</title>
-    <link rel="stylesheet" href="../Bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../Bootstrap/css/bootstrap.min.css">
 </head>
+
 <body>
     <div class="container">
         <h2 class="display-4">Agregar Dirección del Restaurante</h2>
         <form action="../../Controlador/Insert/insertar_direccion_restaurante.php" method="post">
-        <div class="mb-3">
+            <div class="mb-3">
                 <label for="id_restaurante">ID Restaurante</label>
                 <input type="number" class="form-control" id="id_restaurante" name="id_restaurante" required>
             </div>
@@ -37,4 +39,5 @@
         </form>
     </div>
 </body>
+
 </html>
