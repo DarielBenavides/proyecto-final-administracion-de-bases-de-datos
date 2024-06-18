@@ -9,8 +9,8 @@ class ConexionBD
 
     public function __construct()
     {
-        $this->DireccionIP = "192.168.56.135";
-        $this->BaseDeDatos = "TaCoMoLoCo";
+        $this->DireccionIP = "192.168.56.112";
+        $this->BaseDeDatos = "ProyectoBDPRUEBA2";
         $this->Usuario = "postgres";
         $this->Contrasenya = "linux";
     }
@@ -20,7 +20,7 @@ class ConexionBD
         try {
             $conexion = new PDO("pgsql:host=$this->DireccionIP; dbname=$this->BaseDeDatos", $this->Usuario, $this->Contrasenya);
         } catch (PDOException $e) {
-            echo ("no nice  $e");
+            echo ("Falló al conectar con la base de datos. Error:  $e");
         }
         return $conexion;
     }
