@@ -1,5 +1,5 @@
 <?php
-include_once("../Controlador/ConexionBD.php");
+include_once ("../Controlador/ConexionBD.php");
 $miConexion = new ConexionBD();
 $areas = [];
 try {
@@ -32,8 +32,8 @@ try {
                 <th>ID País</th>
                 <th>Acciones</th>
             </tr>
-            <?php if (!empty($areas)) : ?>
-                <?php foreach ($areas as $area) : ?>
+            <?php if (!empty($areas)): ?>
+                <?php foreach ($areas as $area): ?>
                     <tr>
                         <td><?php echo htmlspecialchars($area['p_id_area_cobertura']); ?></td>
                         <td><?php echo htmlspecialchars($area['p_id_restaurante']); ?></td>
@@ -44,17 +44,20 @@ try {
                         <td>
                         </td>
                     </tr>
-                    <?php endforeach; ?>
-                    <td colspan="7">
-                            <a href="../Vistas/Insert/area_cobertura_restaurante.php" class="btn btn-primary">Ingresar nuevo</a>
-                        </td>
-                    </tr>
-                <?php else : ?>
-                    <tr>
-                        <td colspan="7">No se encontraron áreas de cobertura.</td>
-                    </tr>
-                    <tr>
-                   
+                <?php endforeach; ?>
+                <td colspan="7">
+                    <a href="../Vistas/Insert/area_cobertura_restaurante.php" class="btn btn-primary">Ingresar nuevo</a>
+                    <a href="../Controlador/Delete/eliminar_area_cobertura.php?id_area_cobertura=<?php echo urlencode($area['id_area_cobertura']); ?>"
+                        class="btn btn-danger"
+                        onclick="return confirm('¿Estás seguro de que deseas eliminar esta área de cobertura?\n\nID Área: <?php echo htmlspecialchars($area['id_area_cobertura']); ?>\nID Restaurante: <?php echo htmlspecialchars($area['id_restaurante']); ?>\nID Provincia: <?php echo htmlspecialchars($area['id_provincia']); ?>\nID Cantón: <?php echo htmlspecialchars($area['id_canton']); ?>\nID Distrito: <?php echo htmlspecialchars($area['id_distrito']); ?>\nID País: <?php echo htmlspecialchars($area['id_pais']); ?>');">Eliminar</a>
+                </td>
+                </tr>
+            <?php else: ?>
+                <tr>
+                    <td colspan="7">No se encontraron áreas de cobertura.</td>
+                </tr>
+                <tr>
+
                 <?php endif; ?>
         </table>
     </div>

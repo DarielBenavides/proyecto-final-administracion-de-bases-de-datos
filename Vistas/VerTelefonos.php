@@ -1,5 +1,5 @@
 <?php
-include_once("../Controlador/ConexionBD.php");
+include_once ("../Controlador/ConexionBD.php");
 $miConexion = new ConexionBD();
 try {
     $conexion = $miConexion->ObtenerConexion();
@@ -29,8 +29,8 @@ try {
                 <th>Descripción</th>
                 <th>ID Tipo Teléfono</th>
             </tr>
-            <?php if (isset($telefonos) && is_array($telefonos)) : ?>
-                <?php foreach ($telefonos as $telefono) : ?>
+            <?php if (isset($telefonos) && is_array($telefonos)): ?>
+                <?php foreach ($telefonos as $telefono): ?>
                     <tr>
                         <td><?php echo htmlspecialchars($telefono['p_id_telefono']); ?></td>
                         <td><?php echo htmlspecialchars($telefono['p_cedula']); ?></td>
@@ -38,16 +38,20 @@ try {
                         <td><?php echo htmlspecialchars($telefono['p_descripcion']); ?></td>
                         <td><?php echo htmlspecialchars($telefono['p_id_tipo_telefono']); ?></td>
                         <td>
-                            <a href="../Vistas/Update/update_telefono.php?id_telefono=<?php echo urlencode($telefono['p_id_telefono']); ?>" class="btn btn-primary">Editar</a>
-                            <a href="../Vistas/Delete/eliminar_telefono.php?id_telefono=<?php echo urlencode($telefono['p_id_telefono']); ?>" class="btn btn-danger" onclick="return confirm('¿Está seguro de que desea eliminar este teléfono?');">Eliminar</a>
+                            <a href="../Vistas/Update/update_telefono.php?id_telefono=<?php echo urlencode($telefono['p_id_telefono']); ?>"
+                                class="btn btn-primary">Editar</a>
+                            <a href="../Controlador/Delete/eliminar_telefono.php?id_telefono=<?php echo urlencode($telefono['p_id_telefono']); ?>"
+                                class="btn btn-danger"
+                                onclick="return confirm('¿Está seguro de que desea eliminar este teléfono?\n\nID Teléfono: <?php echo htmlspecialchars($telefono['p_id_telefono']); ?>\nCédula: <?php echo htmlspecialchars($telefono['p_cedula']); ?>\nTeléfono: <?php echo htmlspecialchars(addslashes($telefono['p_telefono'])); ?>\nDescripción: <?php echo htmlspecialchars(addslashes($telefono['p_descripcion'])); ?>');">Eliminar</a>
+
                         </td>
                     </tr>
-                    <?php endforeach; ?>
+                <?php endforeach; ?>
                 <td colspan="7">
-                            <a href="../Vistas/Insert/telefonos.php" class="btn btn-primary">Ingresar nuevo</a>
-                        </td>
-                    </tr>
-            <?php else : ?>
+                    <a href="../Vistas/Insert/telefonos.php" class="btn btn-primary">Ingresar nuevo</a>
+                </td>
+                </tr>
+            <?php else: ?>
                 <tr>
                     <td colspan="5">No se encontraron teléfonos.</td>
                 </tr>

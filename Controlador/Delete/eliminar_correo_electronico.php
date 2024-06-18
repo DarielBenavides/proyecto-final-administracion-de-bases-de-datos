@@ -16,7 +16,7 @@ try {
     $stmt->bindParam(':id_correo_electronico', $cedula, PDO::PARAM_INT);
     $stmt->execute();
 
-    header('Location: ../../Vistas/VerCorreoDeClientes.php');
+    header('Location: ../../Vistas/VerCorreosDeCliente.php');
     exit;
 } catch (PDOException $e) {
     echo "Error: " . $e->getMessage();

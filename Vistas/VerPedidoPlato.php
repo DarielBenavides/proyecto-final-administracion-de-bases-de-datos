@@ -1,5 +1,5 @@
 <?php
-include_once("../Controlador/ConexionBD.php");
+include_once ("../Controlador/ConexionBD.php");
 $miConexion = new ConexionBD();
 try {
     $conexion = $miConexion->ObtenerConexion();
@@ -30,8 +30,8 @@ try {
                 <th>Precio Unidad</th>
                 <th>Acciones</th>
             </tr>
-            <?php if (isset($pedidoPlatos) && is_array($pedidoPlatos)) : ?>
-                <?php foreach ($pedidoPlatos as $pedidoPlato) : ?>
+            <?php if (isset($pedidoPlatos) && is_array($pedidoPlatos)): ?>
+                <?php foreach ($pedidoPlatos as $pedidoPlato): ?>
                     <tr>
                         <td><?php echo htmlspecialchars($pedidoPlato['p_id_pedido_plato']); ?></td>
                         <td><?php echo htmlspecialchars($pedidoPlato['p_id_pedido']); ?></td>
@@ -39,16 +39,21 @@ try {
                         <td><?php echo htmlspecialchars($pedidoPlato['p_unidades']); ?></td>
                         <td><?php echo htmlspecialchars($pedidoPlato['p_precio_unidad']); ?></td>
                         <td>
-                            <a href="../Vistas/Update/update_pedido_plato.php?id_pedido_plato=<?php echo urlencode($pedidoPlato['p_id_pedido_plato']); ?>" class="btn btn-primary">Editar</a>
-                            <a href="../Vistas/Delete/eliminar_pedido_plato.php?id_pedido_plato=<?php echo urlencode($pedidoPlato['p_id_pedido_plato']); ?>" class="btn btn-danger" onclick="return confirm('¿Está seguro de que desea eliminar este registro?');">Eliminar</a>
+                            <a href="../Vistas/Update/update_pedido_plato.php?id_pedido_plato=<?php echo urlencode($pedidoPlato['p_id_pedido_plato']); ?>"
+                                class="btn btn-primary">Editar</a>
+                            <a href="../Controlador/Delete/eliminar_pedido_plato.php?id_pedido_plato=<?php echo urlencode($pedidoPlato['p_id_pedido_plato']); ?>"
+                                class="btn btn-danger"
+                                onclick="return confirm('¿Está seguro de que desea eliminar este pedido plato?\n\nID Pedido plato: <?php echo htmlspecialchars($pedidoPlato['p_id_pedido_plato']); ?>\nID Pedido: <?php echo htmlspecialchars($pedidoPlato['p_id_pedido']); ?>\nID plato: <?php echo htmlspecialchars($pedidoPlato['p_id_plato']); ?>\nUnidades: <?php echo htmlspecialchars($pedidoPlato['p_unidades']); ?>\nPrecio unitario: <?php echo htmlspecialchars($pedidoPlato['p_precio_unidad']); ?>');">
+                                Eliminar
+                            </a>
                         </td>
                     </tr>
-                    <?php endforeach; ?>
+                <?php endforeach; ?>
                 <td colspan="7">
-                            <a href="../Vistas/Insert/pedido_plato.php" class="btn btn-primary">Ingresar nuevo</a>
-                        </td>
-                    </tr>
-            <?php else : ?>
+                    <a href="../Vistas/Insert/pedido_plato.php" class="btn btn-primary">Ingresar nuevo</a>
+                </td>
+                </tr>
+            <?php else: ?>
                 <tr>
                     <td colspan="6">No se encontraron pedido platos.</td>
                 </tr>

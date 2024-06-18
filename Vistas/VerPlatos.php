@@ -1,5 +1,5 @@
 <?php
-include_once("../Controlador/ConexionBD.php");
+include_once ("../Controlador/ConexionBD.php");
 $miConexion = new ConexionBD();
 try {
     $conexion = $miConexion->ObtenerConexion();
@@ -32,8 +32,8 @@ try {
                 <th>ID Restaurante</th>
                 <th>Acciones</th>
             </tr>
-            <?php if (isset($platos) && is_array($platos)) : ?>
-                <?php foreach ($platos as $plato) : ?>
+            <?php if (isset($platos) && is_array($platos)): ?>
+                <?php foreach ($platos as $plato): ?>
                     <tr>
                         <td><?php echo htmlspecialchars($plato['p_id_plato']); ?></td>
                         <td><?php echo htmlspecialchars($plato['p_nombre']); ?></td>
@@ -43,16 +43,19 @@ try {
                         <td><?php echo htmlspecialchars($plato['p_id_categoria']); ?></td>
                         <td><?php echo htmlspecialchars($plato['p_id_restaurante']); ?></td>
                         <td>
-                            <a href="../Vistas/Update/update_plato.php?id_plato=<?php echo urlencode($plato['p_id_plato']); ?>" class="btn btn-primary">Editar</a>
-                            <a href="../Vistas/Delete/eliminar_plato.php?id_plato=<?php echo urlencode($plato['p_id_plato']); ?>" class="btn btn-danger" onclick="return confirm('¿Está seguro de que desea eliminar este plato?');">Eliminar</a>
+                            <a href="../Vistas/Update/update_plato.php?id_plato=<?php echo urlencode($plato['p_id_plato']); ?>"
+                                class="btn btn-primary">Editar</a>
+                            <a href="../Controlador/Delete/eliminar_plato.php?id_plato=<?php echo urlencode($plato['p_id_plato']); ?>"
+                                class="btn btn-danger"
+                                onclick="return confirm('¿Está seguro de que desea eliminar este plato?\n\nID Plato: <?php echo htmlspecialchars($plato['p_id_plato']); ?>\nNombre: <?php echo htmlspecialchars($plato['p_nombre']); ?>\nDescripción: <?php echo htmlspecialchars($plato['p_descripcion']); ?>\nPrecio: <?php echo htmlspecialchars($plato['p_precio']); ?>\nComisión: <?php echo htmlspecialchars($plato['p_comision']); ?>\nID Categoría: <?php echo htmlspecialchars($plato['p_id_categoria']); ?>\nID Restaurante: <?php echo htmlspecialchars($plato['p_id_restaurante']); ?>');">Eliminar</a>
                         </td>
                     </tr>
-                    <?php endforeach; ?>
+                <?php endforeach; ?>
                 <td colspan="7">
-                            <a href="../Vistas/Insert/plato.php" class="btn btn-primary">Ingresar nuevo</a>
-                        </td>
-                    </tr>
-            <?php else : ?>
+                    <a href="../Vistas/Insert/plato.php" class="btn btn-primary">Ingresar nuevo</a>
+                </td>
+                </tr>
+            <?php else: ?>
                 <tr>
                     <td colspan="8">No se encontraron platos.</td>
                 </tr>

@@ -1,5 +1,5 @@
 <?php
-include_once("../Controlador/ConexionBD.php");
+include_once ("../Controlador/ConexionBD.php");
 $miConexion = new ConexionBD();
 try {
     $conexion = $miConexion->ObtenerConexion();
@@ -29,24 +29,28 @@ try {
                 <th>ID Restaurante</th>
                 <th>Acciones</th>
             </tr>
-            <?php if (isset($horarios) && is_array($horarios)) : ?>
-                <?php foreach ($horarios as $horario) : ?>
+            <?php if (isset($horarios) && is_array($horarios)): ?>
+                <?php foreach ($horarios as $horario): ?>
                     <tr>
                         <td><?php echo htmlspecialchars($horario['p_id_horario']); ?></td>
                         <td><?php echo htmlspecialchars($horario['p_descripcion']); ?></td>
                         <td><?php echo htmlspecialchars($horario['p_horario']); ?></td>
                         <td><?php echo htmlspecialchars($horario['p_id_restaurante']); ?></td>
                         <td>
-                            <a href="../Vistas/Update/update_horarios.php?id_horario=<?php echo urlencode($horario['p_id_horario']); ?>" class="btn btn-primary">Editar</a>
-                            <a href="../Vistas/Delete/eliminar_horarios.php?id_horario=<?php echo urlencode($horario['p_id_horario']); ?>" class="btn btn-danger" onclick="return confirm('¿Está seguro de que desea eliminar este horario?');">Eliminar</a>
+                            <a href="../Vistas/Update/update_horarios.php?id_horario=<?php echo urlencode($horario['p_id_horario']); ?>"
+                                class="btn btn-primary">Editar</a>
+                            <a href="../Controlador/Delete/eliminar_horario.php?id_horario=<?php echo urlencode($horario['p_id_horario']); ?>"
+                                class="btn btn-danger"
+                                onclick="return confirm('¿Está seguro de que desea eliminar este horario?\n\nID Horario: <?php echo htmlspecialchars($horario['p_id_horario']); ?>\nDescripción: <?php echo htmlspecialchars($horario['p_descripcion']); ?>\nHorario: <?php echo htmlspecialchars($horario['p_horario']); ?>\nID Restaurante: <?php echo htmlspecialchars($horario['p_id_restaurante']); ?>');">Eliminar
+                            </a>
                         </td>
                     </tr>
-                    <?php endforeach; ?>
+                <?php endforeach; ?>
                 <td colspan="7">
-                            <a href="../Vistas/Insert/horarios.php" class="btn btn-primary">Ingresar nuevo</a>
-                        </td>
-                    </tr>
-            <?php else : ?>
+                    <a href="../Vistas/Insert/horarios.php" class="btn btn-primary">Ingresar nuevo</a>
+                </td>
+                </tr>
+            <?php else: ?>
                 <tr>
                     <td colspan="5">No se encontraron horarios.</td>
                 </tr>
