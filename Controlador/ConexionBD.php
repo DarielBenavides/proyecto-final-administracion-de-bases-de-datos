@@ -10,7 +10,7 @@ class ConexionBD
     public function __construct()
     {
         $this->DireccionIP = "192.168.56.112";
-        $this->BaseDeDatos = "ProyectoBDPRUEBA2";
+        $this->BaseDeDatos = "tacomo";
         $this->Usuario = "postgres";
         $this->Contrasenya = "linux";
     }

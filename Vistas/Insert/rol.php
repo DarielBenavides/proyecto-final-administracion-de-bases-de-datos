@@ -27,7 +27,7 @@
                         <label for="rol" class="form-label">Rol:</label>
                         <select class="form-control" id="rol" name="rol" required>
                             <option value="">Seleccione un rol</option>
-                            <option value="administrador">Administrador</option>
+                            <option value="repartidor">Repartidor</option>
                             <option value="cliente">Cliente</option>
                             <option value="distribuidor">Distribuidor</option>
                         </select>

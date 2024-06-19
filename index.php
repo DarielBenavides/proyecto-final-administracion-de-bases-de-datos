@@ -46,6 +46,9 @@
                     <li class="nav-item">
                         <a href="Vistas/VerAreaCobertura.php" class="nav-link text-dark">Ver Area Cobertura</a>
                     </li>
+                    <li class="nav-item">
+                        <a href="Controlador/cerrar_sesion.php" class="nav-link text-dark">Cerrar sesión</a>
+                    </li>
                 </ul>
             </div>
         </div>

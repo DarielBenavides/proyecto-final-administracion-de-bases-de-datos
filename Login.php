@@ -1,21 +1,47 @@
 <?php
 session_start();
-
+include_once("Controlador/autenticacion.php");
+include_once("Controlador/ConexionBD.php");
 
 if (isset($_SESSION['usuario_id'])) {
     header('Location: index.php');
     exit();
 }
 
-
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $usuario = $_POST['usuario'];
     $clave = $_POST['clave'];
 
 
-    if ($usuario == 'user' && $clave == 'password') {
-        $_SESSION['usuario_id'] = 1;
-        header('Location: index.php');
+    $miConexion = new ConexionBD();
+    $conexion = $miConexion->ObtenerConexion();
+
+
+    $resultado = verificar_usuario_y_obtener_rol($usuario, $clave, $conexion);
+
+    if ($resultado) {
+        $_SESSION['usuario_id'] = $resultado['cedula'];
+        $id_rol = $resultado['id_rol'];
+
+
+
+        switch ($id_rol) {
+            case 1:
+                header("Location: Cliente.php");
+                break;
+            case 2:
+                header("Location: Repartidor.php");
+                break;
+            case 3:
+                header("Location: Distribuidor.php");
+                break;
+            case 4:
+                header("Location: Administrador.php");
+                break;
+            default:
+                header("Location: index.php");
+                break;
+        }
         exit();
     } else {
         $error = 'Usuario o clave incorrectos';
