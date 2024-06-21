@@ -2,8 +2,10 @@
 <html lang="es">
 
 <head> 
+<<<<<<< HEAD
+=======
 
-
+>>>>>>> cb00af2fc079b315f21e304c4c95053a7f0390f1
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Menú Desplegable</title>
