@@ -5,6 +5,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $usuario = $_POST['usuario'];
     $contrasena = $_POST['contrasena'];
+    $cedula = $_POST['cedula'];
     $descripcion = $_POST['descripcion'];
 
 
@@ -12,11 +13,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $conexion = $ConexionBD->ObtenerConexion();
 
     try {
-        $query = "CALL public.insertar_autenticacion(:usuario, :cedula, :contrasena, :descripcion)";
+        $query = "CALL public.insertar_autenticacion(:usuario,  :contrasena, :cedula, :descripcion)";
         $stmt = $conexion->prepare($query);
         $stmt->bindParam(':usuario', $usuario, PDO::PARAM_STR);
         $stmt->bindParam(':contrasena', $contrasena, PDO::PARAM_STR);
-        $stmt->bindParam(':cedula', $descripcion, PDO::PARAM_STR);
+        $stmt->bindParam(':cedula', $cedula, PDO::PARAM_STR);
         $stmt->bindParam(':descripcion', $descripcion, PDO::PARAM_STR);
         $stmt->execute();
 

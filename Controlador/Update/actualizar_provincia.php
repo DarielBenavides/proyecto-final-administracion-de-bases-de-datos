@@ -10,7 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $conexion = $ConexionBD->ObtenerConexion();
 
     try {
-        $query = "CALL public.actualizar_provincia(:id_provincia, :descripcion)";
+        $query = "CALL public.actualizar_provincias(:id_provincia, :descripcion)";
         $stmt = $conexion->prepare($query);
         $stmt->bindParam(':id_provincia', $id_provincia, PDO::PARAM_INT);
         $stmt->bindParam(':descripcion', $descripcion, PDO::PARAM_STR);

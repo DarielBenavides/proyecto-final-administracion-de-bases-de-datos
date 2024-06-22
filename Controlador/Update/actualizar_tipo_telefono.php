@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->bindParam(':descripcion', $descripcion, PDO::PARAM_STR);
         $stmt->execute();
 
-        header('Location: ../../Vistas/VerTiposTelefonos.php');
+        header('Location: ../../Vistas/VerTiposTelefono.php');
         exit;
     } catch (PDOException $e) {
         echo "Error: " . $e->getMessage();

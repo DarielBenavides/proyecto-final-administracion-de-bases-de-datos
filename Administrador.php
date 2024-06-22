@@ -59,10 +59,7 @@
               Restaurantes
             </a>
             <div class="dropdown-menu" aria-labelledby="restaurantesDropdown">
-              <a class="dropdown-item" href="#">Ver Infomación De Restaurantes</a>
-              <a class="dropdown-item" href="#">Crear Restaurantes</a>
-              <a class="dropdown-item" href="#">Editar Infomación De Restaurantes</a>
-              <a class="dropdown-item" href="#">Eliminar Restaurantes</a>
+              <a class="dropdown-item" href="Vistas/VerRestaurantes.php">Administración de la Infomación De Restaurantes</a>
             </div>
           </li>
           <li class="nav-item dropdown">
@@ -70,10 +67,7 @@
               Pedidos
             </a>
             <div class="dropdown-menu" aria-labelledby="pedidosDropdown">
-              <a class="dropdown-item" href="#">Ver Pedidos</a>
-              <a class="dropdown-item" href="#">Crear Pedido</a>
-              <a class="dropdown-item" href="#">Editar Pedido</a>
-              <a class="dropdown-item" href="#">Eliminar Pedido</a>
+              <a class="dropdown-item" href="Vistas/VerPedidos.php">Administración de la Infomación De los Pedidos</a>
             </div>
           </li>
           <li class="nav-item dropdown">
@@ -81,20 +75,19 @@
               Usuarios
             </a>
             <div class="dropdown-menu" aria-labelledby="usuariosDropdown">
-              <a class="dropdown-item" href="#">Ver Informaciónde Usuarios</a>
-              <a class="dropdown-item" href="#">Crear Usuario</a>
-              <a class="dropdown-item" href="#">Editar Informaciónde Usuario</a>
-              <a class="dropdown-item" href="#">Eliminar Usuario</a>
+              <a class="dropdown-item" href="Vistas/VerUsuarios.php">Administración de la Infomación De los Usuarios</a>
             </div>
           </li>
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="clientesDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-              Clientes
+            <a class="nav-link dropdown-toggle" href="#" id="atencionClienteDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              Atención al Cliente
             </a>
-            <div class="dropdown-menu" aria-labelledby="clientesDropdown">
-              <a class="dropdown-item" href="#">Ver Clientes</a>
-              <a class="dropdown-item" href="#">Agregar Cliente</a>
-              <a class="dropdown-item" href="#">Eliminar Cliente</a>
+            <div class="dropdown-menu" aria-labelledby="atencionClienteDropdown">
+            <a class="dropdown-item" href="Vistas/VerDireccionesDeClientes.php">Administrar Direcciones de Los Clientes</a>
+            <a class="dropdown-item" href="Vistas/VerTelefonos.php">Administrar Telefonos de Los Clientes</a>
+            <a class="dropdown-item" href="Vistas/VerTiposTelefono.php">Administrar los Tipos de Telefonos de Los Clientes</a>
+            <a class="dropdown-item" href="Vistas/VerCorreosDeCliente.php">Administrar Correos  de Los Clientes</a>
+            <a class="dropdown-item" href="Vistas/VerTiposCorreoElectronico.php">Administrar los tipos de Correo de Los Clientes</a>
             </div>
           </li>
         </ul>

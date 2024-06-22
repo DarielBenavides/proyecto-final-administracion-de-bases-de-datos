@@ -2,6 +2,7 @@
 include_once("../Controlador/ConexionBD.php");
 
 $cedula = isset($_GET['cedula']) ? $_GET['cedula'] : '';
+
 $correoClientes = [];
 $miConexion = new ConexionBD();
 try {
@@ -44,8 +45,7 @@ try {
                             <a href="../Vistas/Update/update_correo_electronico.php?id_correo_electronico=<?php echo urlencode($correo['p_id_correo_electronico']); ?>" class="btn btn-primary">Editar</a>
                             <a href="../Controlador/Delete/eliminar_correo_electronico.php?id_correo_electronico=<?php echo urlencode($cliente['p_id_correo_electronico']); ?>" class="btn btn-danger" onclick="return confirm('¿Está seguro de que desea eliminar este correo electrónico?\n\nID Correo: <?php echo htmlspecialchars($correo['p_id_correo_electronico']); ?>\nCédula: <?php echo htmlspecialchars($correo['p_cedula']); ?>\nCorreo Electrónico: <?php echo htmlspecialchars(addslashes($correo['p_correo_electronico'])); ?>\nDescripción: <?php echo htmlspecialchars(addslashes($correo['p_descripcion'])); ?>');">Eliminar</a>
                             <a href="../Vistas/VerUsuarios.php" class="btn btn-primary">Regresar</a>
-                            <a href="agregarlaruta.a" class="btn btn-primary">Agregar nuevo correo</a> <a href="../Vistas/VerUsuarios.php" class="btn btn-primary">Regresar</a>
-                            <a href="agregarlaruta.a" class="btn btn-primary">Agregar nuevo correo</a>
+                            <a href="../Vistas/Insert/correo_electronico.php" class="btn btn-primary">Agregar correo</a>
                         </td>
                     </tr>
                     <?php endforeach; ?>

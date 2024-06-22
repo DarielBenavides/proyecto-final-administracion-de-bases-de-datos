@@ -1,9 +1,12 @@
 <?php
 include_once ("../Controlador/ConexionBD.php");
+
+$cedula = isset($_GET['cedula']) ? $_GET['cedula'] : '';
+
 $miConexion = new ConexionBD();
 try {
     $conexion = $miConexion->ObtenerConexion();
-    $stmt = $conexion->query("SELECT * FROM obtener_telefonos()");
+    $stmt = $conexion->query("SELECT * FROM obtener_telefonos('$cedula')");
     $telefonos = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
     echo "Error al ejecutar: " . $e->getMessage();

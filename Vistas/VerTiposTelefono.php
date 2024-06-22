@@ -34,7 +34,8 @@ try {
                         <td><?php echo htmlspecialchars($tipo_telefono['p_tipo']); ?></td>
                         <td><?php echo htmlspecialchars($tipo_telefono['p_descripcion']); ?></td>
                         <td>
-                            <a href="../Vistas/Update/update_tipo_telefono.php?id_tipo_telefono=<?php echo urlencode($tipo_telefono['p_id_tipo_telefono']); ?>"
+                            
+                            <a href="../Vistas/Update/update_tipos_telefono.php?id_tipo_telefono=<?php echo urlencode($tipo_telefono['p_id_tipo_telefono']); ?>"
                                 class="btn btn-primary">Editar</a>
                             <a href="../Controlador/Delete/eliminar_tipo_telefono.php?id_tipo_telefono=<?php echo urlencode($tipo_telefono['p_id_tipo_telefono']); ?>"
                                 class="btn btn-danger"

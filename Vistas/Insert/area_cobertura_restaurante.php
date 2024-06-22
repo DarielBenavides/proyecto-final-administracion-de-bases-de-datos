@@ -14,6 +14,10 @@
             <div class="col-md-6 offset-md-3 mt-5">
                 <h1 class="text-center mb-4">Insertar Área de Cobertura</h1>
                 <form method="post" action="../../Controlador/Insert/insertar_area_cobertura.php">
+                <div class="mb-3">
+                        <label for="id_area_cobertura" class="form-label">ID Area Cobertura:</label>
+                        <input type="number" name="id_area_cobertura" id="id_area_cobertura" class="form-control" required>
+                    </div>
                     <div class="mb-3">
                         <label for="id_restaurante" class="form-label">ID Restaurante:</label>
                         <input type="number" name="id_restaurante" id="id_restaurante" class="form-control" required>

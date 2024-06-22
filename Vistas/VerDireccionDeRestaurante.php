@@ -56,7 +56,7 @@ try {
                 </tr>
                 <tr>
                     <td colspan="8">
-                        <a href="../Vistas/VerUsuarios.php" class="btn btn-primary">Regresar</a>
+                        <a href="../Vistas/VerRestaurantes.php" class="btn btn-primary">Regresar</a>
                         <a href="../Vistas/Insert/direccion_restaurante.php" class="btn btn-primary">Agregar dirección</a>
                         <a href="../Controlador/Delete/eliminar_direccion_restaurante.php?id_direccion_restaurante=<?php echo urlencode($direccion['p_id_direccion_restaurante']); ?>"
                             class="btn btn-danger"

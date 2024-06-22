@@ -4,8 +4,6 @@ require '../../Controlador/ConexionBD.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-
- 
     $id_provincia = $_POST['id_provincia'];
     $id_canton = $_POST['id_canton'];
     $id_distrito = $_POST['id_distrito'];
@@ -19,7 +17,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
         $query = "CALL public.insertar_direccion_cliente( :id_provincia, :id_canton, :id_distrito, :id_barrio, :id_pais,:cedula)";
         $stmt = $conexion->prepare($query);
-     
         $stmt->bindParam(':id_provincia', $id_provincia, PDO::PARAM_INT);
         $stmt->bindParam(':id_canton', $id_canton, PDO::PARAM_INT);
         $stmt->bindParam(':id_distrito', $id_distrito, PDO::PARAM_INT);
@@ -29,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
        
         $stmt->execute();
 
-        header('Location: ../../Vistas/VerDireccionesClientes.php');
+        header('Location: ../../Vistas/VerDireccionesDeClientes.php');
         
         exit;
     } catch (PDOException $e) {

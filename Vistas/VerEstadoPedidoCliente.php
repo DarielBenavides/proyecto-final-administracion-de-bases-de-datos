@@ -41,6 +41,7 @@ try {
                         <td>
                             <a href="../Vistas/Update/update_estado_pedido.php?id_pedido_cliente=<?php echo urlencode($estado['p_id_pedido_cliente']); ?>"
                                 class="btn btn-primary">Editar</a>
+
                             <a href="../Controlador/Delete/eliminar_estado_pedido_cliente.php?id_pedido_cliente=<?php echo urlencode($estado['p_id_pedido_cliente']); ?>"
                                 class="btn btn-danger"
                                 onclick="return confirm('¿Está seguro de que desea eliminar este estado?\n\nID Pedido Cliente: <?php echo htmlspecialchars($estado['p_id_pedido_cliente']); ?>\nCédula: <?php echo htmlspecialchars($estado['p_cedula']); ?>\nID Pedido: <?php echo htmlspecialchars($estado['p_id_pedido']); ?>\nEstado: <?php echo htmlspecialchars($estado['p_estado']); ?>\nDescripción: <?php echo htmlspecialchars($estado['p_descripcion']); ?>');">Eliminar</a>

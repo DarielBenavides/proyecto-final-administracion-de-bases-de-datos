@@ -46,8 +46,7 @@ try {
                         <td><?php echo htmlspecialchars($direccion['p_id_pais']); ?></td>
                         <td><?php echo htmlspecialchars($direccion['p_cedula']); ?></td>
                         <td>
-                            <a href="../Vistas/VerUsuarios.php" class="btn btn-primary">Regresar</a>
-                            <a href="agregarlaruta.a" class="btn btn-primary">Agregar nueva direccion</a>
+                           
                             <a href="../Controlador/Delete/eliminar_direccion_cliente.php?id=<?php echo urlencode($direccion['p_id_direccion']); ?>&cedula=<?php echo urlencode($direccion['p_cedula']); ?>" class="btn btn-danger" onclick="return confirm('¿Está seguro de que desea eliminar esta dirección?\n\nID Dirección: <?php echo htmlspecialchars($direccion['p_id_direccion']); ?>\nID Provincia: <?php echo htmlspecialchars($direccion['p_id_provincia']); ?>\nID Cantón: <?php echo htmlspecialchars($direccion['p_id_canton']); ?>\nID Distrito: <?php echo htmlspecialchars($direccion['p_id_distrito']); ?>\nID Barrio: <?php echo htmlspecialchars($direccion['p_id_barrio']); ?>\nID País: <?php echo htmlspecialchars($direccion['p_id_pais']); ?>\nCédula: <?php echo htmlspecialchars($direccion['p_cedula']); ?>');">Eliminar</a>
 
                         </td>

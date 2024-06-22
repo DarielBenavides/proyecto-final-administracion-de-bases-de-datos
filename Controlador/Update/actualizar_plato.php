@@ -1,3 +1,5 @@
+
+
 <?php
 require '../../Controlador/ConexionBD.php';
 
@@ -9,17 +11,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $precio = $_POST['precio'];
     $comision = $_POST['comision'];
 
-
     $ConexionBD = new ConexionBD();
     $conexion = $ConexionBD->ObtenerConexion();
 
     try {
         $query = "CALL public.actualizar_plato(:id_plato, :nombre, :descripcion, :precio, :comision)";
         $stmt = $conexion->prepare($query);
+        $stmt->bindParam(':id_plato', $id_plato, PDO::PARAM_INT);
         $stmt->bindParam(':nombre', $nombre, PDO::PARAM_STR);
         $stmt->bindParam(':descripcion', $descripcion, PDO::PARAM_STR);
-        $stmt->bindParam(':precio', $precio, PDO::PARAM_INT);
-        $stmt->bindParam(':comision', $comision, PDO::PARAM_INT);
+        $stmt->bindParam(':precio', $precio, PDO::PARAM_STR);
+        $stmt->bindParam(':comision', $comision, PDO::PARAM_STR);
         $stmt->execute();
 
         header('Location: ../../Vistas/VerPlatos.php');

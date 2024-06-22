@@ -49,7 +49,7 @@ try {
                             <a href="../Vistas/VerDireccionesDeClientes.php?cedula=<?php echo urlencode($cliente['p_cedula']); ?>" class="btn btn-primary">Ver direcciones de cliente</a>
                             <a href="../Vistas/VerCorreosDeCliente.php?cedula=<?php echo urlencode($cliente['p_cedula']); ?>" class="btn btn-primary">Ver correos de cliente</a>
                             <a href="../Controlador/Delete/eliminar_usuario.php?cedula=<?php echo urlencode($cliente['p_cedula']); ?>" class="btn btn-danger" onclick="return confirm('¿Está seguro de que desea eliminar el usuario con los siguientes detalles?\n\nCédula: <?php echo htmlspecialchars($cliente['p_cedula']); ?>\nNombre: <?php echo htmlspecialchars(addslashes($cliente['p_nombre_1'] . ' ' . $cliente['p_nombre_2'])); ?>\nApellido: <?php echo htmlspecialchars(addslashes($cliente['p_apellido_1'] . ' ' . $cliente['p_apellido_2'])); ?>');">Eliminar</a>
-
+                            <a href="../Vistas/VerTelefonos.php?cedula=<?php echo urlencode($cliente['p_cedula']); ?>" class="btn btn-primary">Ver Telefonos</a>
                         </td>
                     </tr>
                     <?php endforeach; ?>

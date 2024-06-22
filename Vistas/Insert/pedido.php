@@ -16,10 +16,6 @@
             <form method="post" action="../../Controlador/Insert/insertar_pedido.php">
 
                 <div class="mb-3">
-                    <label for="id_pedido" class="form-label">ID Pedido:</label>
-                    <input type="number" class="form-control" id="id_pedido" name="id_pedido" required>
-                </div>
-                <div class="mb-3">
                     <label for="fecha_pedido" class="form-label">Fecha de Pedido:</label>
                     <input type="datetime-local" class="form-control" id="fecha_pedido" name="fecha_pedido" required>
                 </div>

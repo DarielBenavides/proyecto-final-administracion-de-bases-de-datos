@@ -25,7 +25,7 @@
                         <input type="number" class="form-control" id="id_rol" name="id_rol" required>
                     </div>
                     <div class="mb-3">
-                        <label for="nombre_1" class="form-label">Segundo Nombre:</label>
+                        <label for="nombre_1" class="form-label">Primer Nombre:</label>
                         <input type="text" class="form-control" id="nombre_1" name="nombre_1">
                     </div>
 

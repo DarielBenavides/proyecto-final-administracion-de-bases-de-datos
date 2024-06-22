@@ -34,7 +34,7 @@ try {
                         <td><?php echo htmlspecialchars($tipo_correo['p_tipo']); ?></td>
                         <td><?php echo htmlspecialchars($tipo_correo['p_descripcion']); ?></td>
                         <td>
-                            <a href="../Vistas/Update/update_tipo_correo.php?id_tipo=<?php echo urlencode($tipo_correo['p_id_tipos']); ?>" class="btn btn-primary">Editar</a>
+                            <a href="../Vistas/Update/update_tipo_correo_electronico.php?id_tipo=<?php echo urlencode($tipo_correo['p_id_tipos']); ?>" class="btn btn-primary">Editar</a>
                             <a href="../Controlador/Delete/eliminar_tipos_correo_electronico.php?id_tipo=<?php echo urlencode($tipo_correo['p_id_tipos']); ?>" class="btn btn-danger" onclick="return confirm('¿Está seguro de que desea eliminar este tipo de correo electrónico?\n\nID Tipo: <?php echo htmlspecialchars($tipo_correo['p_id_tipos']); ?>\nTipo: <?php echo htmlspecialchars(addslashes($tipo_correo['p_tipo'])); ?>\nDescripción: <?php echo htmlspecialchars(addslashes($tipo_correo['p_descripcion'])); ?>');">Eliminar</a>
                         </td>
                     </tr>
