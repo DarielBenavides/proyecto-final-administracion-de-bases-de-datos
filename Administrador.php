@@ -2,10 +2,6 @@
 <html lang="es">
 
 <head> 
-<<<<<<< HEAD
-=======
-
->>>>>>> cb00af2fc079b315f21e304c4c95053a7f0390f1
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Menú Desplegable</title>
@@ -67,7 +63,10 @@
               Pedidos
             </a>
             <div class="dropdown-menu" aria-labelledby="pedidosDropdown">
-              <a class="dropdown-item" href="Vistas/VerPedidos.php">Administración de la Infomación De los Pedidos</a>
+              <a class="dropdown-item" href="Vistas/VerPedidos.php">Ver Pedidos</a>
+              <a class="dropdown-item" href="Vistas/VerPedidoCupon.php">Ver Cupones de los Pedidos</a>
+              <a class="dropdown-item" href="Vistas/VerPedidoPlato.php">Ver Platos de los Pedidos</a>
+              <a class="dropdown-item" href="Vistas/VerEstadoPedidoCliente.php">Ver Estado del Pedido</a>
             </div>
           </li>
           <li class="nav-item dropdown">
@@ -79,16 +78,28 @@
             </div>
           </li>
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="atencionClienteDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-              Atención al Cliente
+            <a class="nav-link dropdown-toggle" href="#" id="AdministracionDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              Administracion de información geográfica
             </a>
-            <div class="dropdown-menu" aria-labelledby="atencionClienteDropdown">
-            <a class="dropdown-item" href="Vistas/VerDireccionesDeClientes.php">Administrar Direcciones de Los Clientes</a>
-            <a class="dropdown-item" href="Vistas/VerTelefonos.php">Administrar Telefonos de Los Clientes</a>
-            <a class="dropdown-item" href="Vistas/VerTiposTelefono.php">Administrar los Tipos de Telefonos de Los Clientes</a>
-            <a class="dropdown-item" href="Vistas/VerCorreosDeCliente.php">Administrar Correos  de Los Clientes</a>
-            <a class="dropdown-item" href="Vistas/VerTiposCorreoElectronico.php">Administrar los tipos de Correo de Los Clientes</a>
+            <div class="dropdown-menu" aria-labelledby="AdministracionDropdown">
+            <a class="dropdown-item" href="Vistas/VerPaises.php">Administrar registros de paises</a>
+            <a class="dropdown-item" href="Vistas/VerProvincias.php">Administrar registros de provincias</a>
+            <a class="dropdown-item" href="Vistas/VerCantones.php">Administrar registros de cantones</a>
+            <a class="dropdown-item" href="Vistas/VerDistritos.php">Administrar registros de distritos</a>
+            <a class="dropdown-item" href="Vistas/VerBarrios.php">Administrar registros de barrios</a>
             </div>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="ControlDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              Control
+            </a>
+            <div class="dropdown-menu" aria-labelledby="ControlDropdown">
+            <a class="dropdown-item" href="Vistas/VerAutenticacion.php">Ver Usuarios en el sistema</a>
+            <a class="dropdown-item" href="Vistas/Insert/rol.php">Ver el rol</a>
+            </div>
+          </li>
+          <li class="nav-item">
+                        <a href="Controlador/cerrar_sesion.php" class="nav-link ">Cerrar sesión</a>
           </li>
         </ul>
       </div>

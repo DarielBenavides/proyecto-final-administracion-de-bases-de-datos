@@ -53,7 +53,7 @@ if (!$cliente) {
                         <input type="text" name="apellido_1" id="apellido_1" class="form-control" value="<?php echo htmlspecialchars($cliente['apellido_1']); ?>">
                     </div>
                     <div class="mb-3">
-                        <label for="apellido_2" class="form-label">Primer Apellido:</label>
+                        <label for="apellido_2" class="form-label">Segundo Apellido:</label>
                         <input type="text" name="apellido_2" id="apellido_2" class="form-control" value="<?php echo htmlspecialchars($cliente['apellido_2']); ?>">
                     </div>
                     <input type="submit" value="Actualizar" class="btn btn-primary">

@@ -61,6 +61,9 @@
                             <a class="dropdown-item" href="#">Historial De Pedidos</a>
                         </div>
                     </li>
+                    <li class="nav-item">
+                        <a href="Controlador/cerrar_sesion.php" class="nav-link">Cerrar sesión</a>
+                    </li>
                 </ul>
             </div>
         </div>

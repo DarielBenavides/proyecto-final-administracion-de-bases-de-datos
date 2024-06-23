@@ -16,7 +16,7 @@
                 <h1 class="text-center mb-4">Gestión de Platos</h1>
                 <form method="post" action="../../Controlador/Insert/insertar_plato.php">
 
-                    <div class="mb-3">
+                <div class="mb-3">
                         <label for="id_plato" class="form-label">ID Plato:</label>
                         <input type="number" class="form-control" id="id_plato" name="id_plato" required>
                     </div>

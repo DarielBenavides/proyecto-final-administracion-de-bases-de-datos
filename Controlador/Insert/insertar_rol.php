@@ -2,10 +2,27 @@
 require '../../Controlador/ConexionBD.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-
-    $id_rol = $_POST['id_rol'];
+        
     $rol = $_POST['rol'];
-
+    
+    $id_rol = 0;
+    switch ($rol) {
+        case "cliente":
+            $id_rol = 1;
+            break;
+        case "repartidor":
+            $id_rol = 2;
+            break;
+        case "distribuidor":
+            $id_rol = 3;
+            break;
+        case "administrador":
+            $id_rol = 4;
+            break;
+        default:
+            header("Location: index.php");
+            break;
+    }    
     $ConexionBD = new ConexionBD();
     $conexion = $ConexionBD->ObtenerConexion();
 

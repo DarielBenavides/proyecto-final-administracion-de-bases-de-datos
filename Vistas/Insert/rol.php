@@ -20,16 +20,13 @@
 
                 <form id="roleForm">
                     <div class="mb-3">
-                        <label for="id_rol" class="form-label">ID Rol:</label>
-                        <input type="number" class="form-control" id="id_rol" name="id_rol" required>
-                    </div>
-                    <div class="mb-3">
                         <label for="rol" class="form-label">Rol:</label>
                         <select class="form-control" id="rol" name="rol" required>
                             <option value="">Seleccione un rol</option>
                             <option value="repartidor">Repartidor</option>
                             <option value="cliente">Cliente</option>
                             <option value="distribuidor">Distribuidor</option>
+                            <option value="administrador">Administrador</option>
                         </select>
                     </div>
                     <button type="submit" class="btn btn-primary">Guardar Rol</button>

@@ -58,8 +58,135 @@ $resultadoDireccion = $stmtDireccion->fetch(PDO::FETCH_ASSOC);
     <link rel="stylesheet" href="../Bootstrap/css/bootstrap.min.css">
     <title>Información del Cliente</title>
 </head>
+<style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            background-color: #f4f4f4;
+        }
 
+        .navbar-custom {
+            background-color: #333;
+        }
+
+        .navbar-custom .navbar-nav .nav-link {
+            color: #f2f2f2;
+        }
+        .navbar-custom .navbar-nav .nav-link:hover,
+        .navbar-custom .navbar-nav .dropdown:hover .nav-link {
+            background-color: #ddd;
+            color: black;
+        }
+
+        .navbar-custom .navbar-nav .dropdown-menu {
+            background-color: #f9f9f9;
+        }
+
+        .navbar-custom .navbar-nav .dropdown-menu .dropdown-item:hover {
+            background-color: #ddd;
+        }
+    </style> 
+    
 <body>
+<?php if ($id_rol ==1) : ?>
+        <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="#">Mi Aplicación</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="pedidosDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            Pedidos
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="pedidosDropdown">
+                            <a class="dropdown-item" href="pedidos_cliente.php">Mis Pedidos</a>
+                            <a class="dropdown-item" href="#">Crear Pedido</a>
+                            <a class="dropdown-item" href="#">Cancelar Pedido</a>
+                            <a class="dropdown-item" href="#">Pedido En Curso</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="informacionDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            Mi Información
+                            </a>
+                        <div class="dropdown-menu" aria-labelledby="informacionDropdown">
+                            <a class="dropdown-item" href="datos_cliente.php">Ver Mi Información</a>
+                            <a class="dropdown-item" href="#">Editar Mi Información</a>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                    <span class="nav-link" id="horaActual"></span>
+                </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <?php endif; ?>
+    <?php if ($id_rol ==3) : ?>
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="#">Mi Aplicación</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="pedidosDropdown" 
+                        role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            Pedidos
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="pedidosDropdown">
+                            <a class="dropdown-item" href="#">Ver Pedidos Pendientes</a>
+                            <a class="dropdown-item" href="#">Asignar Pedidos a un Repartidor</a>
+                            <a class="dropdown-item" href="#">Ver Repartidores Disponibles</a>
+                            <a class="dropdown-item" href="#">Historial De Pedidos</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <?php endif; ?>
+    <?php if ($id_rol ==2) : ?>
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="#">Mi Aplicación</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="pedidosDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            Pedidos
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="pedidosDropdown">
+                            <a class="dropdown-item" href="pedidos_cliente.php">Pedidos Completados</a>
+                            <a class="dropdown-item" href="#">Aceptar Pedidos</a>
+                            <a class="dropdown-item" href="#">Pedidos Rechazados</a>
+                            <a class="dropdown-item" href="#">Pedido En Curso</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="infoDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            Mi Información
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="infoDropdown">
+                            <a class="dropdown-item" href="#">Ver Mi Información</a>
+                            <a class="dropdown-item" href="#">Editar Mi Información</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            </div>
+    </nav>
+    <?php endif; ?>  
     <div class="container mt-5">
         <div class="card mb-4">
             <div class="card-header bg-primary text-white">
