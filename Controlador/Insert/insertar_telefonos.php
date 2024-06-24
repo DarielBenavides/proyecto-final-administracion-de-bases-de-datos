@@ -1,4 +1,5 @@
 <?php
+session_start();
 require '../../Controlador/ConexionBD.php';
 
 
@@ -8,8 +9,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $cedula = $_POST['cedula'];
     $telefono = $_POST['telefono'];
     $descripcion = $_POST['descripcion'];
-    $id_tipo_telefono = $_POST['id_tipo_telefono'];
+    $tipo = $_POST['tipo'];
+    $id_tipo_telefono =0;
 
+    if ($tipo == "Trabajo") {
+        $id_tipo_telefono = 1;
+    } else if ($tipo == "Personal"){
+        $id_tipo_telefono = 2;
+    }else{//"Informal"
+        $id_tipo_telefono = 3;
+    }
+    
     $ConexionBD = new ConexionBD();
     $conexion = $ConexionBD->ObtenerConexion();
 
@@ -23,8 +33,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->bindParam(':id_tipo_telefono', $id_tipo_telefono, PDO::PARAM_INT);
         $stmt->execute();
 
-        header('Location: ../../Vistas/VerTelefonos.php');
-       
+        
+        if ($_SESSION['rol'] == 1 || $_SESSION['rol'] == 2 || $_SESSION['rol'] == 3) {
+            header('Location: ../../Vistas/datos_usuario.php');
+        } else if ($_SESSION['rol'] == 4) { // rol de administrador
+            header('Location: ../../Vistas/VerTelefonos.php');
+        }
         exit;
     } catch (PDOException $e) {
         echo "Error: " . $e->getMessage();

@@ -44,7 +44,6 @@
 
     <nav class="navbar navbar-expand-lg navbar-custom">
         <div class="container">
-            <a class="navbar-brand" href="#">Mi Aplicación</a>
             <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -55,10 +54,9 @@
                             Pedidos
                         </a>
                         <div class="dropdown-menu" aria-labelledby="pedidosDropdown">
-                            <a class="dropdown-item" href="#">Mis Pedidos</a>
-                            <a class="dropdown-item" href="#">Crear Pedido</a>
-                            <a class="dropdown-item" href="#">Cancelar Pedido</a>
-                            <a class="dropdown-item" href="#">Pedido En Curso</a>
+                            <a class="dropdown-item" href="Vistas/pedidos_cliente.php">Mis Pedidos</a>
+                            <a class="dropdown-item" href="Vistas/hacer_pedido.php">Hacer Pedido</a>
+
                         </div>
                     </li>
                     <li class="nav-item dropdown">
@@ -66,9 +64,13 @@
                             Mi Información
                         </a>
                         <div class="dropdown-menu" aria-labelledby="informacionDropdown">
+<<<<<<< Updated upstream
                             <a class="dropdown-item" href="Vistas/datos_cliente.php">Ver Mi Información</a>
                             <a class="dropdown-item" href="#">Editar Mi Información</a>
                             <a class="dropdown-item" href="Vistas/Facturacion.php">Facturación</a>
+=======
+                            <a class="dropdown-item" href="Vistas/datos_usuario.php">Ver Mi Información</a>
+>>>>>>> Stashed changes
                         </div>
                     </li>
                     <li class="nav-item">

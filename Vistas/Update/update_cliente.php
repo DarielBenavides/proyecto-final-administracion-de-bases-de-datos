@@ -56,6 +56,7 @@ if (!$cliente) {
                         <label for="apellido_2" class="form-label">Segundo Apellido:</label>
                         <input type="text" name="apellido_2" id="apellido_2" class="form-control" value="<?php echo htmlspecialchars($cliente['apellido_2']); ?>">
                     </div>
+                    
                     <input type="submit" value="Actualizar" class="btn btn-primary">
                 </form>
             </div>

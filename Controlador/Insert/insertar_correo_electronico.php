@@ -1,12 +1,21 @@
 <?php
+session_start();
 require '../../Controlador/ConexionBD.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $cedula = $_POST['cedula'];
     $correo_electronico = $_POST['correo_electronico'];
-    $id_tipo_correo = $_POST['id_tipo_correo'];
+    $tipo = $_POST['tipo'];
     $descripcion = $_POST['descripcion'];
+    $id_tipo_correo =0;
 
+    if ($tipo == "Trabajo") {
+        $id_tipo_correo = 1;
+    } else if ($tipo == "Personal"){
+        $id_tipo_correo = 2;
+    }else{//"Informal"
+        $id_tipo_correo = 3;
+    }
     $ConexionBD = new ConexionBD();
     $conexion = $ConexionBD->ObtenerConexion();
 
@@ -19,7 +28,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->bindParam(':descripcion', $descripcion, PDO::PARAM_STR);
         $stmt->execute();
 
-        header('Location: ../../Vistas/VerCorreosDeCliente.php');
+        if ($_SESSION['rol'] == 1 || $_SESSION['rol'] == 2 || $_SESSION['rol'] == 3) {
+            header('Location: ../../Vistas/datos_usuario.php');
+        } else if ($_SESSION['rol'] == 4) { // rol de administrador
+            header('Location: ../../Vistas/VerCorreosDeCliente.php');
+        }
+        
         exit;
     } catch (PDOException $e) {
         echo "Error: " . $e->getMessage();

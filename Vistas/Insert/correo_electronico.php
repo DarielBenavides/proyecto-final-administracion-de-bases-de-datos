@@ -25,8 +25,13 @@
                         <input type="email" class="form-control" id="correo" name="correo_electronico" required>
                     </div>
                     <div class="mb-3">
-                        <label for="tipo_correo" class="form-label">Id del Tipo de Correo:</label>
-                        <input type="number" class="form-control" id="tipo_correo" name="id_tipo_correo">
+                        <label for="tipo_correo" class="form-label">Tipo de Correo:</label>
+                        <select class="form-control" id="tipo" name="tipo" required>
+                            <option value="">Seleccione un tipo</option>
+                            <option value="Trabajo">Trabajo</option>
+                            <option value="Informal">Informal</option>
+                            <option value="Personal">Personal</option>
+                        </select>
                     </div>
                     <div class="mb-3">
                         <label for="descripcion" class="form-label">Descripción:</label>

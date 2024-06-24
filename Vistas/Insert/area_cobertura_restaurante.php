@@ -1,12 +1,22 @@
+<?php
+include_once("../../Controlador/ConexionBD.php");
+$miConexion = new ConexionBD();
+
+    $conexion = $miConexion->ObtenerConexion();
+
+    // Obtener lista de países para el formulario
+    $stmt = $conexion->query("SELECT * FROM pais");
+    $paises = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+?>
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insertar  Área de Cobertura</title>
     <link rel="stylesheet" href="../../Bootstrap/css/bootstrap.min.css">
-    <title>Actualizar Área de Cobertura</title>
 </head>
+
 
 <body>
     <div class="container">
@@ -22,22 +32,41 @@
                         <label for="id_restaurante" class="form-label">ID Restaurante:</label>
                         <input type="number" name="id_restaurante" id="id_restaurante" class="form-control" required>
                     </div>
-                    <div class="mb-3">
-                        <label for="id_provincia" class="form-label">ID Provincia:</label>
-                        <input type="number" name="id_provincia" id="id_provincia" class="form-control" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="id_canton" class="form-label">ID Cantón:</label>
-                        <input type="number" name="id_canton" id="id_canton" class="form-control" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="id_distrito" class="form-label">ID Distrito:</label>
-                        <input type="number" name="id_distrito" id="id_distrito" class="form-control" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="id_pais" class="form-label">ID País:</label>
-                        <input type="number" name="id_pais" id="id_pais" class="form-control" required>
-                    </div>
+                    <form id="formulario-pais" action="procesar.php" method="post">
+    <div class="form-group">
+        <label for="id_pais">País:</label>
+        <select class="form-control" id="id_pais" name="id_pais">
+            <option value="">Seleccionar país</option>
+            <?php foreach ($paises as $pais): ?>
+                <option value="<?php echo $pais['id_pais']; ?>"><?php echo $pais['pais']; ?></option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+    
+    <div class="form-group" id="provincias_container" style="display: none;">
+        <label for="id_provincia">Provincia:</label>
+        <select class="form-control" id="id_provincia" name="id_provincia">
+            <option value="">Seleccionar provincia</option>
+            <!-- Las opciones de provincia se cargarán dinámicamente aquí -->
+        </select>
+    </div>
+    
+    <div class="form-group" id="cantones_container" style="display: none;">
+        <label for="id_canton">Cantón:</label>
+        <select class="form-control" id="id_canton" name="id_canton">
+            <option value="">Seleccionar cantón</option>
+            <!-- Las opciones de cantón se cargarán dinámicamente aquí -->
+        </select>
+    </div>
+
+    <div class="form-group" id="distritos_container" style="display: none;">
+        <label for="id_distrito">Distrito:</label>
+        <select class="form-control" id="id_distrito" name="id_distrito">
+            <option value="">Seleccionar distrito</option>
+            <!-- Las opciones de distritos se cargarán dinámicamente aquí -->
+        </select>
+    </div>
+
                     <div class="container">
                         <input type="submit" value="Agregar" class="btn btn-primary">
                         <a href="../VerAreaCobertura.php" class="btn btn-primary">Regresar</a>
@@ -46,6 +75,120 @@
             </div>
         </div>
     </div>
-</body>
 
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).ready(function() {
+    // Evento cuando cambia la selección de país
+    $('#id_pais').change(function() {
+        var idPais = $(this).val();
+        
+        // Si no se seleccionó ningún país, ocultar los contenedores de provincias, cantones y distritos
+        if (idPais === '') {
+            $('#provincias_container').hide();
+            $('#cantones_container').hide();
+            $('#distritos_container').hide();
+            return;
+        }
+        
+        // Mostrar el contenedor de provincias
+        $('#provincias_container').show();
+        
+        // Hacer una solicitud AJAX para obtener las provincias del país seleccionado
+        $.ajax({
+            url: 'obtener_provincias.php',
+            method: 'POST',
+            data: { id_pais: idPais },
+            dataType: 'json',
+            success: function(response) {
+                // Limpiar el select de provincias
+                $('#id_provincia').empty();
+                
+                // Agregar las opciones de provincias
+                $.each(response, function(index, provincia) {
+                    $('#id_provincia').append('<option value="' + provincia.id_provincia + '">' + provincia.nombre_provincia + '</option>');
+                });
+            },
+            error: function(xhr, status, error) {
+                console.error('Error al obtener provincias:', error);
+                // Manejar errores aquí, como mostrar un mensaje al usuario
+            }
+        });
+    });
+    
+    // Evento cuando cambia la selección de provincia
+    $('#id_provincia').change(function() {
+        var idProvincia = $(this).val();
+        
+        // Si no se seleccionó ninguna provincia, ocultar los contenedores de cantones y distritos
+        if (idProvincia === '') {
+            $('#cantones_container').hide();
+            $('#distritos_container').hide();
+            return;
+        }
+        
+        // Mostrar el contenedor de cantones
+        $('#cantones_container').show();
+        
+        // Hacer una solicitud AJAX para obtener los cantones de la provincia seleccionada
+        $.ajax({
+            url: 'obtener_cantones.php',
+            method: 'POST',
+            data: { id_provincia: idProvincia },
+            dataType: 'json',
+            success: function(response) {
+                // Limpiar el select de cantones
+                $('#id_canton').empty();
+                
+                // Agregar las opciones de cantones
+                $.each(response, function(index, canton) {
+                    $('#id_canton').append('<option value="' + canton.id_canton + '">' + canton.nombre_canton + '</option>');
+                });
+            },
+            error: function(xhr, status, error) {
+                console.error('Error al obtener cantones:', error);
+                // Manejar errores aquí, como mostrar un mensaje al usuario
+            }
+        });
+    });
+    
+    // Evento cuando cambia la selección de cantón
+    $('#id_canton').change(function() {
+        var idCanton = $(this).val();
+        
+        // Si no se seleccionó ningún cantón, ocultar el contenedor de distritos
+        if (idCanton === '') {
+            $('#distritos_container').hide();
+            return;
+        }
+        
+        // Mostrar el contenedor de distritos
+        $('#distritos_container').show();
+        
+        // Hacer una solicitud AJAX para obtener los distritos del cantón seleccionado
+        $.ajax({
+            url: 'obtener_distritos.php',
+            method: 'POST',
+            data: { id_canton: idCanton },
+            dataType: 'json',
+            success: function(response) {
+                // Limpiar el select de distritos
+                $('#id_distrito').empty();
+                
+                // Agregar las opciones de distritos
+                $.each(response, function(index, distrito) {
+                    $('#id_distrito').append('<option value="' + distrito.id_distrito + '">' + distrito.nombre_distrito + '</option>');
+                });
+            },
+            error: function(xhr, status, error) {
+                console.error('Error al obtener distritos:', error);
+                // Manejar errores aquí, como mostrar un mensaje al usuario
+            }
+        });
+    });
+});
+</script>
+
+
+</body>
 </html>
