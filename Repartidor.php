@@ -45,24 +45,25 @@
     <nav class="navbar navbar-expand-lg navbar-custom">
         <div class="container">
             <a class="navbar-brand" href="#">Mi Aplicación</a>
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav">
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="pedidosDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <a class="nav-link dropdown-toggle" href="#" id="pedidosDropdown" role="button"
+                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             Pedidos
                         </a>
                         <div class="dropdown-menu" aria-labelledby="pedidosDropdown">
-                            <a class="dropdown-item" href="#">Pedidos Completados</a>
-                            <a class="dropdown-item" href="#">Aceptar Pedidos</a>
-                            <a class="dropdown-item" href="#">Pedidos Rechazados</a>
-                            <a class="dropdown-item" href="#">Pedido En Curso</a>
+                            <a class="dropdown-item" href="Vistas/administrar_repartidor.php">Administrar
+                                Pedidos</a>
                         </div>
                     </li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="infoDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <a class="nav-link dropdown-toggle" href="#" id="infoDropdown" role="button"
+                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             Mi Información
                         </a>
                         <div class="dropdown-menu" aria-labelledby="infoDropdown">

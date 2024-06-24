@@ -45,20 +45,20 @@
     <nav class="navbar navbar-expand-lg navbar-custom">
         <div class="container">
             <a class="navbar-brand" href="#">Mi Aplicación</a>
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav">
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="pedidosDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <a class="nav-link dropdown-toggle" href="#" id="pedidosDropdown" role="button"
+                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             Pedidos
                         </a>
                         <div class="dropdown-menu" aria-labelledby="pedidosDropdown">
-                            <a class="dropdown-item" href="#">Ver Pedidos Pendientes</a>
-                            <a class="dropdown-item" href="#">Asignar Pedidos a un Repartidor</a>
-                            <a class="dropdown-item" href="#">Ver Repartidores Disponibles</a>
-                            <a class="dropdown-item" href="#">Historial De Pedidos</a>
+                            <a class="dropdown-item" href="Vistas/administrar_distribuidor.php">Ver Pedidos
+                                Pendientes</a>
                         </div>
                     </li>
                     <li class="nav-item">
