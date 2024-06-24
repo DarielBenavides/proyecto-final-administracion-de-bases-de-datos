@@ -108,7 +108,7 @@ function safe_htmlspecialchars($data)
     <div class="container mt-5">
         <div class="card mb-4">
             <div class="card-header bg-warning text-dark">
-                Pedidos Próximos a Vencer
+                Pedidos Próximos a Vencer (15 min)
             </div>
             <div class="card-body" id="pedidos-vencer">
                 <p>Cargando pedidos...</p>
@@ -185,34 +185,28 @@ function safe_htmlspecialchars($data)
                     if (data.proximos.length > 0) {
                         let proximosHtml = '<ul>';
                         data.proximos.forEach(pedido => {
-                            proximosHtml += < li > Pedido ID: $ {
-                                pedido.id_pedido
-                            } - Fecha de Entrega: $ {
-                                    pedido.fecha_entrega
-                                } < /li>;
-                    });
-                                proximosHtml += '</ul>';
-                            pedidosVencerDiv.innerHTML = proximosHtml;
-                        } else {
-                            pedidosVencerDiv.innerHTML = '<p>No hay pedidos próximos a vencer.</p>';
-                        }
+                            proximosHtml += '<li>Pedido ID: ' + pedido.id_pedido + ' - Fecha de Entrega: ' +
+                                pedido.fecha_entrega + '</li>';
+                        });
+                        proximosHtml += '</ul>';
+                        pedidosVencerDiv.innerHTML = proximosHtml;
+                    } else {
+                        pedidosVencerDiv.innerHTML = '<p>No hay pedidos próximos a vencer.</p>';
+                    }
 
-                // Mostrar pedidos vencidos
-                if (data.vencidos.length > 0) {
-                            let vencidosHtml = '<ul>';
-                            data.vencidos.forEach(pedido => {
-                                vencidosHtml += < li > Pedido ID: $ {
-                                    pedido.id_pedido
-                                } - Fecha de Entrega: $ {
-                                        pedido.fecha_entrega
-                                    } < /li>;
-                    });
-                                    vencidosHtml += '</ul>';
-                                pedidosVencidosDiv.innerHTML = vencidosHtml;
-                            } else {
-                                pedidosVencidosDiv.innerHTML = '<p>No hay pedidos vencidos.</p>';
-                            }
-            })
+                    // Mostrar pedidos vencidos
+                    if (data.vencidos.length > 0) {
+                        let vencidosHtml = '<ul>';
+                        data.vencidos.forEach(pedido => {
+                            vencidosHtml += '<li>Pedido ID: ' + pedido.id_pedido + ' - Fecha de Entrega: ' +
+                                pedido.fecha_entrega + '</li>';
+                        });
+                        vencidosHtml += '</ul>';
+                        pedidosVencidosDiv.innerHTML = vencidosHtml;
+                    } else {
+                        pedidosVencidosDiv.innerHTML = '<p>No hay pedidos vencidos.</p>';
+                    }
+                })
                 .catch(error => {
                     console.error('Error al obtener los pedidos:', error);
                     const pedidosVencerDiv = document.getElementById('pedidos-vencer');

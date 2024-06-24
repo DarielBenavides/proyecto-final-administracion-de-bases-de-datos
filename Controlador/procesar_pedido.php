@@ -48,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     // Obtener las fechas
     $fecha_pedido = date('Y-m-d H:i:s');
-    $fecha_entrega = date('Y-m-d H:i:s', strtotime('+15 minutes'));
+    $fecha_entrega = date('Y-m-d H:i:s', strtotime('+45 minutes'));
 
     try {
         // Iniciar transacción
