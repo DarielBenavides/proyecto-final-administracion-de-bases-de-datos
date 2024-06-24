@@ -7,13 +7,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $correo_electronico = $_POST['correo_electronico'];
     $tipo = $_POST['tipo'];
     $descripcion = $_POST['descripcion'];
-    $id_tipo_correo =0;
+    $id_tipo_correo = 0;
 
     if ($tipo == "Trabajo") {
         $id_tipo_correo = 1;
-    } else if ($tipo == "Personal"){
+    } else if ($tipo == "Personal") {
         $id_tipo_correo = 2;
-    }else{//"Informal"
+    } else {//"Informal"
         $id_tipo_correo = 3;
     }
     $ConexionBD = new ConexionBD();
@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else if ($_SESSION['rol'] == 4) { // rol de administrador
             header('Location: ../../Vistas/VerCorreosDeCliente.php');
         }
-        
+
         exit;
     } catch (PDOException $e) {
         echo "Error: " . $e->getMessage();

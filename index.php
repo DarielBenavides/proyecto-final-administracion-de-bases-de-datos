@@ -1,7 +1,7 @@
 <?php
 session_start();
-include_once("Controlador/autenticacion.php");
-include_once("Controlador/ConexionBD.php");
+include_once ("Controlador/autenticacion.php");
+include_once ("Controlador/ConexionBD.php");
 
 if (isset($_SESSION['usuario_id'])) {
     header('Location: index.php');
@@ -21,8 +21,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     if ($resultado) {
         $_SESSION['usuario_id'] = $resultado['cedula'];
+        $_SESSION['rol'] = $resultado['id_rol'];
         $id_rol = $resultado['id_rol'];
-
 
 
         switch ($id_rol) {
@@ -81,7 +81,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <div class="container login-container">
         <div class="login-form">
             <h2 class="text-center">Iniciar Sesión</h2>
-            <?php if (isset($error)) : ?>
+            <?php if (isset($error)): ?>
                 <div class="alert alert-danger" role="alert">
                     <?php echo $error; ?>
                 </div>
