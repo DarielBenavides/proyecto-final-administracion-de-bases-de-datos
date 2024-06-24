@@ -8,35 +8,35 @@
     <!-- Bootstrap CSS -->
     <link href="Bootstrap/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            background-color: #f4f4f4;
-        }
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        background-color: #f4f4f4;
+    }
 
-        .navbar-custom {
-            background-color: #333;
-        }
+    .navbar-custom {
+        background-color: #333;
+    }
 
-        .navbar-custom .navbar-nav .nav-link {
-            color: #f2f2f2;
-        }
+    .navbar-custom .navbar-nav .nav-link {
+        color: #f2f2f2;
+    }
 
-        .navbar-custom .navbar-nav .nav-link:hover,
-        .navbar-custom .navbar-nav .dropdown:hover .nav-link {
-            background-color: #ddd;
-            color: black;
-        }
+    .navbar-custom .navbar-nav .nav-link:hover,
+    .navbar-custom .navbar-nav .dropdown:hover .nav-link {
+        background-color: #ddd;
+        color: black;
+    }
 
-        .navbar-custom .navbar-nav .dropdown-menu {
-            background-color: #f9f9f9;
-        }
+    .navbar-custom .navbar-nav .dropdown-menu {
+        background-color: #f9f9f9;
+    }
 
-        .navbar-custom .navbar-nav .dropdown-menu .dropdown-item:hover {
-            background-color: #ddd;
-        }
+    .navbar-custom .navbar-nav .dropdown-menu .dropdown-item:hover {
+        background-color: #ddd;
+    }
     </style>
 </head>
 
@@ -44,13 +44,15 @@
 
     <nav class="navbar navbar-expand-lg navbar-custom">
         <div class="container">
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav">
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="pedidosDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <a class="nav-link dropdown-toggle" href="#" id="pedidosDropdown" role="button"
+                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             Pedidos
                         </a>
                         <div class="dropdown-menu" aria-labelledby="pedidosDropdown">
@@ -60,17 +62,13 @@
                         </div>
                     </li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="informacionDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <a class="nav-link dropdown-toggle" href="#" id="informacionDropdown" role="button"
+                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             Mi Información
                         </a>
                         <div class="dropdown-menu" aria-labelledby="informacionDropdown">
-<<<<<<< Updated upstream
-                            <a class="dropdown-item" href="Vistas/datos_cliente.php">Ver Mi Información</a>
-                            <a class="dropdown-item" href="#">Editar Mi Información</a>
-                            <a class="dropdown-item" href="Vistas/Facturacion.php">Facturación</a>
-=======
                             <a class="dropdown-item" href="Vistas/datos_usuario.php">Ver Mi Información</a>
->>>>>>> Stashed changes
+                            <a class="dropdown-item" href="Vistas/Facturacion.php">Facturación</a>
                         </div>
                     </li>
                     <li class="nav-item">
@@ -86,12 +84,12 @@
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 
     <script>
-        // Función para mostrar la alerta si existe
-        <?php if (isset($_SESSION['alerta'])) : ?>
-            alert("<?php echo $_SESSION['alerta']; ?>");
-            <?php unset($_SESSION['alerta']); // Limpiar la variable de sesión después de mostrar la alerta 
-            ?>
-        <?php endif; ?>
+    // Función para mostrar la alerta si existe
+    <?php if (isset($_SESSION['alerta'])): ?>
+    alert("<?php echo $_SESSION['alerta']; ?>");
+    <?php unset($_SESSION['alerta']); // Limpiar la variable de sesión después de mostrar la alerta 
+                ?>
+    <?php endif; ?>
     </script>
 </body>
 

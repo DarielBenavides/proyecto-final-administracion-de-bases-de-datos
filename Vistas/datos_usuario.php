@@ -11,6 +11,7 @@ $miConexion = new ConexionBD();
 $conexion = $miConexion->ObtenerConexion();
 
 $cedula = $_SESSION['usuario_id'];
+$id_rol = $_SESSION['rol'];
 $cliente = [
     'p_cedula' => '',
     'p_id_rol' => '',
@@ -102,144 +103,158 @@ try {
     <title>Información del Cliente</title>
 </head>
 <style>
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    background-color: #f4f4f4;
-}
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        background-color: #f4f4f4;
+    }
 
-.navbar-custom {
-    background-color: #333;
-}
+    .navbar-custom {
+        background-color: #333;
+    }
 
-.navbar-custom .navbar-nav .nav-link {
-    color: #f2f2f2;
-}
+    .navbar-custom .navbar-nav .nav-link {
+        color: #f2f2f2;
+    }
 
-.navbar-custom .navbar-nav .nav-link:hover,
-.navbar-custom .navbar-nav .dropdown:hover .nav-link {
-    background-color: #ddd;
-    color: black;
-}
+    .navbar-custom .navbar-nav .nav-link:hover,
+    .navbar-custom .navbar-nav .dropdown:hover .nav-link {
+        background-color: #ddd;
+        color: black;
+    }
 
-.navbar-custom .navbar-nav .dropdown-menu {
-    background-color: #f9f9f9;
-}
+    .navbar-custom .navbar-nav .dropdown-menu {
+        background-color: #f9f9f9;
+    }
 
-.navbar-custom .navbar-nav .dropdown-menu .dropdown-item:hover {
-    background-color: #ddd;
-}
+    .navbar-custom .navbar-nav .dropdown-menu .dropdown-item:hover {
+        background-color: #ddd;
+    }
 </style>
 
 <body>
-    <?php if ($id_rol ==1) : ?>
-    <nav class="navbar navbar-expand-lg navbar-custom">
-        <div class="container">
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav">
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="pedidosDropdown" role="button"
-                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            Pedidos
-                        </a>
-                        <div class="dropdown-menu" aria-labelledby="pedidosDropdown">
-                            <a class="dropdown-item" href="pedidos_cliente.php">Mis Pedidos</a>
-                            <a class="dropdown-item" href="hacer_pedido.php">Hacer Pedido</a>
-                        </div>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="informacionDropdown" role="button"
-                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            Mi Información
-                        </a>
-                        <div class="dropdown-menu" aria-labelledby="informacionDropdown">
-                            <a class="dropdown-item" href="datos_usuario.php">Ver Mi Información</a>
-                        </div>
-                    </li>
-                </ul>
+    <?php if ($id_rol == 1): ?>
+        <nav class="navbar navbar-expand-lg navbar-custom">
+            <div class="container">
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="pedidosDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Pedidos
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="pedidosDropdown">
+                                <a class="dropdown-item" href="pedidos_cliente.php">Mis Pedidos</a>
+                                <a class="dropdown-item" href="hacer_pedido.php">Hacer Pedido</a>
+                            </div>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="informacionDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Mi Información
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="informacionDropdown">
+                                <a class="dropdown-item" href="datos_usuario.php">Ver Mi Información</a>
+                                <a class="dropdown-item" href="Facturacion.php">Facturación</a>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a href="../Cliente.php" class="nav-link ">Regresar</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="../Controlador/cerrar_sesion.php" class="nav-link ">Cerrar sesión</a>
+                        </li>
+                    </ul>
+                </div>
             </div>
-        </div>
-    </nav>
+        </nav>
     <?php endif; ?>
-    <?php if ($id_rol ==3) : ?> <nav class="navbar navbar-expand-lg navbar-custom">
-        <div class="container">
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav">
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="pedidosDropdown" role="button"
-                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            Pedidos
-                        </a>
-                        <div class="dropdown-menu" aria-labelledby="pedidosDropdown">
-                            <a class="dropdown-item" href="#">Ver Pedidos Pendientes</a>
-                            <a class="dropdown-item" href="#">Asignar Pedidos a un Repartidor</a>
-                            <a class="dropdown-item" href="#">Ver Repartidores Disponibles</a>
-                            <a class="dropdown-item" href="#">Historial De Pedidos</a>
-                        </div>
-                    </li>
-                </ul>
+    <?php if ($id_rol == 3): ?>
+        <nav class="navbar navbar-expand-lg navbar-custom">
+            <div class="container">
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="pedidosDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Pedidos
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="pedidosDropdown">
+                                <a class="dropdown-item" href="#">Ver Pedidos Pendientes</a>
+                                <a class="dropdown-item" href="#">Asignar Pedidos a un Repartidor</a>
+                                <a class="dropdown-item" href="#">Ver Repartidores Disponibles</a>
+                                <a class="dropdown-item" href="#">Historial De Pedidos</a>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a href="../Controlador/cerrar_sesion.php" class="nav-link ">Cerrar sesión</a>
+                        </li>
+                    </ul>
+                </div>
             </div>
-        </div>
-    </nav>
+        </nav>
     <?php endif; ?>
-    <?php if ($id_rol ==2) : ?>
-    <nav class="navbar navbar-expand-lg navbar-custom">
-        <div class="container">
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav">
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="pedidosDropdown" role="button"
-                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            Pedidos
-                        </a>
-                        <div class="dropdown-menu" aria-labelledby="pedidosDropdown">
-                            <a class="dropdown-item" href="pedidos_cliente.php">Pedidos Completados</a>
-                            <a class="dropdown-item" href="#">Aceptar Pedidos</a>
-                            <a class="dropdown-item" href="#">Pedidos Rechazados</a>
-                            <a class="dropdown-item" href="#">Pedido En Curso</a>
-                        </div>
-                    </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="infoDropdown" role="button"
-                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            Mi Información
-                        </a>
-                        <div class="dropdown-menu" aria-labelledby="infoDropdown">
-                            <a class="dropdown-item" href="#">Ver Mi Información</a>
-                            <a class="dropdown-item" href="#">Editar Mi Información</a>
-                        </div>
-                    </li>
-                </ul>
+    <?php if ($id_rol == 2): ?>
+        <nav class="navbar navbar-expand-lg navbar-custom">
+            <div class="container">
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="pedidosDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Pedidos
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="pedidosDropdown">
+                                <a class="dropdown-item" href="pedidos_cliente.php">Pedidos Completados</a>
+                                <a class="dropdown-item" href="#">Aceptar Pedidos</a>
+                                <a class="dropdown-item" href="#">Pedidos Rechazados</a>
+                                <a class="dropdown-item" href="#">Pedido En Curso</a>
+                            </div>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="infoDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Mi Información
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="infoDropdown">
+                                <a class="dropdown-item" href="#">Ver Mi Información</a>
+                                <a class="dropdown-item" href="#">Editar Mi Información</a>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a href="../Controlador/cerrar_sesion.php" class="nav-link ">Cerrar sesión</a>
+                        </li>
+                    </ul>
+                </div>
             </div>
-        </div>
-    </nav>
+        </nav>
     <?php endif; ?>
     <div class="container mt-5">
         <?php if (isset($_SESSION['error'])): ?>
-        <div class="alert alert-danger">
-            <?= $_SESSION['error'];
+            <div class="alert alert-danger">
+                <?= $_SESSION['error'];
                 unset($_SESSION['error']); ?>
-        </div>
+            </div>
         <?php endif; ?>
         <?php if (isset($_SESSION['nice'])): ?>
-        <div class="alert alert-danger">
-            <?= $_SESSION['nice'];
+            <div class="alert alert-danger">
+                <?= $_SESSION['nice'];
                 unset($_SESSION['nice']); ?>
-        </div>
+            </div>
         <?php endif; ?>
         <div class="card mb-4">
             <div class="card-header bg-primary text-white">
@@ -292,42 +307,42 @@ body {
                                     <td>
                                         <h6>Dirección</h6>
                                         <?php if (!empty($resultadoDireccion)): ?>
-                                        <table class="table table-sm">
-                                            <tbody>
-                                                <tr>
-                                                    <td>País:</td>
-                                                    <td><?php echo isset($nombre_pais) ? htmlspecialchars($nombre_pais) : ''; ?>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Provincia:</td>
-                                                    <td><?php echo isset($nombre_provincia) ? htmlspecialchars($nombre_provincia) : ''; ?>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Cantón:</td>
-                                                    <td><?php echo isset($nombre_canton) ? htmlspecialchars($nombre_canton) : ''; ?>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Distrito:</td>
-                                                    <td><?php echo isset($nombre_distrito) ? htmlspecialchars($nombre_distrito) : ''; ?>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Barrio:</td>
-                                                    <td><?php echo isset($nombre_barrio) ? htmlspecialchars($nombre_barrio) : ''; ?>
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
+                                            <table class="table table-sm">
+                                                <tbody>
+                                                    <tr>
+                                                        <td>País:</td>
+                                                        <td><?php echo isset($nombre_pais) ? htmlspecialchars($nombre_pais) : ''; ?>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Provincia:</td>
+                                                        <td><?php echo isset($nombre_provincia) ? htmlspecialchars($nombre_provincia) : ''; ?>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Cantón:</td>
+                                                        <td><?php echo isset($nombre_canton) ? htmlspecialchars($nombre_canton) : ''; ?>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Distrito:</td>
+                                                        <td><?php echo isset($nombre_distrito) ? htmlspecialchars($nombre_distrito) : ''; ?>
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Barrio:</td>
+                                                        <td><?php echo isset($nombre_barrio) ? htmlspecialchars($nombre_barrio) : ''; ?>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
                         <?php else: ?>
-                        <p>No se encontraron datos de dirección.</p>
-                        <a href="Insert/direccion_cliente.php" class="nav-link">Agregar</a>
+                            <p>No se encontraron datos de dirección.</p>
+                            <a href="Insert/direccion_cliente.php" class="nav-link">Agregar</a>
                         <?php endif; ?>
                         </td>
                         </tr>
@@ -335,25 +350,25 @@ body {
                             <td>
                                 <h6>Teléfonos</h6>
                                 <?php if (!empty($telefonos)): ?>
-                                <table class="table table-sm">
-                                    <thead>
-                                        <tr>
-                                            <th hidden>ID Teléfono</th>
-                                            <th>Teléfono</th>
-                                            <th>Descripción</th>
-                                            <th>Tipo Teléfono</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <?php foreach ($telefonos as $telefono): ?>
-                                        <tr>
-                                            <td hidden>
-                                                <?php echo htmlspecialchars($telefono['p_id_telefono']); ?>
-                                            </td>
-                                            <td><?php echo htmlspecialchars($telefono['p_telefono']); ?></td>
-                                            <td><?php echo htmlspecialchars($telefono['p_descripcion']); ?></td>
-                                            <td>
-                                                <?php
+                                    <table class="table table-sm">
+                                        <thead>
+                                            <tr>
+                                                <th hidden>ID Teléfono</th>
+                                                <th>Teléfono</th>
+                                                <th>Descripción</th>
+                                                <th>Tipo Teléfono</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <?php foreach ($telefonos as $telefono): ?>
+                                                <tr>
+                                                    <td hidden>
+                                                        <?php echo htmlspecialchars($telefono['p_id_telefono']); ?>
+                                                    </td>
+                                                    <td><?php echo htmlspecialchars($telefono['p_telefono']); ?></td>
+                                                    <td><?php echo htmlspecialchars($telefono['p_descripcion']); ?></td>
+                                                    <td>
+                                                        <?php
                                                         switch (htmlspecialchars($telefono['p_id_tipo_telefono'])) {
                                                             case 1:
                                                                 echo "Trabajo";
@@ -368,16 +383,16 @@ body {
                                                                 echo "Desconocido";
                                                         }
                                                         ?>
-                                            </td>
-                                        </tr>
-                                        <?php endforeach; ?>
-                                    </tbody>
-                                </table>
-                                <a href="Insert/telefonos.php" class="nav-link">Agregar nuevo</a>
+                                                    </td>
+                                                </tr>
+                                            <?php endforeach; ?>
+                                        </tbody>
+                                    </table>
+                                    <a href="Insert/telefonos.php" class="nav-link">Agregar nuevo</a>
 
                                 <?php else: ?>
-                                <p>No se encontraron telefonos registrados.</p>
-                                <a href="Insert/telefonos.php" class="nav-link">Agregar</a>
+                                    <p>No se encontraron telefonos registrados.</p>
+                                    <a href="Insert/telefonos.php" class="nav-link">Agregar</a>
                                 <?php endif; ?>
                             </td>
                         </tr>
@@ -385,25 +400,25 @@ body {
                             <td>
                                 <h6>Correos Electrónicos</h6>
                                 <?php if (!empty($correos)): ?>
-                                <table class="table table-sm">
-                                    <thead>
-                                        <tr>
-                                            <th hidden>ID Correo</th>
-                                            <th>Correo Electrónico</th>
-                                            <th>Tipo Correo</th>
-                                            <th>Descripción</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <?php foreach ($correos as $correo): ?>
-                                        <tr>
-                                            <td hidden>
-                                                <?php echo htmlspecialchars($correo['p_id_correo_electronico']); ?>
-                                            </td>
-                                            <td><?php echo htmlspecialchars($correo['p_correo_electronico']); ?>
-                                            </td>
-                                            <td>
-                                                <?php
+                                    <table class="table table-sm">
+                                        <thead>
+                                            <tr>
+                                                <th hidden>ID Correo</th>
+                                                <th>Correo Electrónico</th>
+                                                <th>Tipo Correo</th>
+                                                <th>Descripción</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <?php foreach ($correos as $correo): ?>
+                                                <tr>
+                                                    <td hidden>
+                                                        <?php echo htmlspecialchars($correo['p_id_correo_electronico']); ?>
+                                                    </td>
+                                                    <td><?php echo htmlspecialchars($correo['p_correo_electronico']); ?>
+                                                    </td>
+                                                    <td>
+                                                        <?php
                                                         switch (htmlspecialchars($correo['p_id_tipo_correo'])) {
                                                             case 1:
                                                                 echo "Trabajo";
@@ -418,17 +433,17 @@ body {
                                                                 echo "Desconocido";
                                                         }
                                                         ?>
-                                            </td>
-                                            <td><?php echo htmlspecialchars($correo['p_descripcion']); ?></td>
-                                        </tr>
-                                        <?php endforeach; ?>
-                                    </tbody>
-                                </table>
+                                                    </td>
+                                                    <td><?php echo htmlspecialchars($correo['p_descripcion']); ?></td>
+                                                </tr>
+                                            <?php endforeach; ?>
+                                        </tbody>
+                                    </table>
 
-                                <a href="Insert/correo_electronico.php" class="nav-link">Agregar nuevo</a>
+                                    <a href="Insert/correo_electronico.php" class="nav-link">Agregar nuevo</a>
                                 <?php else: ?>
-                                <p>No se encontraron correos electronicos registrados.</p>
-                                <a href="Insert/correo_electronico.php" class="nav-link">Agregar</a>
+                                    <p>No se encontraron correos electronicos registrados.</p>
+                                    <a href="Insert/correo_electronico.php" class="nav-link">Agregar</a>
                                 <?php endif; ?>
                             </td>
                         </tr>

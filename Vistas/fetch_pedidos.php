@@ -6,7 +6,7 @@ if (!isset($_SESSION['usuario_id'])) {
     exit();
 }
 
-include_once("../Controlador/ConexionBD.php");
+include_once ("../Controlador/ConexionBD.php");
 $miConexion = new ConexionBD();
 $conexion = $miConexion->ObtenerConexion();
 

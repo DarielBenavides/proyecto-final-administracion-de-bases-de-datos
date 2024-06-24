@@ -6,11 +6,12 @@ if (!isset($_SESSION['usuario_id'])) {
     exit();
 }
 
-include_once("../Controlador/ConexionBD.php");
+include_once ("../Controlador/ConexionBD.php");
 $miConexion = new ConexionBD();
 $conexion = $miConexion->ObtenerConexion();
 
-function generarIdUnico($conexion, $tabla, $columna) {
+function generarIdUnico($conexion, $tabla, $columna)
+{
     do {
         $id = rand(1, 1000000); // Genera un ID aleatorio entre 1 y 1,000,000
         $stmt = $conexion->prepare("SELECT COUNT(*) FROM $tabla WHERE $columna = :id");
@@ -29,11 +30,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $unidades = $_POST['unidades'];
     $cupon = isset($_POST['cupon']) ? $_POST['cupon'] : null;
     if ($cupon != null) {
-        $stmtDescripcionCupon =  $conexion->prepare("SELECT descripcion FROM cupon WHERE id_cupon = :cupon");
+        $stmtDescripcionCupon = $conexion->prepare("SELECT descripcion FROM cupon WHERE id_cupon = :cupon");
         $stmtDescripcionCupon->bindParam('::cupon', $cupon);
         $stmtDescripcionCupon->execute();
     }
-   
+
     // Obtener el precio del plato
     $stmtPrecio = $conexion->prepare("SELECT precio FROM plato WHERE id_plato = :plato");
     $stmtPrecio->bindParam(':plato', $plato);
@@ -42,12 +43,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $importe_total = 0;
 
     $timezone = 'America/Costa_Rica';
-    
+
     date_default_timezone_set($timezone);
-    
+
     // Obtener las fechas
     $fecha_pedido = date('Y-m-d H:i:s');
-    $fecha_entrega = date('Y-m-d H:i:s', strtotime('+45 minutes'));
+    $fecha_entrega = date('Y-m-d H:i:s', strtotime('+15 minutes'));
 
     try {
         // Iniciar transacción
@@ -109,7 +110,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     } catch (Exception $e) {
         // Revertir transacción
         $conexion->rollBack();
-        
+
         $_SESSION['error'] = "Error al realizar el pedido: " . $e->getMessage();
         header('Location: ../Vistas/hacer_pedido.php');
         exit();

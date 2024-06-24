@@ -92,7 +92,14 @@ function safe_htmlspecialchars($data)
                         </a>
                         <div class="dropdown-menu" aria-labelledby="informacionDropdown">
                             <a class="dropdown-item" href="datos_usuario.php">Ver Mi Información</a>
+                            <a class="dropdown-item" href="Facturacion.php">Facturación</a>
                         </div>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../Cliente.php" class="nav-link ">Regresar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../Controlador/cerrar_sesion.php" class="nav-link ">Cerrar sesión</a>
                     </li>
                 </ul>
             </div>
