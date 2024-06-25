@@ -1,3 +1,14 @@
+<?php
+include_once ("../../Controlador/ConexionBD.php");
+$miConexion = new ConexionBD();
+
+$conexion = $miConexion->ObtenerConexion();
+
+// Obtener lista de países para el formulario
+$stmt = $conexion->query("SELECT * FROM pais");
+$paises = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+?>
 <!DOCTYPE html>
 <html lang="es">
 
@@ -24,9 +35,14 @@
                         <label for="nombre_provincia" class="form-label">Nombre Provincia:</label>
                         <input type="text" class="form-control" id="nombre_provincia" name="nombre_provincia" required>
                     </div>
-                    <div class="mb-3">
-                        <label for="id_pais" class="form-label">ID País:</label>
-                        <input type="number" class="form-control" id="id_pais" name="id_pais">
+                    <div class="form-group">
+                        <label for="id_pais">País:</label>
+                        <select class="form-control" id="id_pais" name="id_pais">
+                            <option value="">Seleccionar país</option>
+                            <?php foreach ($paises as $pais): ?>
+                                <option value="<?php echo $pais['id_pais']; ?>"><?php echo $pais['pais']; ?></option>
+                            <?php endforeach; ?>
+                        </select>
                     </div>
                     <div class="mb-3">
                         <label for="descripcion" class="form-label">Descripción:</label>

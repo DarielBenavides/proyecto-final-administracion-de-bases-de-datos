@@ -20,7 +20,7 @@ $cliente = [
     'p_apellido_1' => '',
     'p_apellido_2' => ''
 ];
-$direccion = [];
+$resultadoDireccion = [];
 try {
     $stmtCliente = $conexion->prepare("SELECT * FROM obtener_usuarios_por_cedula(:cedula)");
     $stmtCliente->bindParam(':cedula', $cedula);
@@ -46,13 +46,14 @@ try {
     $stmtDireccion->execute();
     $resultadoDireccion = $stmtDireccion->fetch(PDO::FETCH_ASSOC);
 
-    $id_pais = $resultadoDireccion['p_id_pais'];
-    $id_provincia = $resultadoDireccion['p_id_provincia'];
-    $id_canton = $resultadoDireccion['p_id_canton'];
-    $id_distrito = $resultadoDireccion['p_id_distrito'];
-    $id_barrio = $resultadoDireccion['p_id_barrio'];
+    if (!empty($resultadoDireccion)) {
+        $id_pais = $resultadoDireccion['p_id_pais'];
+        $id_provincia = $resultadoDireccion['p_id_provincia'];
+        $id_canton = $resultadoDireccion['p_id_canton'];
+        $id_distrito = $resultadoDireccion['p_id_distrito'];
+        $id_barrio = $resultadoDireccion['p_id_barrio'];
 
-
+    }
     $queryPais = "SELECT pais FROM pais WHERE id_pais = :id_pais";
     $stmtPais = $conexion->prepare($queryPais);
     $stmtPais->bindParam(':id_pais', $id_pais, PDO::PARAM_INT);
@@ -190,10 +191,7 @@ try {
                                 Pedidos
                             </a>
                             <div class="dropdown-menu" aria-labelledby="pedidosDropdown">
-                                <a class="dropdown-item" href="#">Ver Pedidos Pendientes</a>
-                                <a class="dropdown-item" href="#">Asignar Pedidos a un Repartidor</a>
-                                <a class="dropdown-item" href="#">Ver Repartidores Disponibles</a>
-                                <a class="dropdown-item" href="#">Historial De Pedidos</a>
+                                <a class="dropdown-item" href="administrar_distribuidor,php">Ver Pedidos Pendientes</a>
                             </div>
                         </li>
                         <li class="nav-item">
@@ -219,24 +217,9 @@ try {
                                 Pedidos
                             </a>
                             <div class="dropdown-menu" aria-labelledby="pedidosDropdown">
-                                <a class="dropdown-item" href="pedidos_cliente.php">Pedidos Completados</a>
-                                <a class="dropdown-item" href="#">Aceptar Pedidos</a>
-                                <a class="dropdown-item" href="#">Pedidos Rechazados</a>
-                                <a class="dropdown-item" href="#">Pedido En Curso</a>
+                                <a class="dropdown-item" href="administrar_repartidor.php">Administrar
+                                    Pedidos</a>
                             </div>
-                        </li>
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="infoDropdown" role="button"
-                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                Mi Información
-                            </a>
-                            <div class="dropdown-menu" aria-labelledby="infoDropdown">
-                                <a class="dropdown-item" href="#">Ver Mi Información</a>
-                                <a class="dropdown-item" href="#">Editar Mi Información</a>
-                            </div>
-                        </li>
-                        <li class="nav-item">
-                            <a href="../Controlador/cerrar_sesion.php" class="nav-link ">Cerrar sesión</a>
                         </li>
                     </ul>
                 </div>

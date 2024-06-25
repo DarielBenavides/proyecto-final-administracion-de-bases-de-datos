@@ -14,7 +14,7 @@ $cedula = $_SESSION['usuario_id'];
 $pedidos = [];
 
 
-$stmtPedidos = $conexion->prepare("SELECT * FROM vista_pedidos_completa WHERE cedula = :cedula");
+$stmtPedidos = $conexion->prepare("SELECT * FROM vista_pedidos_completa WHERE cedula = :cedula ORDER BY id_pedido DESC");
 $stmtPedidos->bindParam(':cedula', $cedula);
 $stmtPedidos->execute();
 $pedidos = $stmtPedidos->fetchAll(PDO::FETCH_ASSOC);
@@ -139,9 +139,8 @@ function safe_htmlspecialchars($data)
                             <th scope="col">Unidades</th>
                             <th scope="col">Precio Unidad</th>
                             <th scope="col">Plato</th>
-                            <th scope="col">Descripción Plato</th>
-                            <th scope="col">Precio</th>
                             <th scope="col">Comisión</th>
+                            <th scope="col">Descripción Plato</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -150,22 +149,17 @@ function safe_htmlspecialchars($data)
                                 <td><?php echo safe_htmlspecialchars($pedido['id_pedido']); ?></td>
                                 <td><?php echo safe_htmlspecialchars($pedido['fecha_pedido']); ?></td>
                                 <td><?php echo safe_htmlspecialchars($pedido['fecha_entrega']); ?></td>
-                                <?php if ($pedido['importe_total'] == 0): ?>
-                                    <td>El importe se calcula al entregar el pedido.</td>
-                                <?php endif; ?>
-                                <td><?php echo safe_htmlspecialchars($pedido['importe_total']); ?></td>
+                                <td>₡<?php echo number_format($pedido['importe_total'] ?? 0, 2); ?></td>
                                 <td><?php echo safe_htmlspecialchars($pedido['estado_pedido_cliente']); ?></td>
                                 <td><?php echo safe_htmlspecialchars($pedido['descripcion_cupon']); ?></td>
                                 <td><?php echo safe_htmlspecialchars($pedido['unidades']); ?></td>
-                                <td><?php echo safe_htmlspecialchars($pedido['precio_unidad']); ?></td>
+                                <td>₡<?php echo number_format($pedido['precio_unidad'] ?? 0, 2); ?></td>
                                 <td><?php echo safe_htmlspecialchars($pedido['nombre_plato']); ?></td>
-                                <td><?php echo safe_htmlspecialchars($pedido['descripcion_plato']); ?></td>
-                                <td><?php echo safe_htmlspecialchars($pedido['precio_plato']); ?></td>
                                 <td><?php echo safe_htmlspecialchars($pedido['comision_plato']); ?></td>
+                                <td><?php echo safe_htmlspecialchars($pedido['descripcion_plato']); ?></td>
                             </tr>
                         <?php endforeach; ?>
                     </tbody>
-                </table>
             </div>
         </div>
     </div>

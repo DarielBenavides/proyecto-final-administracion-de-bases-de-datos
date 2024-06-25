@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 
-<head> 
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Menú Desplegable</title>
@@ -44,22 +44,25 @@
 
   <nav class="navbar navbar-expand-lg navbar-custom">
     <div class="container">
-      <a class="navbar-brand" href="#">Mi Aplicación</a>
-      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav">
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="restaurantesDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <a class="nav-link dropdown-toggle" href="#" id="restaurantesDropdown" role="button" data-toggle="dropdown"
+              aria-haspopup="true" aria-expanded="false">
               Restaurantes
             </a>
             <div class="dropdown-menu" aria-labelledby="restaurantesDropdown">
-              <a class="dropdown-item" href="Vistas/VerRestaurantes.php">Administración de la Infomación De Restaurantes</a>
+              <a class="dropdown-item" href="Vistas/VerRestaurantes.php">Administración de la Infomación
+                De Restaurantes</a>
             </div>
           </li>
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="pedidosDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <a class="nav-link dropdown-toggle" href="#" id="pedidosDropdown" role="button" data-toggle="dropdown"
+              aria-haspopup="true" aria-expanded="false">
               Pedidos
             </a>
             <div class="dropdown-menu" aria-labelledby="pedidosDropdown">
@@ -70,36 +73,50 @@
             </div>
           </li>
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="usuariosDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-              Usuarios
+            <a class="nav-link dropdown-toggle" href="#" id="usuariosDropdown" role="button" data-toggle="dropdown"
+              aria-haspopup="true" aria-expanded="false">
+              Atencion a Clientes
             </a>
             <div class="dropdown-menu" aria-labelledby="usuariosDropdown">
-              <a class="dropdown-item" href="Vistas/VerUsuarios.php">Administración de la Infomación De los Usuarios</a>
-            </div>
+              <a class="dropdown-item" href="Vistas/VerUsuarios.php">Administración de la Infomación De
+                los Usuarios</a>
           </li>
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="AdministracionDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <a class="nav-link dropdown-toggle" href="#" id="AdministracionDropdown" role="button"
+              data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
               Administracion de información geográfica
             </a>
             <div class="dropdown-menu" aria-labelledby="AdministracionDropdown">
-            <a class="dropdown-item" href="Vistas/VerPaises.php">Administrar registros de paises</a>
-            <a class="dropdown-item" href="Vistas/VerProvincias.php">Administrar registros de provincias</a>
-            <a class="dropdown-item" href="Vistas/VerCantones.php">Administrar registros de cantones</a>
-            <a class="dropdown-item" href="Vistas/VerDistritos.php">Administrar registros de distritos</a>
-            <a class="dropdown-item" href="Vistas/VerBarrios.php">Administrar registros de barrios</a>
+              <a class="dropdown-item" href="Vistas/VerPaises.php">Administrar registros de paises</a>
+              <a class="dropdown-item" href="Vistas/VerProvincias.php">Administrar registros de
+                provincias</a>
+              <a class="dropdown-item" href="Vistas/VerCantones.php">Administrar registros de cantones</a>
+              <a class="dropdown-item" href="Vistas/VerDistritos.php">Administrar registros de
+                distritos</a>
+              <a class="dropdown-item" href="Vistas/VerBarrios.php">Administrar registros de barrios</a>
             </div>
           </li>
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="ControlDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <a class="nav-link dropdown-toggle" href="#" id="ControlDropdown" role="button" data-toggle="dropdown"
+              aria-haspopup="true" aria-expanded="false">
               Control
             </a>
             <div class="dropdown-menu" aria-labelledby="ControlDropdown">
-            <a class="dropdown-item" href="Vistas/VerAutenticacion.php">Ver Usuarios en el sistema</a>
-            <a class="dropdown-item" href="Vistas/Insert/rol.php">Ver el rol</a>
+              <a class="dropdown-item" href="Vistas/VerAutenticacion.php">Ver Autenticación de los
+                Clientes</a>
+              <a class="dropdown-item" href="Vistas/Insert/rol.php">Ver el rol</a>
+              <a class="dropdown-item" href="Vistas/VerTiposCorreoElectronico.php">Administrar los Tipos
+                de
+                Correos de
+                Los Clientes</a>
+              <a class="dropdown-item" href="Vistas/VerTiposTelefono.php">Administrar los Tipos de
+                Telefonos de
+                Los Clientes</a>
+
             </div>
           </li>
           <li class="nav-item">
-                        <a href="Controlador/cerrar_sesion.php" class="nav-link ">Cerrar sesión</a>
+            <a href="Controlador/cerrar_sesion.php" class="nav-link ">Cerrar sesión</a>
           </li>
         </ul>
       </div>

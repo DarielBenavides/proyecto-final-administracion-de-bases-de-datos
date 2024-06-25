@@ -11,7 +11,7 @@ $miConexion = new ConexionBD();
 $conexion = $miConexion->ObtenerConexion();
 
 try {
-    $query = "CALL public.eliminar_provincia(:id_provincia)";
+    $query = "CALL public.eliminar_provincias(:id_provincia)";
     $stmt = $conexion->prepare($query);
     $stmt->bindParam(':id_provincia', $id_provincia, PDO::PARAM_INT);
     $stmt->execute();

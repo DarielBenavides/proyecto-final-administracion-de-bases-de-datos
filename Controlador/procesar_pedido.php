@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $cupon = isset($_POST['cupon']) ? $_POST['cupon'] : null;
     if ($cupon != null) {
         $stmtDescripcionCupon = $conexion->prepare("SELECT descripcion FROM cupon WHERE id_cupon = :cupon");
-        $stmtDescripcionCupon->bindParam('::cupon', $cupon);
+        $stmtDescripcionCupon->bindParam(':cupon', $cupon);
         $stmtDescripcionCupon->execute();
     }
 
@@ -48,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     // Obtener las fechas
     $fecha_pedido = date('Y-m-d H:i:s');
-    $fecha_entrega = date('Y-m-d H:i:s', strtotime('+45 minutes'));
+    $fecha_entrega = date('Y-m-d H:i:s', strtotime('+16 minutes'));
 
     try {
         // Iniciar transacción
@@ -80,7 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $stmtPedidoPlato->execute();
 
         // Si se ingresó un cupón, insertar en pedido_cupon
-        if (!empty($cupon)) {
+        if ($cupon != null) {
             $stmtPedidoCupon = $conexion->prepare("CALL insertar_pedido_cupon(:id_pedido_cupon, :id_cupon, :id_pedido, :descripcion)");
             $stmtPedidoCupon->bindParam(':id_pedido_cupon', $id_pedido_cupon);
             $stmtPedidoCupon->bindParam(':id_cupon', $cupon);
@@ -90,7 +90,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         }
 
         // Insertar el estado del pedido del cliente
-        $estado = "En proceso";
+        $estado = "REST";
         $descripcion_estado = "Pedido recibido y en proceso";
         $stmtEstadoPedido = $conexion->prepare("CALL insertar_estado_pedido_cliente(:id_estado_pedido, :cedula, :id_pedido, :estado, :descripcion)");
         $stmtEstadoPedido->bindParam(':id_estado_pedido', $id_estado_pedido);

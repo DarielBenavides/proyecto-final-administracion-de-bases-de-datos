@@ -21,7 +21,6 @@ try {
     $stmt->execute();
     $facturas = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-
     $conexion->query("SELECT public.actualizar_facturas_para_cliente('$cedula_cliente');");
 } catch (PDOException $e) {
     echo "Error: " . $e->getMessage();
@@ -35,39 +34,83 @@ try {
     <meta charset="UTF-8">
     <title>Ver Facturas</title>
     <link rel="stylesheet" href="../Bootstrap/css/bootstrap.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            background-color: #f4f4f4;
+        }
+
+        .navbar-custom {
+            background-color: #333;
+        }
+
+        .navbar-custom .navbar-nav .nav-link {
+            color: #f2f2f2;
+        }
+
+        .navbar-custom .navbar-nav .nav-link:hover,
+        .navbar-custom .navbar-nav .dropdown:hover .nav-link {
+            background-color: #ddd;
+            color: black;
+        }
+
+        .navbar-custom .navbar-nav .dropdown-menu {
+            background-color: #f9f9f9;
+        }
+
+        .navbar-custom .navbar-nav .dropdown-menu .dropdown-item:hover {
+            background-color: #ddd;
+        }
+
+        .invoice {
+            background: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border: 1px solid #ddd;
+            page-break-after: always;
+        }
+
+        .invoice h2 {
+            margin-top: 0;
+        }
+
+        .invoice table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .invoice table th,
+        .invoice table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+        }
+
+        .pagination li {
+            margin: 0 5px;
+        }
+
+        .pagination a {
+            text-decoration: none;
+            color: #007bff;
+        }
+
+        .pagination a:hover {
+            text-decoration: underline;
+        }
+    </style>
 </head>
-
-<style>
-    body {
-        font-family: Arial, sans-serif;
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        background-color: #f4f4f4;
-    }
-
-    .navbar-custom {
-        background-color: #333;
-    }
-
-    .navbar-custom .navbar-nav .nav-link {
-        color: #f2f2f2;
-    }
-
-    .navbar-custom .navbar-nav .nav-link:hover,
-    .navbar-custom .navbar-nav .dropdown:hover .nav-link {
-        background-color: #ddd;
-        color: black;
-    }
-
-    .navbar-custom .navbar-nav .dropdown-menu {
-        background-color: #f9f9f9;
-    }
-
-    .navbar-custom .navbar-nav .dropdown-menu .dropdown-item:hover {
-        background-color: #ddd;
-    }
-</style>
 
 <body>
     <nav class="navbar navbar-expand-lg navbar-custom">
@@ -108,43 +151,67 @@ try {
             </div>
         </div>
     </nav>
+
     <div class="container">
         <h2>Facturas Registradas</h2>
-        <table class="table table-striped">
-            <thead>
-                <tr>
-                    <th>ID Factura</th>
-                    <th>Cédula Cliente</th>
-                    <th>Nombre Cliente</th>
-                    <th>ID Pedido</th>
-                    <th>Importe Total</th>
-                    <th>Subtotal</th>
-                    <th>Monto Descuento</th>
-                    <th>Impuestos</th>
-                    <th>Monto Comisión</th>
-                    <th>Total de la Factura</th>
-                    <th>Fecha de la Factura</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php foreach ($facturas as $factura): ?>
-                    <tr>
-                        <td><?php echo $factura['id_factura']; ?></td>
-                        <td><?php echo $factura['cedula_cliente']; ?></td>
-                        <td><?php echo $factura['nombre_cliente']; ?></td>
-                        <td><?php echo $factura['id_pedido']; ?></td>
-                        <td><?php echo $factura['importe_total']; ?></td>
-                        <td><?php echo $factura['subtotal']; ?></td>
-                        <td><?php echo $factura['monto_descuento']; ?></td>
-                        <td><?php echo $factura['impuestos']; ?></td>
-                        <td><?php echo $factura['monto_comision']; ?></td>
-                        <td><?php echo $factura['total_factura']; ?></td>
-                        <td><?php echo $factura['fecha_factura']; ?></td>
-                    </tr>
-                <?php endforeach; ?>
-            </tbody>
-        </table>
+        <div id="facturas-container">
+            <?php foreach ($facturas as $factura): ?>
+                <div class="invoice">
+                    <h2>Factura #<?php echo $factura['id_factura']; ?></h2>
+                    <p><strong>Cédula Cliente:</strong> <?php echo $factura['cedula_cliente']; ?></p>
+                    <p><strong>Nombre Cliente:</strong> <?php echo $factura['nombre_cliente']; ?></p>
+                    <p><strong>ID Pedido:</strong> <?php echo $factura['id_pedido']; ?></p>
+                    <p><strong>Importe Total:</strong> ₡<?php echo number_format($factura['importe_total'], 2); ?></p>
+                    <p><strong>Subtotal:</strong> ₡<?php echo number_format($factura['subtotal'], 2); ?></p>
+                    <p><strong>Monto Descuento:</strong> ₡<?php echo number_format($factura['monto_descuento'], 2); ?></p>
+                    <p><strong>Impuestos:</strong> ₡<?php echo number_format($factura['impuestos'], 2); ?></p>
+                    <p><strong>Monto Comisión:</strong> ₡<?php echo number_format($factura['monto_comision'], 2); ?></p>
+                    <p><strong>Total de la Factura:</strong> ₡<?php echo number_format($factura['total_factura'], 2); ?></p>
+                    <p><strong>Fecha de la Factura:</strong> <?php echo $factura['fecha_factura']; ?></p>
+                </div>
+            <?php endforeach; ?>
+        </div>
+        <ul class="pagination">
+            <li><a href="#" id="prev">Anterior</a></li>
+            <li><a href="#" id="next">Siguiente</a></li>
+        </ul>
     </div>
+
+    <!-- Bootstrap JS y dependencias -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            var facturas = $('.invoice');
+            var pageSize = 1;
+            var currentPage = 1;
+
+            function showPage(page) {
+                facturas.hide();
+                facturas.slice((page - 1) * pageSize, page * pageSize).show();
+            }
+
+            $('#prev').click(function (e) {
+                e.preventDefault();
+                if (currentPage > 1) {
+                    currentPage--;
+                    showPage(currentPage);
+                }
+            });
+
+            $('#next').click(function (e) {
+                e.preventDefault();
+                if (currentPage < Math.ceil(facturas.length / pageSize)) {
+                    currentPage++;
+                    showPage(currentPage);
+                }
+            });
+
+            showPage(currentPage);
+        });
+    </script>
 </body>
 
 </html>

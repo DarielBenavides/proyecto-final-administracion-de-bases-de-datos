@@ -27,7 +27,7 @@ $pedidosVencidos = $stmtPedidosVencidos->fetchAll(PDO::FETCH_ASSOC);
 $stmtPedidosProximos = $conexion->prepare("
     SELECT * FROM vista_pedidos_completa 
     WHERE cedula = :cedula 
-    AND fecha_entrega BETWEEN NOW() AND (NOW() + INTERVAL '15 MINUTE')
+    AND fecha_entrega BETWEEN NOW() AND (NOW() + INTERVAL '15 MINUTE') AND estado_pedido_cliente = 'RUTA'
 ");
 $stmtPedidosProximos->bindParam(':cedula', $cedula);
 $stmtPedidosProximos->execute();

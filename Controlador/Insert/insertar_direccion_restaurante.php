@@ -1,4 +1,3 @@
-
 <?php
 require '../../Controlador/ConexionBD.php';
 
@@ -15,7 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $conexion = $ConexionBD->ObtenerConexion();
 
     try {
-        $query = "CALL public.insertar_restaurante(id_restaurante, id_provincia, id_canton, id_distrito, id_barrio, id_pais ) VALUES (:id_restaurante, :id_provincia, :id_canton, :id_distrito, :id_barrio, :id_pais )";
+        $query = "CALL public.insertar_direccion_restaurante(:id_restaurante, :id_provincia, :id_canton, :id_distrito, :id_barrio, :id_pais)";
         $stmt = $conexion->prepare($query);
         $stmt->bindParam(':id_restaurante', $id_restaurante, PDO::PARAM_INT);
         $stmt->bindParam(':id_provincia', $id_provincia, PDO::PARAM_INT);
@@ -26,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->execute();
 
         header('Location: ../../Vistas/VerDireccionDeRestaurante.php');
-      
+
         exit;
     } catch (PDOException $e) {
         echo "Error: " . $e->getMessage();

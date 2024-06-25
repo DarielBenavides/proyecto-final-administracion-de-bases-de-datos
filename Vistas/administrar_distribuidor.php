@@ -55,7 +55,7 @@ if (empty($_SESSION['csrf_token'])) {
 
 $pedidos = [];
 try {
-    $stmtPedidos = $conexion->prepare("SELECT * FROM vista_pedidos_completa");
+    $stmtPedidos = $conexion->prepare("SELECT * FROM vista_pedidos_completa ORDER BY id_pedido DESC");
     $stmtPedidos->execute();
     $pedidos = $stmtPedidos->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
@@ -81,40 +81,40 @@ try {
     <link rel="stylesheet" href="../Bootstrap/css/bootstrap.min.css">
     <title>Gestión de Pedidos - Administrador Distribuidor</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            background-color: #f4f4f4;
-        }
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        background-color: #f4f4f4;
+    }
 
-        .navbar-custom {
-            background-color: #333;
-        }
+    .navbar-custom {
+        background-color: #333;
+    }
 
-        .navbar-custom .navbar-nav .nav-link {
-            color: #f2f2f2;
-        }
+    .navbar-custom .navbar-nav .nav-link {
+        color: #f2f2f2;
+    }
 
-        .navbar-custom .navbar-nav .nav-link:hover,
-        .navbar-custom .navbar-nav .dropdown:hover .nav-link {
-            background-color: #ddd;
-            color: black;
-        }
+    .navbar-custom .navbar-nav .nav-link:hover,
+    .navbar-custom .navbar-nav .dropdown:hover .nav-link {
+        background-color: #ddd;
+        color: black;
+    }
 
-        .navbar-custom .navbar-nav .dropdown-menu {
-            background-color: #f9f9f9;
-        }
+    .navbar-custom .navbar-nav .dropdown-menu {
+        background-color: #f9f9f9;
+    }
 
-        .navbar-custom .navbar-nav .dropdown-menu .dropdown-item:hover {
-            background-color: #ddd;
-        }
+    .navbar-custom .navbar-nav .dropdown-menu .dropdown-item:hover {
+        background-color: #ddd;
+    }
     </style>
 </head>
 
 <body>
-<nav class="navbar navbar-expand-lg navbar-custom">
+    <nav class="navbar navbar-expand-lg navbar-custom">
         <div class="container">
             <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
                 aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -129,7 +129,6 @@ try {
                         </a>
                         <div class="dropdown-menu" aria-labelledby="infoDropdown">
                             <a class="dropdown-item" href="datos_usuario.php">Ver Mi Información</a>
-                            <a class="dropdown-item" href="#">Editar Mi Información</a>
                         </div>
                     </li>
                 </ul>
@@ -138,14 +137,14 @@ try {
     </nav>
     <div class="container mt-5">
         <?php if (isset($_SESSION['message'])): ?>
-            <div class="alert alert-success">
-                <?php echo $_SESSION['message']; unset($_SESSION['message']); ?>
-            </div>
+        <div class="alert alert-success">
+            <?php echo $_SESSION['message']; unset($_SESSION['message']); ?>
+        </div>
         <?php endif; ?>
         <?php if (isset($_SESSION['error'])): ?>
-            <div class="alert alert-danger">
-                <?php echo $_SESSION['error']; unset($_SESSION['error']); ?>
-            </div>
+        <div class="alert alert-danger">
+            <?php echo $_SESSION['error']; unset($_SESSION['error']); ?>
+        </div>
         <?php endif; ?>
         <div class="card mb-4">
             <div class="card-header bg-primary text-white">
@@ -165,44 +164,50 @@ try {
                         </tr>
                     </thead>
                     <tbody>
-                        
+
                         <?php if (!empty($pedidos)): ?>
-                            <?php foreach ($pedidos as $pedido): ?>
-                                <tr>
-                                    <td><?php echo htmlspecialchars($pedido['id_pedido']); ?></td>
-                                    <td><?php echo htmlspecialchars($pedido['fecha_pedido']); ?></td>
-                                    <td><?php echo htmlspecialchars($pedido['fecha_entrega']); ?></td>
-                                    <td><?php echo htmlspecialchars($pedido['importe_total']); ?></td>
-                                    <td>
-                                        <?php if (!empty($pedido['cedula_repartidor'])): ?>
-                                            <?php echo htmlspecialchars($pedido['nombre_repartidor_1'] . ' ' . $pedido['apellido_repartidor_1']); ?>
-                                        <?php else: ?>
-                                            No asignado
-                                        <?php endif; ?>
-                                    </td>
-                                    <td>
-                                        <form method="post" action="<?php echo $_SERVER['PHP_SELF']; ?>">
-                                            <input type="hidden" name="id_pedido" value="<?php echo htmlspecialchars($pedido['id_pedido']); ?>">
-                                            <input type="hidden" name="csrf_token" value="<?php echo $_SESSION['csrf_token']; ?>">
-                                            <label for="repartidor_<?php echo htmlspecialchars($pedido['id_pedido']); ?>">Seleccionar Repartidor:</label>
-                                            <select class="form-control" id="repartidor_<?php echo htmlspecialchars($pedido['id_pedido']); ?>" name="cedula_repartidor">
-                                                <option value="">Seleccionar...</option>
-                                                <?php foreach ($repartidores as $repartidor): ?>
-                                                    <option value="<?php echo htmlspecialchars($repartidor['cedula']); ?>"
-                                                        <?php echo ($pedido['cedula_repartidor'] === $repartidor['cedula']) ? 'selected' : ''; ?>>
-                                                        <?php echo htmlspecialchars($repartidor['nombre_1'] . ' ' . $repartidor['apellido_1']); ?>
-                                                    </option>
-                                                <?php endforeach; ?>
-                                            </select>
-                                            <button type="submit" class="btn btn-primary mt-2">Asignar Repartidor</button>
-                                        </form>
-                                    </td>
-                                </tr>
-                            <?php endforeach; ?>
+                        <?php foreach ($pedidos as $pedido): ?>
+                        <tr>
+                            <td><?php echo htmlspecialchars($pedido['id_pedido']); ?></td>
+                            <td><?php echo htmlspecialchars($pedido['fecha_pedido']); ?></td>
+                            <td><?php echo htmlspecialchars($pedido['fecha_entrega']); ?></td>
+                            <td><?php echo htmlspecialchars($pedido['importe_total']); ?></td>
+                            <td>
+                                <?php if (!empty($pedido['cedula_repartidor'])): ?>
+                                <?php echo htmlspecialchars($pedido['nombre_repartidor_1'] . ' ' . $pedido['apellido_repartidor_1']); ?>
+                                <?php else: ?>
+                                No asignado
+                                <?php endif; ?>
+                            </td>
+                            <td>
+                                <form method="post" action="<?php echo $_SERVER['PHP_SELF']; ?>">
+                                    <input type="hidden" name="id_pedido"
+                                        value="<?php echo htmlspecialchars($pedido['id_pedido']); ?>">
+                                    <input type="hidden" name="csrf_token"
+                                        value="<?php echo $_SESSION['csrf_token']; ?>">
+                                    <label
+                                        for="repartidor_<?php echo htmlspecialchars($pedido['id_pedido']); ?>">Seleccionar
+                                        Repartidor:</label>
+                                    <select class="form-control"
+                                        id="repartidor_<?php echo htmlspecialchars($pedido['id_pedido']); ?>"
+                                        name="cedula_repartidor">
+                                        <option value="">Seleccionar...</option>
+                                        <?php foreach ($repartidores as $repartidor): ?>
+                                        <option value="<?php echo htmlspecialchars($repartidor['cedula']); ?>"
+                                            <?php echo ($pedido['cedula_repartidor'] === $repartidor['cedula']) ? 'selected' : ''; ?>>
+                                            <?php echo htmlspecialchars($repartidor['nombre_1'] . ' ' . $repartidor['apellido_1']); ?>
+                                        </option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                    <button type="submit" class="btn btn-primary mt-2">Asignar Repartidor</button>
+                                </form>
+                            </td>
+                        </tr>
+                        <?php endforeach; ?>
                         <?php else: ?>
-                            <tr>
-                                <td colspan="6">No se encontraron pedidos.</td>
-                            </tr>
+                        <tr>
+                            <td colspan="6">No se encontraron pedidos.</td>
+                        </tr>
                         <?php endif; ?>
                     </tbody>
                 </table>
@@ -211,10 +216,11 @@ try {
     </div>
 
     <!-- Bootstrap JS y dependencias -->
+    <!-- Bootstrap JS y dependencias -->
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
-    <script src="../Bootstrap/js/bootstrap.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
 </body>
 
 </html>
-

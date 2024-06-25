@@ -44,7 +44,6 @@
 
     <nav class="navbar navbar-expand-lg navbar-custom">
         <div class="container">
-            <a class="navbar-brand" href="#">Mi Aplicación</a>
             <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
                 aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
@@ -67,8 +66,7 @@
                             Mi Información
                         </a>
                         <div class="dropdown-menu" aria-labelledby="infoDropdown">
-                            <a class="dropdown-item" href="#">Ver Mi Información</a>
-                            <a class="dropdown-item" href="#">Editar Mi Información</a>
+                            <a class="dropdown-item" href="Vistas/datos_usuario.php">Ver Mi Información</a>
                         </div>
                     </li>
                     <li class="nav-item">
