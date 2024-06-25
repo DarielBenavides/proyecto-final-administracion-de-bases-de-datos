@@ -59,21 +59,21 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     <link href="Bootstrap/css/bootstrap.min.css" rel="stylesheet">
     <style>
-    .login-container {
-        min-height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
 
-    .login-form {
-        width: 100%;
-        max-width: 400px;
-        padding: 15px;
-        border-radius: 10px;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-        background-color: #fff;
-    }
+        .login-form {
+            width: 100%;
+            max-width: 400px;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            background-color: #fff;
+        }
     </style>
 </head>
 
@@ -82,9 +82,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         <div class="login-form">
             <h2 class="text-center">Iniciar Sesión</h2>
             <?php if (isset($error)): ?>
-            <div class="alert alert-danger" role="alert">
-                <?php echo $error; ?>
-            </div>
+                <div class="alert alert-danger" role="alert">
+                    <?php echo $error; ?>
+                </div>
             <?php endif; ?>
             <form method="post" action="index.php">
                 <div class="form-group">
@@ -98,8 +98,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 <button type="submit" class="btn btn-primary btn-block">Entrar</button>
             </form>
             <div class="text-center mt-3">
-                <a href="Vistas/Insert/usuario.php">Registrarse</a> |
-                <a href="cambio_clave.php">Cambiar Clave</a>
+                <a href="Vistas/Insert/usuario.php">Registrarse</a>
             </div>
         </div>
     </div>
