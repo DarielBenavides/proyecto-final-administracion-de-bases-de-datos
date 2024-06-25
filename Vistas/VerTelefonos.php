@@ -23,35 +23,35 @@ try {
 </head>
 
 <style>
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    background-color: #f4f4f4;
-}
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        background-color: #f4f4f4;
+    }
 
-.navbar-custom {
-    background-color: #333;
-}
+    .navbar-custom {
+        background-color: #333;
+    }
 
-.navbar-custom .navbar-nav .nav-link {
-    color: #f2f2f2;
-}
+    .navbar-custom .navbar-nav .nav-link {
+        color: #f2f2f2;
+    }
 
-.navbar-custom .navbar-nav .nav-link:hover,
-.navbar-custom .navbar-nav .dropdown:hover .nav-link {
-    background-color: #ddd;
-    color: black;
-}
+    .navbar-custom .navbar-nav .nav-link:hover,
+    .navbar-custom .navbar-nav .dropdown:hover .nav-link {
+        background-color: #ddd;
+        color: black;
+    }
 
-.navbar-custom .navbar-nav .dropdown-menu {
-    background-color: #f9f9f9;
-}
+    .navbar-custom .navbar-nav .dropdown-menu {
+        background-color: #f9f9f9;
+    }
 
-.navbar-custom .navbar-nav .dropdown-menu .dropdown-item:hover {
-    background-color: #ddd;
-}
+    .navbar-custom .navbar-nav .dropdown-menu .dropdown-item:hover {
+        background-color: #ddd;
+    }
 </style>
 
 <body>
@@ -114,37 +114,37 @@ body {
                     <th>ID Tipo Teléfono</th>
                 </tr>
                 <?php if (!empty($telefonos)): ?>
-                <?php foreach ($telefonos as $telefono): ?>
-                <tr>
-                    <td><?php echo htmlspecialchars($telefono['p_id_telefono']); ?></td>
-                    <td><?php echo htmlspecialchars($telefono['p_cedula']); ?></td>
-                    <td><?php echo htmlspecialchars($telefono['p_telefono']); ?></td>
-                    <td><?php echo htmlspecialchars($telefono['p_descripcion']); ?></td>
-                    <td><?php echo htmlspecialchars($telefono['p_id_tipo_telefono']); ?></td>
-                    <td>
-                        <a href="../Vistas/Update/update_telefono.php?id_telefono=<?php echo urlencode($telefono['p_id_telefono']); ?>"
-                            class="btn btn-primary">Editar</a>
-                        <a href="../Controlador/Delete/eliminar_telefono.php?id_telefono=<?php echo urlencode($telefono['p_id_telefono']); ?>"
-                            class="btn btn-danger"
-                            onclick="return confirm('¿Está seguro de que desea eliminar este teléfono?\n\nID Teléfono: <?php echo htmlspecialchars($telefono['p_id_telefono']); ?>\nCédula: <?php echo htmlspecialchars($telefono['p_cedula']); ?>\nTeléfono: <?php echo htmlspecialchars(addslashes($telefono['p_telefono'])); ?>\nDescripción: <?php echo htmlspecialchars(addslashes($telefono['p_descripcion'])); ?>');">Eliminar</a>
+                    <?php foreach ($telefonos as $telefono): ?>
+                        <tr>
+                            <td><?php echo htmlspecialchars($telefono['p_id_telefono']); ?></td>
+                            <td><?php echo htmlspecialchars($telefono['p_cedula']); ?></td>
+                            <td><?php echo htmlspecialchars($telefono['p_telefono']); ?></td>
+                            <td><?php echo htmlspecialchars($telefono['p_descripcion']); ?></td>
+                            <td><?php echo htmlspecialchars($telefono['p_id_tipo_telefono']); ?></td>
+                            <td>
+                                <a href="../Vistas/Update/update_telefonos.php?id_telefono=<?php echo urlencode($telefono['p_id_telefono']); ?>&cedula=<?php echo urlencode($telefono['p_cedula']); ?>"
+                                    class="btn btn-primary">Editar</a>
+                                <a href="../Controlador/Delete/eliminar_telefono.php?id_telefono=<?php echo urlencode($telefono['p_id_telefono']); ?>&cedula=<?php echo urlencode($telefono['p_cedula']); ?>"
+                                    class="btn btn-danger"
+                                    onclick="return confirm('¿Está seguro de que desea eliminar este teléfono?\n\nID Teléfono: <?php echo htmlspecialchars($telefono['p_id_telefono']); ?>\nCédula: <?php echo htmlspecialchars($telefono['p_cedula']); ?>\nTeléfono: <?php echo htmlspecialchars(addslashes($telefono['p_telefono'])); ?>\nDescripción: <?php echo htmlspecialchars(addslashes($telefono['p_descripcion'])); ?>');">Eliminar</a>
 
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                    <td colspan="7">
+                        <a href="../Vistas/Insert/telefonos.php" class="btn btn-primary">Ingresar nuevo</a>
                     </td>
-                </tr>
-                <?php endforeach; ?>
-                <td colspan="7">
-                    <a href="../Vistas/Insert/telefonos.php" class="btn btn-primary">Ingresar nuevo</a>
-                </td>
-                </tr>
+                    </tr>
                 <?php else: ?>
-                <tr>
-                    <td colspan="7">No se encontraron telefonos del cliente.
+                    <tr>
+                        <td colspan="7">No se encontraron telefonos del cliente.
 
-                </tr>
-                </td>
-                <td colspan="7">
-                    <a href="../Vistas/VerUsuarios.php" class="btn btn-primary"> Regresar</a>
-                    <a href="../Vistas/Insert/telefonos.php" class="btn btn-primary">Agregar telefono</a>
-                </td>
+                    </tr>
+                    </td>
+                    <td colspan="7">
+                        <a href="../Vistas/VerUsuarios.php" class="btn btn-primary"> Regresar</a>
+                        <a href="../Vistas/Insert/telefonos.php" class="btn btn-primary">Agregar telefono</a>
+                    </td>
                 <?php endif; ?>
             </table>
         </div>

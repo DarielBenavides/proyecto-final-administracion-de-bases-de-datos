@@ -6,7 +6,7 @@ $direccionRestaurante = [];
 $miConexion = new ConexionBD();
 try {
     $conexion = $miConexion->ObtenerConexion();
-    $stmt = $conexion->query("SELECT * FROM obtener_direcciones_de_restaurantes('$id_restaurante')");
+    $stmt = $conexion->query("SELECT * FROM obtener_direcciones_de_restaurantes($id_restaurante)");
     $direccionRestaurante = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
     echo "Error al ejecutar: " . $e->getMessage();

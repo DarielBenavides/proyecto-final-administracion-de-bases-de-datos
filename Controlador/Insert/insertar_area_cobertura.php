@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->bindParam(':id_pais', $id_pais, PDO::PARAM_INT);
         $stmt->execute();
 
-        header('Location: ../../Vistas/VerAreaCobertura.php');
+        header('Location: ../../Vistas/VerAreaCobertura.php?id_resturante=' . $id_restaurante);
         exit;
     } catch (PDOException $e) {
         echo "Error: " . $e->getMessage();

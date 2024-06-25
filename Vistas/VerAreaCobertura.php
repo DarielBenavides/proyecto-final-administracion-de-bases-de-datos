@@ -2,9 +2,10 @@
 include_once ("../Controlador/ConexionBD.php");
 $miConexion = new ConexionBD();
 $areas = [];
+$id_restaurante = isset($_GET['id_restaurante']) ? $_GET['id_restaurante'] : '';
 try {
     $conexion = $miConexion->ObtenerConexion();
-    $stmt = $conexion->query("SELECT * FROM obtener_area_cobertura_restaurante()");
+    $stmt = $conexion->query("SELECT * FROM obtener_area_cobertura_restaurante($id_restaurante)");
     $areas = $stmt->fetchAll(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {
     echo "Error al ejecutar: " . $e->getMessage();
@@ -20,35 +21,35 @@ try {
 </head>
 
 <style>
-    body {
-        font-family: Arial, sans-serif;
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        background-color: #f4f4f4;
-    }
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: #f4f4f4;
+}
 
-    .navbar-custom {
-        background-color: #333;
-    }
+.navbar-custom {
+    background-color: #333;
+}
 
-    .navbar-custom .navbar-nav .nav-link {
-        color: #f2f2f2;
-    }
+.navbar-custom .navbar-nav .nav-link {
+    color: #f2f2f2;
+}
 
-    .navbar-custom .navbar-nav .nav-link:hover,
-    .navbar-custom .navbar-nav .dropdown:hover .nav-link {
-        background-color: #ddd;
-        color: black;
-    }
+.navbar-custom .navbar-nav .nav-link:hover,
+.navbar-custom .navbar-nav .dropdown:hover .nav-link {
+    background-color: #ddd;
+    color: black;
+}
 
-    .navbar-custom .navbar-nav .dropdown-menu {
-        background-color: #f9f9f9;
-    }
+.navbar-custom .navbar-nav .dropdown-menu {
+    background-color: #f9f9f9;
+}
 
-    .navbar-custom .navbar-nav .dropdown-menu .dropdown-item:hover {
-        background-color: #ddd;
-    }
+.navbar-custom .navbar-nav .dropdown-menu .dropdown-item:hover {
+    background-color: #ddd;
+}
 </style>
 
 <body>
@@ -113,25 +114,25 @@ try {
                     <th>Acciones</th>
                 </tr>
                 <?php if (!empty($areas)): ?>
-                    <?php foreach ($areas as $area): ?>
-                        <tr>
-                            <td><?php echo htmlspecialchars($area['p_id_area_cobertura']); ?></td>
-                            <td><?php echo htmlspecialchars($area['p_id_restaurante']); ?></td>
-                            <td><?php echo htmlspecialchars($area['p_id_provincia']); ?></td>
-                            <td><?php echo htmlspecialchars($area['p_id_canton']); ?></td>
-                            <td><?php echo htmlspecialchars($area['p_id_distrito']); ?></td>
-                            <td><?php echo htmlspecialchars($area['p_id_pais']); ?></td>
-                            <td>
-                                <a href="../Controlador/Delete/eliminar_area_cobertura.php?id_area_cobertura=<?php echo urlencode($area['p_id_area_cobertura']); ?>"
-                                    class="btn btn-danger"
-                                    onclick="return confirm('¿Estás seguro de que deseas eliminar esta área de cobertura?\n\nID Área: <?php echo htmlspecialchars($area['p_id_area_cobertura']); ?>\nID Restaurante: <?php echo htmlspecialchars($area['p_id_restaurante']); ?>\nID Provincia: <?php echo htmlspecialchars($area['p_id_provincia']); ?>\nID Cantón: <?php echo htmlspecialchars($area['p_id_canton']); ?>\nID Distrito: <?php echo htmlspecialchars($area['p_id_distrito']); ?>\nID País: <?php echo htmlspecialchars($area['p_id_pais']); ?>');">Eliminar</a>
-                            </td>
-                        </tr>
-                    <?php endforeach; ?>
+                <?php foreach ($areas as $area): ?>
+                <tr>
+                    <td><?php echo htmlspecialchars($area['p_id_area_cobertura']); ?></td>
+                    <td><?php echo htmlspecialchars($area['p_id_restaurante']); ?></td>
+                    <td><?php echo htmlspecialchars($area['p_id_provincia']); ?></td>
+                    <td><?php echo htmlspecialchars($area['p_id_canton']); ?></td>
+                    <td><?php echo htmlspecialchars($area['p_id_distrito']); ?></td>
+                    <td><?php echo htmlspecialchars($area['p_id_pais']); ?></td>
+                    <td>
+                        <a href="../Controlador/Delete/eliminar_area_cobertura.php?id_area_cobertura=<?php echo urlencode($area['p_id_area_cobertura']); ?>&id_restaurante=<?php echo urlencode($area['p_id_restaurante']); ?>"
+                            class="btn btn-danger"
+                            onclick="return confirm('¿Estás seguro de que deseas eliminar esta área de cobertura?\n\nID Área: <?php echo htmlspecialchars($area['p_id_area_cobertura']); ?>\nID Restaurante: <?php echo htmlspecialchars($area['p_id_restaurante']); ?>\nID Provincia: <?php echo htmlspecialchars($area['p_id_provincia']); ?>\nID Cantón: <?php echo htmlspecialchars($area['p_id_canton']); ?>\nID Distrito: <?php echo htmlspecialchars($area['p_id_distrito']); ?>\nID País: <?php echo htmlspecialchars($area['p_id_pais']); ?>');">Eliminar</a>
+                    </td>
+                </tr>
+                <?php endforeach; ?>
                 <?php else: ?>
-                    <tr>
-                        <td colspan="7">No se encontraron áreas de cobertura.</td>
-                    </tr>
+                <tr>
+                    <td colspan="7">No se encontraron áreas de cobertura.</td>
+                </tr>
                 <?php endif; ?>
             </table>
             <a href="../Vistas/Insert/area_cobertura_restaurante.php" class="btn btn-primary">Ingresar nuevo</a>

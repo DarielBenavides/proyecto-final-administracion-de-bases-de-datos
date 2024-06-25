@@ -18,35 +18,35 @@ try {
     <link rel="stylesheet" href="../Bootstrap/css/bootstrap.min.css">
 </head>
 <style>
-    body {
-        font-family: Arial, sans-serif;
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        background-color: #f4f4f4;
-    }
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: #f4f4f4;
+}
 
-    .navbar-custom {
-        background-color: #333;
-    }
+.navbar-custom {
+    background-color: #333;
+}
 
-    .navbar-custom .navbar-nav .nav-link {
-        color: #f2f2f2;
-    }
+.navbar-custom .navbar-nav .nav-link {
+    color: #f2f2f2;
+}
 
-    .navbar-custom .navbar-nav .nav-link:hover,
-    .navbar-custom .navbar-nav .dropdown:hover .nav-link {
-        background-color: #ddd;
-        color: black;
-    }
+.navbar-custom .navbar-nav .nav-link:hover,
+.navbar-custom .navbar-nav .dropdown:hover .nav-link {
+    background-color: #ddd;
+    color: black;
+}
 
-    .navbar-custom .navbar-nav .dropdown-menu {
-        background-color: #f9f9f9;
-    }
+.navbar-custom .navbar-nav .dropdown-menu {
+    background-color: #f9f9f9;
+}
 
-    .navbar-custom .navbar-nav .dropdown-menu .dropdown-item:hover {
-        background-color: #ddd;
-    }
+.navbar-custom .navbar-nav .dropdown-menu .dropdown-item:hover {
+    background-color: #ddd;
+}
 </style>
 
 <body>
@@ -111,11 +111,11 @@ try {
                     <th>Acciones</th>
                 </tr>
                 <?php if (isset($clientes) && is_array($clientes)): ?>
-    <?php foreach ($clientes as $cliente): ?>
-        <tr>
-            <td><?php echo htmlspecialchars($cliente['p_cedula']); ?></td>
-            <td>
-                <?php 
+                <?php foreach ($clientes as $cliente): ?>
+                <tr>
+                    <td><?php echo htmlspecialchars($cliente['p_cedula']); ?></td>
+                    <td>
+                        <?php 
                 if (htmlspecialchars($cliente['p_id_rol']) == 1): 
                     echo "Cliente";
                 elseif (htmlspecialchars($cliente['p_id_rol']) == 2): 
@@ -126,28 +126,34 @@ try {
                     echo "Administrador";
                 endif; 
                 ?>
-            </td>
-            <td><?php echo htmlspecialchars($cliente['p_nombre_1']); ?></td>
-            <td><?php echo htmlspecialchars($cliente['p_nombre_2']); ?></td>
-            <td><?php echo htmlspecialchars($cliente['p_apellido_1']); ?></td>
-            <td><?php echo htmlspecialchars($cliente['p_apellido_2']); ?></td>
-            <td>
-                <a href="../Vistas/Update/update_cliente.php?cedula=<?php echo urlencode($cliente['p_cedula']); ?>" class="btn btn-primary">Editar</a>
-                <a href="../Vistas/VerDireccionesDeClientes.php?cedula=<?php echo urlencode($cliente['p_cedula']); ?>" class="btn btn-primary">Ver direcciones de cliente</a>
-                <a href="../Vistas/VerCorreosDeCliente.php?cedula=<?php echo urlencode($cliente['p_cedula']); ?>" class="btn btn-primary">Ver correos de cliente</a>
-                <a href="../Controlador/Delete/eliminar_usuario.php?cedula=<?php echo urlencode($cliente['p_cedula']); ?>" class="btn btn-danger" onclick="return confirm('¿Está seguro de que desea eliminar el usuario con los siguientes detalles?\n\nCédula: <?php echo htmlspecialchars($cliente['p_cedula']); ?>\nNombre: <?php echo htmlspecialchars(addslashes($cliente['p_nombre_1'] . ' ' . $cliente['p_nombre_2'])); ?>\nApellido: <?php echo htmlspecialchars(addslashes($cliente['p_apellido_1'] . ' ' . $cliente['p_apellido_2'])); ?>');">Eliminar</a>
-                <a href="../Vistas/VerTelefonos.php?cedula=<?php echo urlencode($cliente['p_cedula']); ?>" class="btn btn-primary">Ver Telefonos</a>
-            </td>
-        </tr>
-                    <?php endforeach; ?>
-                    <td colspan="7">
-                        <a href="../Vistas/Insert/usuario.php" class="btn btn-primary">Ingresar nuevo</a>
                     </td>
-                    </tr>
+                    <td><?php echo htmlspecialchars($cliente['p_nombre_1']); ?></td>
+                    <td><?php echo htmlspecialchars($cliente['p_nombre_2']); ?></td>
+                    <td><?php echo htmlspecialchars($cliente['p_apellido_1']); ?></td>
+                    <td><?php echo htmlspecialchars($cliente['p_apellido_2']); ?></td>
+                    <td>
+                        <a href="../Vistas/Update/update_cliente.php?cedula=<?php echo urlencode($cliente['p_cedula']); ?>"
+                            class="btn btn-primary">Editar</a>
+                        <a href="../Vistas/VerDireccionesDeClientes.php?cedula=<?php echo urlencode($cliente['p_cedula']); ?>"
+                            class="btn btn-primary">Ver direcciones de cliente</a>
+                        <a href="../Vistas/VerCorreosDeCliente.php?cedula=<?php echo urlencode($cliente['p_cedula']); ?>"
+                            class="btn btn-primary">Ver correos de cliente</a>
+                        <a href="../Controlador/Delete/eliminar_usuario.php?cedula=<?php echo urlencode($cliente['p_cedula']); ?>"
+                            class="btn btn-danger"
+                            onclick="return confirm('¿Está seguro de que desea eliminar el usuario con los siguientes detalles?\n\nCédula: <?php echo htmlspecialchars($cliente['p_cedula']); ?>\nNombre: <?php echo htmlspecialchars(addslashes($cliente['p_nombre_1'] . ' ' . $cliente['p_nombre_2'])); ?>\nApellido: <?php echo htmlspecialchars(addslashes($cliente['p_apellido_1'] . ' ' . $cliente['p_apellido_2'])); ?>');">Eliminar</a>
+                        <a href="../Vistas/VerTelefonos.php?cedula=<?php echo urlencode($cliente['p_cedula']); ?>"
+                            class="btn btn-primary">Ver Telefonos</a>
+                    </td>
+                </tr>
+                <?php endforeach; ?>
+                <td colspan="7">
+                    <a href="../Vistas/Insert/usuario.php" class="btn btn-primary">Ingresar nuevo</a>
+                </td>
+                </tr>
                 <?php else: ?>
-                    <tr>
-                        <td colspan="5">No se encontraron clientes.</td>
-                    </tr>
+                <tr>
+                    <td colspan="5">No se encontraron clientes.</td>
+                </tr>
                 <?php endif; ?>
             </table>
         </div>

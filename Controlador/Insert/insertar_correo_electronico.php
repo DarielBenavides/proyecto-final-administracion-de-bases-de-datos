@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($_SESSION['rol'] == 1 || $_SESSION['rol'] == 2 || $_SESSION['rol'] == 3) {
             header('Location: ../../Vistas/datos_usuario.php');
         } else if ($_SESSION['rol'] == 4) { // rol de administrador
-            header('Location: ../../Vistas/VerCorreosDeCliente.php');
+            header('Location: ../../Vistas/VerCorreosDeCliente.php?cedula=' . $cedula);
         }
 
         exit;

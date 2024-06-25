@@ -16,7 +16,7 @@ try {
     $stmt->bindParam(':id_direccion_restaurante', $id_direccion_restaurante, PDO::PARAM_INT);
     $stmt->execute();
 
-    header('Location: ../../Vistas/VerDireccionDeRestaurante.php');
+    header('Location: ../../Vistas/VerDireccionDeRestaurante.php?id_restaurante=' . $id_direccion_restaurante);
     exit;
 } catch (PDOException $e) {
     echo "Error: " . $e->getMessage();

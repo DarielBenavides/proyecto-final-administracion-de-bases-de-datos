@@ -22,35 +22,35 @@ try {
     <link rel="stylesheet" href="../Bootstrap/css/bootstrap.min.css">
 </head>
 <style>
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    background-color: #f4f4f4;
-}
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        background-color: #f4f4f4;
+    }
 
-.navbar-custom {
-    background-color: #333;
-}
+    .navbar-custom {
+        background-color: #333;
+    }
 
-.navbar-custom .navbar-nav .nav-link {
-    color: #f2f2f2;
-}
+    .navbar-custom .navbar-nav .nav-link {
+        color: #f2f2f2;
+    }
 
-.navbar-custom .navbar-nav .nav-link:hover,
-.navbar-custom .navbar-nav .dropdown:hover .nav-link {
-    background-color: #ddd;
-    color: black;
-}
+    .navbar-custom .navbar-nav .nav-link:hover,
+    .navbar-custom .navbar-nav .dropdown:hover .nav-link {
+        background-color: #ddd;
+        color: black;
+    }
 
-.navbar-custom .navbar-nav .dropdown-menu {
-    background-color: #f9f9f9;
-}
+    .navbar-custom .navbar-nav .dropdown-menu {
+        background-color: #f9f9f9;
+    }
 
-.navbar-custom .navbar-nav .dropdown-menu .dropdown-item:hover {
-    background-color: #ddd;
-}
+    .navbar-custom .navbar-nav .dropdown-menu .dropdown-item:hover {
+        background-color: #ddd;
+    }
 </style>
 
 <body>
@@ -115,28 +115,28 @@ body {
                     <th>Cedula</th>
                 </tr>
                 <?php if (!empty($direccionClientes)): ?>
-                <?php foreach ($direccionClientes as $direccion): ?>
-                <tr>
-                    <td><?php echo htmlspecialchars($direccion['p_id_direccion']); ?></td>
-                    <td><?php echo htmlspecialchars($direccion['p_id_provincia']); ?></td>
-                    <td><?php echo htmlspecialchars($direccion['p_id_canton']); ?></td>
-                    <td><?php echo htmlspecialchars($direccion['p_id_distrito']); ?></td>
-                    <td><?php echo htmlspecialchars($direccion['p_id_barrio']); ?></td>
-                    <td><?php echo htmlspecialchars($direccion['p_id_pais']); ?></td>
-                    <td><?php echo htmlspecialchars($direccion['p_cedula']); ?></td>
-                    <td>
+                    <?php foreach ($direccionClientes as $direccion): ?>
+                        <tr>
+                            <td><?php echo htmlspecialchars($direccion['p_id_direccion']); ?></td>
+                            <td><?php echo htmlspecialchars($direccion['p_id_provincia']); ?></td>
+                            <td><?php echo htmlspecialchars($direccion['p_id_canton']); ?></td>
+                            <td><?php echo htmlspecialchars($direccion['p_id_distrito']); ?></td>
+                            <td><?php echo htmlspecialchars($direccion['p_id_barrio']); ?></td>
+                            <td><?php echo htmlspecialchars($direccion['p_id_pais']); ?></td>
+                            <td><?php echo htmlspecialchars($direccion['p_cedula']); ?></td>
+                            <td>
 
-                        <a href="../Controlador/Delete/eliminar_direccion_cliente.php?id=<?php echo urlencode($direccion['p_id_direccion']); ?>&cedula=<?php echo urlencode($direccion['p_cedula']); ?>"
-                            class="btn btn-danger"
-                            onclick="return confirm('¿Está seguro de que desea eliminar esta dirección?\n\nID Dirección: <?php echo htmlspecialchars($direccion['p_id_direccion']); ?>\nID Provincia: <?php echo htmlspecialchars($direccion['p_id_provincia']); ?>\nID Cantón: <?php echo htmlspecialchars($direccion['p_id_canton']); ?>\nID Distrito: <?php echo htmlspecialchars($direccion['p_id_distrito']); ?>\nID Barrio: <?php echo htmlspecialchars($direccion['p_id_barrio']); ?>\nID País: <?php echo htmlspecialchars($direccion['p_id_pais']); ?>\nCédula: <?php echo htmlspecialchars($direccion['p_cedula']); ?>');">Eliminar</a>
+                                <a href="../Controlador/Delete/eliminar_direccion_cliente.php?id_direccion_cliente=<?php echo urlencode($direccion['p_id_direccion']); ?>&cedula=<?php echo urlencode($direccion['p_cedula']); ?>"
+                                    class="btn btn-danger"
+                                    onclick="return confirm('¿Está seguro de que desea eliminar esta dirección?\n\nID Dirección: <?php echo htmlspecialchars($direccion['p_id_direccion']); ?>\nID Provincia: <?php echo htmlspecialchars($direccion['p_id_provincia']); ?>\nID Cantón: <?php echo htmlspecialchars($direccion['p_id_canton']); ?>\nID Distrito: <?php echo htmlspecialchars($direccion['p_id_distrito']); ?>\nID Barrio: <?php echo htmlspecialchars($direccion['p_id_barrio']); ?>\nID País: <?php echo htmlspecialchars($direccion['p_id_pais']); ?>\nCédula: <?php echo htmlspecialchars($direccion['p_cedula']); ?>');">Eliminar</a>
 
-                    </td>
-                </tr>
-                <?php endforeach; ?>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
                 <?php else: ?>
-                <tr>
-                    <td colspan="8">No se encontraron direcciones del Cliente.</td>
-                </tr>
+                    <tr>
+                        <td colspan="8">No se encontraron direcciones del Cliente.</td>
+                    </tr>
                 <?php endif; ?>
             </table>
             <a href="../Vistas/Insert/direccion_cliente.php" class="btn btn-primary">Agregar dirección</a>

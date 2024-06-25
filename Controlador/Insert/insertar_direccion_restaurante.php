@@ -23,8 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->bindParam(':id_barrio', $id_barrio, PDO::PARAM_INT);
         $stmt->bindParam(':id_pais', $id_pais, PDO::PARAM_INT);
         $stmt->execute();
-
-        header('Location: ../../Vistas/VerDireccionDeRestaurante.php');
+        header('Location: ../../Vistas/VerDireccionDeRestaurante.php?id_restaurante=' . $id_restaurante);
 
         exit;
     } catch (PDOException $e) {

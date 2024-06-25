@@ -2,7 +2,7 @@
 require_once ('../../Controlador/ConexionBD.php');
 
 $id_area_cobertura = isset($_GET['id_area_cobertura']) ? $_GET['id_area_cobertura'] : '';
-
+$id_restaurante = isset($_GET['id_restaurante']) ? $_GET['id_restaurante'] : '';
 if (!$id_area_cobertura) {
     die('ID de área no proporcionado.');
 }
@@ -16,7 +16,7 @@ try {
     $stmt->bindParam(':id_area_cobertura', $id_area_cobertura, PDO::PARAM_INT);
     $stmt->execute();
 
-    header('Location: ../../Vistas/VerAreaCobertura.php');
+    header('Location: ../../Vistas/VerAreaCobertura.php?id_resturante=' . $id_restaurante);
     exit;
 } catch (PDOException $e) {
     echo "Error: " . $e->getMessage();
