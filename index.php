@@ -99,7 +99,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             </form>
             <div class="text-center mt-3">
                 <a href="Vistas/Insert/usuario.php">Registrarse</a>
-                <a href="Vistas/Insert/usuario.php">Registrarse</a>
             </div>
         </div>
     </div>
@@ -110,3 +109,4 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 </body>
 
 </html>
+
