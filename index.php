@@ -98,8 +98,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 <button type="submit" class="btn btn-primary btn-block">Entrar</button>
             </form>
             <div class="text-center mt-3">
-                <a href="Vistas/Insert/usuario.php">Registrarse</a> |
-                <a href="cambio_clave.php">Cambiar Clave</a>
+                <a href="Vistas/Insert/usuario.php">Registrarse</a> 
             </div>
         </div>
     </div>
